@@ -271,3 +271,6 @@ details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
   .pf-nav button:disabled{opacity:.35}
   .pf-nav svg{width:20px;height:20px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 }
+.tile.wide{min-height:0;max-height:300px;grid-template-columns:1fr 200px}
+.tile.wide img{margin-bottom:-160px}
+.shots{scroll-snap-type:none}

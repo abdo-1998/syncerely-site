@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 </head>
 <body>
 <header class="nav">
@@ -221,6 +221,14 @@ setInterval(function(){i=(i+1)%m.length;t.style.opacity=0;setTimeout(function(){
 document.querySelectorAll('.pf-nav button').forEach(function(b){b.addEventListener('click',function(){var c=g.querySelector('.pf');var w=c?c.getBoundingClientRect().width+12:g.clientWidth*.8;g.scrollBy({left:w*+b.dataset.dir,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
 function upd(){var bs=document.querySelectorAll('.pf-nav button');bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}
 g.addEventListener('scroll',upd,{passive:true});upd()})();
+</script>
+<script>
+(function(){var r=document.querySelector('.shots');if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var dir=1,pause=0,last=0;function hold(){pause=performance.now()+4000}
+['pointerdown','wheel','touchstart'].forEach(function(e){r.addEventListener(e,hold,{passive:true})});
+function step(t){var dt=last?t-last:16;last=t;var max=r.scrollWidth-r.clientWidth;
+if(max>0&&t>pause){r.scrollLeft+=dir*dt*0.03;if(r.scrollLeft>=max-1){dir=-1;pause=t+1500}else if(r.scrollLeft<=0){dir=1;pause=t+1500}}
+requestAnimationFrame(step)}requestAnimationFrame(step)})();
 </script>
 </body>
 </html>
