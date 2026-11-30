@@ -386,3 +386,11 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 .nav{margin-bottom:-64px}
 .hero,.doc-hero{padding-top:136px}
 @media (max-width:600px){.hero{padding-top:104px}.doc-hero{padding-top:100px}}
+@media (max-width:600px){
+  .hero-art{position:relative}
+  .ticker{position:absolute;top:calc(8px + 200px*2280/1080 - 14px);left:50%;translate:-50% 0;margin:0;z-index:5}
+  .tap-hint{position:absolute;top:10px;right:0;left:auto;translate:none;margin:0;font-size:12px}
+  .f1{top:0;left:0}
+  .phone-btn{margin-top:44px}
+  .cloud-cards{margin-top:64px}
+}
