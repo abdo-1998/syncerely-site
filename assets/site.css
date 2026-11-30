@@ -308,3 +308,4 @@ img{-webkit-user-drag:none;user-select:none}
 .o1{left:50%;top:0;translate:-50% -50%}.o2{left:7%;top:75%;translate:-50% -50%}.o3{left:93%;top:75%;translate:-50% -50%}
 @media (max-width:600px){.heroA,.heroB,.heroC{min-height:440px}.heroA .phone{transform:translateX(-50px)}.cc{font-size:12px;padding:8px 10px}.fly{left:40%}@keyframes flyto{100%{transform:translate(120px,var(--ty));opacity:0}}}
 @media (prefers-reduced-motion:reduce){.fly,.cc i,.ring,.o,.heroB .mid{animation:none}}
+@media (hover:none){.pf:hover,.tile:hover,.plan:hover,.steps li:hover,.checks li:hover{transform:none;box-shadow:none}.pf:hover::before,.tile:hover::before,.plan:hover::before,.steps li:hover::before,.stats div:hover::before{opacity:.35}.pf::before{opacity:.35}}
