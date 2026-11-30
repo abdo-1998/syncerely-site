@@ -417,3 +417,15 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
   .tap-hint{order:2;font-size:12px!important;margin-top:12px!important}
   .cloud-cards{order:3;margin-top:46px}
 }
+/* Hero art: phone and clouds side by side, never overlapping */
+.phone-btn .device,.phone-btn.down .device{transition:none;scale:1}
+@media (min-width:601px){
+  .hero-art{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:48px;min-height:0;padding:30px 0 50px}
+  .cloud-cards,.cloud-cards .cc:nth-child(2){position:static;translate:none;right:auto;top:auto}
+  .cloud-cards{display:grid;gap:22px;flex:none}
+  .cc{min-width:200px}
+  .phone-wrap .tap-hint{position:absolute!important;left:50%!important;translate:-50% 0!important;bottom:-36px;top:auto;margin:0!important;white-space:nowrap}
+}
+@media (min-width:601px) and (max-width:1300px){.phone-btn .phone,.device{width:240px}.device{border-radius:42px}.device img{border-radius:35px}.hero-art{gap:36px}.cc{min-width:180px}}
+@media (min-width:601px) and (max-width:900px){.hero-art{justify-content:center}}
+@media (max-width:600px){.phone-wrap .tap-hint{position:absolute!important;left:50%!important;translate:-50% 0!important;bottom:-30px;margin:0!important;white-space:nowrap}.cloud-cards{margin-top:62px}}

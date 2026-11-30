@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=27">
+<link rel="stylesheet" href="assets/site.css?v=28">
 </head>
 <body>
 <header class="nav top">
@@ -52,13 +52,13 @@
       </button>
         <div class="float f1"><span class="ok">&#10003;</span> <span id="ver">128</span> photos verified</div>
         <div class="ticker"><span class="pulse"></span><span id="tick">Uploading IMG_2041.jpg</span></div>
+        <p class="tap-hint" aria-hidden="true">Tap the phone</p>
       </div>
       <div class="cloud-cards" aria-hidden="true">
         <div class="cc" data-c="0"><span class="ci" style="--c:#4C8DFF"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg></span><div><b>Dropbox</b><small><em data-n="1204">1,204</em> files synced</small></div><span class="ring"></span></div>
         <div class="cc" data-c="1"><span class="ci" style="--c:#7AA7FF"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg></span><div><b>OneDrive</b><small><em data-n="862">862</em> files synced</small></div><span class="ring"></span></div>
         <div class="cc" data-c="2"><span class="ci" style="--c:#FFB27A"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg></span><div><b>Google Drive</b><small><em data-n="2391">2,391</em> files synced</small></div><span class="ring"></span></div>
       </div>
-      <p class="tap-hint" aria-hidden="true">Tap the phone</p>
     </div>
   </div>
 </section>
@@ -260,8 +260,8 @@ function frame(){ctx.clearRect(0,0,W,H);var P=pt(ph);for(var c=0;c<3;c++){var T=
 var x=u*u*q.sx+2*u*t*q.cx+t*t*q.tx,y=u*u*q.sy+2*u*t*q.cy+t*t*q.ty;ctx.globalAlpha=Math.min(1,t*4,(1-t)*5);ctx.shadowBlur=16;ctx.shadowColor=q.col;ctx.fillStyle=q.col;var s=q.s*(.6+t*.6);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-s/2,y-s/2,s,s,s*.3):ctx.rect(x-s/2,y-s/2,s,s);ctx.fill()}
 ctx.globalAlpha=1;if(visible)requestAnimationFrame(frame);else running=false}var visible=true,running=true;new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden;if(visible&&!running&&!still){running=true;requestAnimationFrame(frame)}}).observe(art);document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible&&!running&&!still){running=true;requestAnimationFrame(frame)}});
 if(!still){requestAnimationFrame(frame);setInterval(function(){if(!document.hidden)spawn(1)},700)}
-['pointerdown'].forEach(function(t){btn.addEventListener(t,function(){btn.classList.add('down')})});['pointerup','pointerleave','pointercancel','touchend','blur'].forEach(function(t){btn.addEventListener(t,function(){btn.classList.remove('down')})});
-btn.addEventListener('click',function(){if(still){count+=12;ver.textContent=count;return}if(parts.length<140)spawn(18,true);if(navigator.vibrate)navigator.vibrate(12)});
+
+btn.addEventListener('click',function(){if(ph.animate&&!still){if(btn._a)btn._a.cancel();btn._a=ph.animate([{scale:'1'},{scale:'.95',offset:.3},{scale:'1.015',offset:.7},{scale:'1'}],{duration:450,easing:'ease-out'})}if(still){count+=12;ver.textContent=count;return}if(parts.length<140)spawn(18,true);if(navigator.vibrate)navigator.vibrate(12)});
 var rx=4,ry=-10,tx=4,ty=-10,touch=matchMedia('(hover:none)').matches,t0=performance.now();function tilt(){rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;if(touch&&!dragging){var k=(performance.now()-t0)/1000;tx=4+Math.sin(k*.7)*3;ty=-10+Math.sin(k*.5)*6}ph.style.transform='perspective(1600px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ(1deg)';ph.style.setProperty('--gx',(50+ry*2.5)+'%');requestAnimationFrame(tilt)}
 if(!still){tilt();
 document.querySelector('.hero').addEventListener('pointermove',function(e){var r=art.getBoundingClientRect(),cl=function(v){return Math.max(-.5,Math.min(.5,v))},nx=cl((e.clientX-r.left)/r.width-.5),ny=cl((e.clientY-r.top)/r.height-.5);if(e.pointerType!=='mouse')return;ty=-8+nx*12;tx=3-ny*8;var h=document.querySelector('.hero');h.style.setProperty('--mx',e.clientX+'px');h.style.setProperty('--my',(e.clientY-h.getBoundingClientRect().top)+'px')});
