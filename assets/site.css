@@ -394,3 +394,9 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
   .phone-btn{margin-top:44px}
   .cloud-cards{margin-top:64px}
 }
+.shots:focus,.shots:focus-visible,.pf-grid:focus,.pf-grid:focus-visible{outline:none}
+@media (max-width:600px){
+  .phone-btn{order:1}
+  .ticker{order:2;position:relative;top:auto;left:auto;translate:none;align-self:center;height:auto;width:auto;margin:-26px 0 0}
+  .cloud-cards{order:3;margin-top:54px}
+}
