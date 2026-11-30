@@ -429,3 +429,4 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 @media (min-width:601px) and (max-width:1300px){.phone-btn .phone,.device{width:240px}.device{border-radius:42px}.device img{border-radius:35px}.hero-art{gap:36px}.cc{min-width:180px}}
 @media (min-width:601px) and (max-width:900px){.hero-art{justify-content:center}}
 @media (max-width:600px){.phone-wrap .tap-hint{position:absolute!important;left:50%!important;translate:-50% 0!important;bottom:-30px;margin:0!important;white-space:nowrap}.cloud-cards{margin-top:62px}}
+@media (max-width:600px){.phone-wrap .tap-hint{top:auto!important;right:auto!important}}
