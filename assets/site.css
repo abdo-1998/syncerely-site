@@ -320,3 +320,14 @@ a:active,button:active,summary:active{transform:scale(.97)}
 .tap-hint{left:20%;bottom:-38px}
 @media (max-width:600px){.phone-btn .phone{width:190px}.cloud-cards{right:0}.f1{left:0}.ticker,.tap-hint{left:34%}}
 @media (max-width:600px){.pf-grid .pf,.pf-grid .pf:hover{box-shadow:none!important;transform:none!important}}
+img{-webkit-touch-callout:none;pointer-events:none}
+@media (hover:none){.hero::before{display:none}}
+/* A device that looks like a real phone */
+.device{width:250px;padding:7px;border-radius:44px;background:linear-gradient(145deg,#3a4458 0%,#1a2130 30%,#0c1018 60%,#2b3446 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 0 3px #05080d,0 2px 0 rgba(255,255,255,.04),0 50px 100px -20px rgba(0,0,0,.7),0 30px 60px -30px rgba(61,116,224,.45)}
+.device img{border-radius:37px;display:block}
+.device .cam{position:absolute;top:16px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b4a66,#05070b 60%);box-shadow:0 0 0 2px #05070b;z-index:2}
+.device .btns{position:absolute;right:-3px;top:110px;width:3px;height:56px;border-radius:0 3px 3px 0;background:linear-gradient(#4a5468,#222a38);box-shadow:0 74px 0 0 #2a3242}
+.device .shine{border-radius:44px}
+.phone-btn{border-radius:44px}
+@media (max-width:600px){.device{width:190px;border-radius:36px;padding:6px}.device img{border-radius:30px}.device .btns{top:84px;height:42px}}
+.device .shine{background:radial-gradient(120% 70% at var(--gx,40%) 0%,rgba(255,255,255,.10),transparent 60%);mix-blend-mode:screen}
