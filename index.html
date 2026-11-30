@@ -10,10 +10,10 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 </head>
 <body>
-<header class="nav">
+<header class="nav top">
   <div class="wrap nav-in">
     <a class="brand" href="./" aria-label="Syncerely home">
       <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg>
@@ -44,11 +44,19 @@
         <li>Dropbox</li><li>OneDrive</li><li>Google Drive</li>
       </ul>
     </div>
-    <div class="hero-art reveal">
-      <div class="phone tilt"><img src="assets/img/1-home.jpg" alt="Syncerely's Home screen: all pairs up to date" width="1080" height="2280"></div>
-      <div class="float f1"><span class="ok">&#10003;</span> 128 photos verified</div>
-      <div class="ticker" aria-hidden="true"><span class="pulse"></span><span id="tick">Uploading IMG_2041.jpg</span></div>
-      <div class="float f2"><span class="warn">&#8645;</span> Conflict: kept both</div>
+    <div class="hero-art reveal" id="heroArt">
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <button class="phone-btn" id="phoneBtn" type="button" aria-label="Sync a burst of photos">
+        <div class="phone tilt3d"><img src="assets/img/1-home.jpg" alt="Syncerely's Home screen: all pairs up to date" width="1080" height="2280"><span class="shine"></span></div>
+      </button>
+      <div class="cloud-cards" aria-hidden="true">
+        <div class="cc" data-c="0"><b>Dropbox</b><i>&#10003;</i></div>
+        <div class="cc" data-c="1"><b>OneDrive</b><i>&#10003;</i></div>
+        <div class="cc" data-c="2"><b>Google Drive</b><i>&#10003;</i></div>
+      </div>
+      <div class="float f1"><span class="ok">&#10003;</span> <span id="ver">128</span> photos verified</div>
+      <div class="ticker"><span class="pulse"></span><span id="tick">Uploading IMG_2041.jpg</span></div>
+      <p class="tap-hint" aria-hidden="true">Tap the phone</p>
     </div>
   </div>
 </section>
@@ -237,5 +245,27 @@ r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;d
 r.addEventListener('pointermove',function(e){if(!down)return;moved=Math.abs(e.clientX-x0);r.scrollLeft=s0-(e.clientX-x0)});
 ['pointerup','pointercancel'].forEach(function(t){r.addEventListener(t,function(){down=false;r.classList.remove('dragging')})});})();
 </script>
+<script>
+(function(){
+var art=document.getElementById('heroArt'),cv=document.getElementById('fx'),ph=art.querySelector('.tilt3d'),btn=document.getElementById('phoneBtn'),ver=document.getElementById('ver'),cards=[].slice.call(art.querySelectorAll('.cc'));
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W,H,parts=[],count=128,cols=['#8FB6FF','#FFB27A','#F7E6DF'];
+function size(){var r=art.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+function pt(el){var a=art.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2,w:b.width}}
+function spawn(n,burst){var p=pt(ph);for(var k=0;k<n;k++){var c=Math.random()*3|0,t=pt(cards[c]);parts.push({sx:p.x+(Math.random()-.5)*p.w*.5,sy:p.y+(Math.random()-.5)*60,tx:t.x-t.w*.35,ty:t.y,c:c,t:0,sp:(burst?.012:.008)+Math.random()*.008,s:4+Math.random()*5,col:cols[Math.random()*3|0],cx:(p.x+t.x)/2+(Math.random()-.5)*120,cy:Math.min(p.y,t.y)-60-Math.random()*90,d:burst?k*18:0})}}
+function land(c){cards[c].classList.remove('hit');void cards[c].offsetWidth;cards[c].classList.add('hit');count++;ver.textContent=count}
+function frame(){ctx.clearRect(0,0,W,H);for(var i=parts.length-1;i>=0;i--){var q=parts[i];if(q.d>0){q.d--;continue}q.t+=q.sp;var t=q.t,u=1-t;if(t>=1){land(q.c);parts.splice(i,1);continue}
+var x=u*u*q.sx+2*u*t*q.cx+t*t*q.tx,y=u*u*q.sy+2*u*t*q.cy+t*t*q.ty;ctx.globalAlpha=Math.min(1,t*4,(1-t)*5);ctx.shadowBlur=16;ctx.shadowColor=q.col;ctx.fillStyle=q.col;var s=q.s*(.6+t*.6);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-s/2,y-s/2,s,s,s*.3):ctx.rect(x-s/2,y-s/2,s,s);ctx.fill()}
+ctx.globalAlpha=1;requestAnimationFrame(frame)}
+if(!still){requestAnimationFrame(frame);setInterval(function(){if(!document.hidden)spawn(1)},700)}
+btn.addEventListener('click',function(){btn.classList.remove('pressed');void btn.offsetWidth;btn.classList.add('pressed');if(still){count+=12;ver.textContent=count;return}spawn(24,true);if(navigator.vibrate)navigator.vibrate(12)});
+var rx=6,ry=-14,tx=6,ty=-14;function tilt(){rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;ph.style.transform='perspective(1400px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ(2deg)';ph.style.setProperty('--gx',(50+ry*2.5)+'%');requestAnimationFrame(tilt)}
+if(!still){tilt();
+document.querySelector('.hero').addEventListener('pointermove',function(e){var r=art.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;ty=-14+nx*26;tx=6-ny*18;var h=document.querySelector('.hero');h.style.setProperty('--mx',e.clientX+'px');h.style.setProperty('--my',(e.clientY-h.getBoundingClientRect().top)+'px')});
+document.querySelector('.hero').addEventListener('pointerleave',function(){tx=6;ty=-14});
+addEventListener('deviceorientation',function(e){if(e.gamma==null)return;ty=-14+Math.max(-20,Math.min(20,e.gamma))*.9;tx=6+Math.max(-20,Math.min(20,(e.beta||45)-45))*.5},{passive:true})}
+})();
+</script>
+<script>(function(){var n=document.querySelector(".nav");function u(){n.classList.toggle("top",scrollY<8)}addEventListener("scroll",u,{passive:true});u()})();</script>
 </body>
 </html>
