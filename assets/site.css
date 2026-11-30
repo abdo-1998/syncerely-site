@@ -374,3 +374,6 @@ img{-webkit-touch-callout:none;pointer-events:none}
 .cc.hit .ring{animation:halo .9s ease-out}
 #fx{z-index:1}
 .cloud-cards{z-index:3}
+.phone-btn,.phone-btn:focus,.phone-btn:focus-visible{outline:none!important}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
+.pf-nav button:focus{outline:none}

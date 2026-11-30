@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syncerely: photo and file sync for Android</title>
+<meta name="description" content="Keep phone folders in sync with your own Dropbox, OneDrive and Google Drive, both ways. Built never to lose a photo.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="Syncerely">
+<meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
+<meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=21">
+</head>
+<body>
+<header class="nav top">
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="Syncerely home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg>
+      <span>Syncerely</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a><a href="#pro">Pro</a><a href="#safety">Safety</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Join the alpha</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><span class="dot"></span>Now in closed alpha on Android</p>
+      <h1>Your photos, in sync with your clouds. <span class="grad">Never lost.</span></h1>
+      <p class="lede">Pick a folder, pick a cloud. Syncerely keeps them matched in both directions, with the folders kept as they are, and checks every copy before it counts.</p>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9.5-8.5L4 3.5Zm10.6 7.5 2.6-2.3-11-6.3 8.4 8.6Zm0 2-8.4 8.6 11-6.3-2.6-2.3Zm3.6-4.3-2.9 2.6 0 0 2.9 2.6 2.4-1.4c.9-.5.9-1.9 0-2.4l-2.4-1.4Z" fill="currentColor"/></svg>
+          Join the alpha on Google Play</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="clouds" aria-label="Works with">
+        <li>Dropbox</li><li>OneDrive</li><li>Google Drive</li>
+      </ul>
+    </div>
+    <div class="hero-art reveal" id="heroArt">
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <button class="phone-btn" id="phoneBtn" type="button" aria-label="Sync a burst of photos">
+        <div class="phone tilt3d device"><span class="cam"></span><span class="btns"></span><img src="assets/img/1-home.jpg" alt="Syncerely's Home screen: all pairs up to date" width="720" height="1520"><span class="shine"></span></div>
+      </button>
+      <div class="cloud-cards" aria-hidden="true">
+        <div class="cc" data-c="0"><span class="ci" style="--c:#4C8DFF"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg></span><div><b>Dropbox</b><small><em data-n="1204">1,204</em> files synced</small></div><span class="ring"></span></div>
+        <div class="cc" data-c="1"><span class="ci" style="--c:#7AA7FF"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg></span><div><b>OneDrive</b><small><em data-n="862">862</em> files synced</small></div><span class="ring"></span></div>
+        <div class="cc" data-c="2"><span class="ci" style="--c:#FFB27A"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg></span><div><b>Google Drive</b><small><em data-n="2391">2,391</em> files synced</small></div><span class="ring"></span></div>
+      </div>
+      <div class="float f1"><span class="ok">&#10003;</span> <span id="ver">128</span> photos verified</div>
+      <div class="ticker"><span class="pulse"></span><span id="tick">Uploading IMG_2041.jpg</span></div>
+      <p class="tap-hint" aria-hidden="true">Tap the phone</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats wrap reveal" aria-label="At a glance">
+  <div><b>3</b><span>clouds: Dropbox, OneDrive, Google Drive</span></div>
+  <div><b>2-way</b><span>or one-way, per folder</span></div>
+  <div><b>8</b><span>transfers at once with Pro</span></div>
+  <div><b>100%</b><span>of copies checked before they count</span></div>
+</section>
+
+<section id="features" class="wrap sec">
+  <p class="kicker reveal">Features</p>
+  <h2 class="reveal">Everything a sync app should do. Quietly.</h2>
+  <div class="bento">
+    <article class="tile big reveal">
+      <div>
+        <h3>Two-way, or one-way</h3>
+        <p>Keep both sides matched, back up to the cloud only, or bring a cloud folder down to the phone. Each folder pair has its own setting.</p>
+      </div>
+      <img src="assets/img/5-pairs.jpg" alt="Pairs screen listing folders and their clouds" loading="lazy" width="720" height="1520">
+    </article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Instant sync<span class="tag-pro">PRO</span></h3><p>New photos go up moments after you take them, even with the app closed.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg><h3>Any folder</h3><p>Camera, screenshots, WhatsApp, documents. The folder structure comes with them.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><h3>See before it syncs<span class="tag-pro">PRO</span></h3><p>Preview a sync: what goes up, what comes down, and anything it would remove.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><h3>Your rules</h3><p>Wi-Fi only, while charging, battery level, how often. Or just tap Sync now.</p></article>
+    <article class="tile wide reveal">
+      <div>
+        <h3>Eight at a time<span class="tag-pro">PRO</span></h3>
+        <p>Uploads and downloads run side by side, and big videos resume where they stopped instead of starting over.</p>
+      </div>
+      <img src="assets/img/8-syncing.jpg" alt="A sync in progress with several files moving at once" loading="lazy" width="720" height="1520">
+    </article>
+  </div>
+</section>
+
+<section id="safety" class="sec safety">
+  <div class="wrap safety-in">
+    <div class="reveal">
+      <p class="kicker">Safety</p>
+      <h2>Built never to lose a photo.</h2>
+      <p class="lede">Sync apps are trusted with things people can't replace. So the safety features are on every plan, including Free, and on from the start.</p>
+    </div>
+    <ul class="checks">
+      <li class="reveal"><b>Nothing is deleted outright.</b> Files a sync removes go to a trash first: the app's own, or your cloud's.</li>
+      <li class="reveal"><b>Big deletions wait for you.</b> If a sync would empty a whole folder, or your cloud folder has gone, it stops and asks.</li>
+      <li class="reveal"><b>Conflicts keep both.</b> Changed on the phone and in the cloud? Both versions stay, and you choose.</li>
+      <li class="reveal"><b>Every copy is checked.</b> A file only counts as synced once its size and checksum match on the other side.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how" class="wrap sec">
+  <p class="kicker reveal">How it works</p>
+  <h2 class="reveal">Three steps, then it runs on its own.</h2>
+  <ol class="steps">
+    <li class="reveal"><span>1</span><h3>Connect a cloud</h3><p>Sign in on Dropbox's, Microsoft's or Google's own page. Syncerely never sees your password.</p></li>
+    <li class="reveal"><span>2</span><h3>Pick a folder</h3><p>Choose one or more phone folders and how each one syncs.</p></li>
+    <li class="reveal"><span>3</span><h3>Start syncing</h3><p>It keeps going in the background. Home shows what changed today.</p></li>
+  </ol>
+  <div class="shots reveal" aria-label="Screens from the app">
+    <img src="assets/img/1-home.jpg" alt="Home" loading="lazy" width="720" height="1520">
+    <img src="assets/img/2-home-new-files.jpg" alt="New files on Home" loading="lazy" width="720" height="1520">
+    <img src="assets/img/3-preview-sync.jpg" alt="Preview sync" loading="lazy" width="720" height="1520">
+    <img src="assets/img/4-new-pair.jpg" alt="New folder pair" loading="lazy" width="720" height="1520">
+    <img src="assets/img/5-pairs.jpg" alt="Pairs" loading="lazy" width="720" height="1520">
+    <img src="assets/img/6-activity.jpg" alt="Activity" loading="lazy" width="720" height="1520">
+    <img src="assets/img/7-background-sync.jpg" alt="Background sync" loading="lazy" width="720" height="1520">
+    <img src="assets/img/8-syncing.jpg" alt="Syncing" loading="lazy" width="720" height="1520">
+  </div>
+</section>
+
+<section id="pro" class="sec pro-sec">
+  <div class="wrap">
+    <p class="kicker reveal">Syncerely Pro</p>
+    <h2 class="reveal">Everything, everywhere, <span class="grad">all at once.</span></h2>
+    <p class="lede reveal">Pro lifts every limit and adds the tools that make syncing feel effortless. Try it free for 7 days.</p>
+    <div class="pf-grid" id="pfGrid">
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Instant sync</h3><p>New photos and videos go up within a minute of taking them, even with the app closed.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg><h3>Unlimited folders and clouds</h3><p>Every folder you care about, to Dropbox, OneDrive and Google Drive at the same time.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><h3>Preview sync</h3><p>See exactly what a sync will upload, download or remove, and untick anything first.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zM6 8v12h12V8M10 12h4"/></svg><h3>Free up space</h3><p>Remove phone copies once they're safely in the cloud, checked by size and checksum.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg><h3>Documents, RAW and edits</h3><p>PDFs, Office files, ebooks, RAW photos and .xmp edit files sync too.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6"/></svg><h3>Cloud changes on Home</h3><p>Home shows what changed in your clouds, so nothing surprises you.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><h3>8 transfers at once</h3><p>Big libraries move fast, and interrupted videos resume instead of starting over.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V4h6v3"/></svg><h3>30-day trash</h3><p>Anything a sync removes from your phone stays restorable for a month.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-1-1-1-2-1h-2a2 2 0 0 1-2-2V7c0-1 0-2-1-2-1-1-1-2-2-2z"/></svg><h3>Themes</h3><p>Colour themes and pure black, on top of light and dark.</p></article>
+    </div>
+    <div class="pf-nav" aria-label="Scroll Pro features">
+      <button type="button" data-dir="-1" aria-label="Previous features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-dir="1" aria-label="Next features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="wrap sec">
+  <p class="kicker reveal">Pricing</p>
+  <h2 class="reveal">Start free. Go Pro when you need more.</h2>
+  <div class="plans">
+    <article class="plan reveal">
+      <h3>Free</h3>
+      <p class="price"><b>&pound;0</b><span>forever</span></p>
+      <p class="sub">For one folder you care about</p>
+      <ul class="ticks">
+        <li>1 folder pair, 1 cloud</li>
+        <li>Every safety feature</li>
+        <li>Background sync, once a day</li>
+        <li>Verified copies and conflict protection</li>
+        <li>App trash for 24 hours</li>
+      </ul>
+      <a class="btn ghost plan-cta" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Start free</a>
+    </article>
+    <article class="plan featured reveal">
+      <p class="badge">7 days free</p>
+      <h3>Pro</h3>
+      <p class="price"><b>&pound;23.99</b><span>a year</span></p>
+      <p class="sub">or &pound;3.59 a month, or &pound;54.99 once for life</p>
+      <ul class="ticks">
+        <li>Every folder, every cloud, at once</li>
+        <li>Instant sync and Preview sync</li>
+        <li>Documents, RAW and edit files</li>
+        <li>8 transfers at once, resumable uploads</li>
+        <li>Free up space, 30-day trash, themes</li>
+        <li>No file size limits, every subfolder</li>
+        <li>Cloud changes shown on Home</li>
+      </ul>
+      <a class="more-link" href="#pro">And much more &rarr;</a>
+      <a class="btn plan-cta" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Try Pro free for 7 days</a>
+    </article>
+  </div>
+  <p class="note reveal">UK prices. Google Play shows the price in your currency before you buy.</p>
+</section>
+
+<section id="faq" class="wrap sec">
+  <p class="kicker reveal">FAQ</p>
+  <h2 class="reveal">Questions</h2>
+  <details class="reveal"><summary>Do my photos go through your servers?</summary><p>No. Files travel directly between your phone and your own cloud account. Syncerely has no server that sees them.</p></details>
+  <details class="reveal"><summary>What happens if I delete a photo by mistake?</summary><p>A deletion only spreads to files that synced before, it goes to a trash first, and big deletions wait for you to confirm.</p></details>
+  <details class="reveal"><summary>Does it drain the battery?</summary><p>Syncs run when Android allows background work, and you can limit them to Wi-Fi, charging, or a minimum battery level.</p></details>
+  <details class="reveal"><summary>Is there an iPhone version?</summary><p>Not yet. Syncerely is Android only for now.</p></details>
+  <details class="reveal"><summary>How do I get help?</summary><p>Use Report a problem in Settings, or write to <a href="mailto:support@syncerely.app">support@syncerely.app</a>.</p></details>
+</section>
+
+<section class="wrap sec">
+  <div class="band reveal">
+    <h2>Try it in the closed alpha.</h2>
+    <p>Free to join. Your feedback shapes the launch.</p>
+    <a class="btn" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Join the alpha on Google Play</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>&copy; 2026 Abdo's Dev Studio · <a href="mailto:support@syncerely.app">support@syncerely.app</a></p>
+    <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-data.html">Delete your data</a></p>
+  </div>
+</footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});document.querySelectorAll('.bento,.pf-grid,.checks,.steps,.plans,.stats').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.transitionDelay=(i*70)+'ms'})})})();
+</script>
+<script>
+(function(){var t=document.getElementById('tick');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var m=['Uploading IMG_2041.jpg','Verified: size and checksum match','Downloading Holiday.mov','Up to date \u2713'],i=0;
+setInterval(function(){i=(i+1)%m.length;t.style.opacity=0;setTimeout(function(){t.textContent=m[i];t.style.opacity=1},250)},2200)})();
+</script>
+<script>
+(function(){var g=document.getElementById('pfGrid');if(!g)return;
+document.querySelectorAll('.pf-nav button').forEach(function(b){b.addEventListener('click',function(){var c=g.querySelector('.pf');var w=c?c.getBoundingClientRect().width+12:g.clientWidth*.8;g.scrollBy({left:w*+b.dataset.dir,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
+function upd(){var bs=document.querySelectorAll('.pf-nav button');bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}
+g.addEventListener('scroll',upd,{passive:true});upd()})();
+</script>
+<script>
+(function(){var r=document.querySelector('.shots');if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var dir=1,pause=0,last=0;function hold(){pause=performance.now()+4000}
+['pointerdown','wheel','touchstart'].forEach(function(e){r.addEventListener(e,hold,{passive:true})});
+function step(t){var dt=last?t-last:16;last=t;var max=r.scrollWidth-r.clientWidth;
+if(max>0&&t>pause){r.scrollLeft+=dir*dt*0.03;if(r.scrollLeft>=max-1){dir=-1;pause=t+1500}else if(r.scrollLeft<=0){dir=1;pause=t+1500}}
+requestAnimationFrame(step)}requestAnimationFrame(step)})();
+</script>
+<script>
+document.querySelectorAll('img').forEach(function(i){i.draggable=false});document.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+(function(){var r=document.querySelector('.shots');if(!r)return;var down=false,x0=0,s0=0,moved=0;
+r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=r.scrollLeft;r.classList.add('dragging');r.setPointerCapture(e.pointerId)});
+r.addEventListener('pointermove',function(e){if(!down)return;moved=Math.abs(e.clientX-x0);r.scrollLeft=s0-(e.clientX-x0)});
+['pointerup','pointercancel'].forEach(function(t){r.addEventListener(t,function(){down=false;r.classList.remove('dragging')})});})();
+</script>
+<script>
+(function(){
+var art=document.getElementById('heroArt'),cv=document.getElementById('fx'),ph=art.querySelector('.tilt3d'),btn=document.getElementById('phoneBtn'),ver=document.getElementById('ver'),cards=[].slice.call(art.querySelectorAll('.cc'));
+var lines=[];var still=matchMedia('(prefers-reduced-motion: reduce)').matches,ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W,H,parts=[],count=128,cols=['#8FB6FF','#FFB27A','#F7E6DF'];
+function size(){var r=art.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+function pt(el){var a=art.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2,w:b.width,h:b.height}}
+function spawn(n,burst){var p=pt(ph);for(var k=0;k<n;k++){var c=Math.random()*3|0,t=pt(cards[c]);var L=lines[c]||{sx:p.x,sy:p.y,cx:(p.x+t.x)/2,cy:p.y-80,tx:t.x-t.w/2,ty:t.y};parts.push({sx:L.sx,sy:L.sy,tx:L.tx,ty:L.ty,c:c,t:0,sp:(burst?.012:.008)+Math.random()*.008,s:5+Math.random()*3,col:cols[Math.random()*3|0],cx:L.cx,cy:L.cy,d:burst?k*18:0})}}
+var hitAt=[0,0,0];function land(c){var em=cards[c].querySelector('em');var n=+em.dataset.n+1;em.dataset.n=n;em.textContent=n.toLocaleString('en-GB');var now=performance.now();if(now-hitAt[c]>700){hitAt[c]=now;cards[c].classList.remove('hit');void cards[c].offsetWidth;cards[c].classList.add('hit')}count++;ver.textContent=count}
+function frame(){ctx.clearRect(0,0,W,H);var P=pt(ph);for(var c=0;c<3;c++){var T=pt(cards[c]),narrow=innerWidth<=600,sx,sy,tx2,ty2,cx,cy;if(narrow){sx=P.x+(c-1)*P.w*.25;sy=P.y+P.h*.42;tx2=T.x;ty2=T.y-T.h/2;cx=(sx+tx2)/2;cy=(sy+ty2)/2+10}else{sx=P.x+P.w*.42;sy=P.y-30+c*30;tx2=T.x-T.w/2;ty2=T.y;cx=(sx+tx2)/2;cy=(sy+ty2)/2-40}var g=narrow?ctx.createLinearGradient(0,sy,0,ty2):ctx.createLinearGradient(sx,0,tx2,0);g.addColorStop(0,'rgba(143,182,255,0)');g.addColorStop(.5,'rgba(143,182,255,.35)');g.addColorStop(1,'rgba(255,178,122,.5)');ctx.strokeStyle=g;ctx.lineWidth=1.2;ctx.shadowBlur=0;ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(cx,cy,tx2,ty2);ctx.stroke();lines[c]={sx:sx,sy:sy,cx:cx,cy:cy,tx:tx2,ty:ty2}}for(var i=parts.length-1;i>=0;i--){var q=parts[i];if(q.d>0){q.d--;continue}q.t+=q.sp;var t=q.t,u=1-t;if(t>=1){land(q.c);parts.splice(i,1);continue}
+var x=u*u*q.sx+2*u*t*q.cx+t*t*q.tx,y=u*u*q.sy+2*u*t*q.cy+t*t*q.ty;ctx.globalAlpha=Math.min(1,t*4,(1-t)*5);ctx.shadowBlur=16;ctx.shadowColor=q.col;ctx.fillStyle=q.col;var s=q.s*(.6+t*.6);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-s/2,y-s/2,s,s,s*.3):ctx.rect(x-s/2,y-s/2,s,s);ctx.fill()}
+ctx.globalAlpha=1;if(visible)requestAnimationFrame(frame);else running=false}var visible=true,running=true;new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden;if(visible&&!running&&!still){running=true;requestAnimationFrame(frame)}}).observe(art);document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible&&!running&&!still){running=true;requestAnimationFrame(frame)}});
+if(!still){requestAnimationFrame(frame);setInterval(function(){if(!document.hidden)spawn(1)},700)}
+btn.addEventListener('click',function(){btn.classList.remove('pressed');void btn.offsetWidth;btn.classList.add('pressed');if(still){count+=12;ver.textContent=count;return}if(parts.length<60)spawn(24,true);if(navigator.vibrate)navigator.vibrate(12)});
+var rx=4,ry=-10,tx=4,ty=-10,touch=matchMedia('(hover:none)').matches,t0=performance.now();function tilt(){rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;if(touch&&!dragging){var k=(performance.now()-t0)/1000;tx=4+Math.sin(k*.7)*3;ty=-10+Math.sin(k*.5)*6}ph.style.transform='perspective(1600px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ(1deg)';ph.style.setProperty('--gx',(50+ry*2.5)+'%');requestAnimationFrame(tilt)}
+if(!still){tilt();
+document.querySelector('.hero').addEventListener('pointermove',function(e){var r=art.getBoundingClientRect(),cl=function(v){return Math.max(-.5,Math.min(.5,v))},nx=cl((e.clientX-r.left)/r.width-.5),ny=cl((e.clientY-r.top)/r.height-.5);if(e.pointerType!=='mouse')return;ty=-8+nx*12;tx=3-ny*8;var h=document.querySelector('.hero');h.style.setProperty('--mx',e.clientX+'px');h.style.setProperty('--my',(e.clientY-h.getBoundingClientRect().top)+'px')});
+document.querySelector('.hero').addEventListener('pointerleave',function(){tx=4;ty=-10});
+var dragging=false,dx0=0,dy0=0;btn.addEventListener('touchstart',function(e){dragging=true;dx0=e.touches[0].clientX;dy0=e.touches[0].clientY},{passive:true});btn.addEventListener('touchmove',function(e){if(!dragging)return;ty=-10+Math.max(-16,Math.min(16,(e.touches[0].clientX-dx0)*.15));tx=4-Math.max(-10,Math.min(10,(e.touches[0].clientY-dy0)*.1))},{passive:true});btn.addEventListener('touchend',function(){dragging=false});
+}
+})();
+</script>
+<script>(function(){var n=document.querySelector(".nav");function u(){n.classList.toggle("top",scrollY<8)}addEventListener("scroll",u,{passive:true});u()})();</script>
+</body>
+</html>
