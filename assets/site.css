@@ -276,3 +276,35 @@ details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
 .shots{scroll-snap-type:none}
 .pf-grid{padding:10px;margin-left:-10px;margin-right:-10px}
 @media (max-width:600px){.pf-grid{padding:10px 26px 18px;margin:18px -16px 0;scroll-padding-left:26px}}
+img{-webkit-user-drag:none;user-select:none}
+.shots{scrollbar-width:none;cursor:grab}
+.shots::-webkit-scrollbar{display:none}
+.shots.dragging{cursor:grabbing}
+/* Hero A: photos fly to the clouds */
+.heroA{min-height:520px;align-items:center}
+.heroA .phone{width:min(260px,58vw);position:relative;z-index:2;transform:translateX(-60px)}
+.clouds-col{position:absolute;right:0;top:50%;translate:0 -50%;display:grid;gap:18px;z-index:2}
+.cc{padding:12px 16px;border-radius:16px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-weight:600;font-size:15px;box-shadow:var(--shadow);display:flex;gap:10px;align-items:center}
+.cc i{font-style:normal;color:var(--green);animation:tickpop 2.4s ease-in-out infinite}
+.cc:nth-child(2) i{animation-delay:.8s}.cc:nth-child(3) i{animation-delay:1.6s}
+@keyframes tickpop{0%,60%{opacity:.25;transform:scale(.8)}75%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:scale(1)}}
+.fly{position:absolute;left:46%;top:52%;width:14px;height:14px;border-radius:4px;z-index:1;background:linear-gradient(135deg,var(--blue),var(--orange));box-shadow:0 0 18px var(--blue);animation:flyto 2.4s cubic-bezier(.5,0,.3,1) infinite}
+.f1{--ty:-90px}.f2{--ty:0px;animation-delay:.8s}.f3{--ty:90px;animation-delay:1.6s}.f4{--ty:-90px;animation-delay:2s;background:var(--orange)}
+@keyframes flyto{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate(170px,var(--ty)) scale(1);opacity:0}}
+/* Hero B: fanned stack */
+.heroB{min-height:560px;align-items:center}
+.heroB .phone{position:absolute;width:min(230px,50vw);transition:transform .6s}
+.heroB .mid{position:relative;z-index:3;animation:bob 6s ease-in-out infinite}
+.heroB .side{opacity:.85;filter:saturate(.9)}
+.heroB .l{transform:translateX(-46%) rotate(-12deg) scale(.88)}
+.heroB .r{transform:translateX(46%) rotate(12deg) scale(.88)}
+.heroB:hover .l{transform:translateX(-58%) rotate(-16deg) scale(.9)}
+.heroB:hover .r{transform:translateX(58%) rotate(16deg) scale(.9)}
+/* Hero C: cloud orbit */
+.heroC{min-height:540px;align-items:center}
+.heroC .phone{width:min(240px,54vw);position:relative;z-index:2}
+.ring{position:absolute;left:50%;top:50%;width:min(480px,92vw);aspect-ratio:1;translate:-50% -50%;border:1px dashed var(--line);border-radius:50%;animation:spin 26s linear infinite}
+.o{position:absolute;padding:10px 16px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-weight:600;font-size:14px;box-shadow:var(--shadow);white-space:nowrap;animation:spin 26s linear infinite reverse}
+.o1{left:50%;top:0;translate:-50% -50%}.o2{left:7%;top:75%;translate:-50% -50%}.o3{left:93%;top:75%;translate:-50% -50%}
+@media (max-width:600px){.heroA,.heroB,.heroC{min-height:440px}.heroA .phone{transform:translateX(-50px)}.cc{font-size:12px;padding:8px 10px}.fly{left:40%}@keyframes flyto{100%{transform:translate(120px,var(--ty));opacity:0}}}
+@media (prefers-reduced-motion:reduce){.fly,.cc i,.ring,.o,.heroB .mid{animation:none}}

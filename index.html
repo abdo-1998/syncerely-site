@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/site.css?v=13">
 </head>
 <body>
 <header class="nav">
@@ -229,6 +229,13 @@ var dir=1,pause=0,last=0;function hold(){pause=performance.now()+4000}
 function step(t){var dt=last?t-last:16;last=t;var max=r.scrollWidth-r.clientWidth;
 if(max>0&&t>pause){r.scrollLeft+=dir*dt*0.03;if(r.scrollLeft>=max-1){dir=-1;pause=t+1500}else if(r.scrollLeft<=0){dir=1;pause=t+1500}}
 requestAnimationFrame(step)}requestAnimationFrame(step)})();
+</script>
+<script>
+document.querySelectorAll('img').forEach(function(i){i.draggable=false});
+(function(){var r=document.querySelector('.shots');if(!r)return;var down=false,x0=0,s0=0,moved=0;
+r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=r.scrollLeft;r.classList.add('dragging');r.setPointerCapture(e.pointerId)});
+r.addEventListener('pointermove',function(e){if(!down)return;moved=Math.abs(e.clientX-x0);r.scrollLeft=s0-(e.clientX-x0)});
+['pointerup','pointercancel'].forEach(function(t){r.addEventListener(t,function(){down=false;r.classList.remove('dragging')})});})();
 </script>
 </body>
 </html>
