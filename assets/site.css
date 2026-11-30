@@ -400,3 +400,20 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
   .ticker{order:2;position:relative;top:auto;left:auto;translate:none;align-self:center;height:auto;width:auto;margin:-26px 0 0}
   .cloud-cards{order:3;margin-top:54px}
 }
+/* Badges ride on the phone */
+.phone-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.phone-wrap .float,.phone-wrap .ticker{position:absolute;margin:0;translate:none;transform:none;font-size:14px;padding:9px 15px;white-space:nowrap;z-index:5;animation:none}
+.phone-wrap .f1{top:42px;left:-58px;right:auto;bottom:auto}
+.phone-wrap .ticker{bottom:56px;left:auto;right:-46px;top:auto}
+.tap-hint{position:static!important;translate:none!important;margin:18px 0 0!important;font-size:13px;text-align:center}
+.hero-art>.tap-hint{align-self:center}
+#fx{z-index:3}
+.phone-wrap{z-index:2}
+@media (max-width:600px){
+  .phone-wrap{order:1;margin-top:10px}
+  .phone-wrap .float,.phone-wrap .ticker{font-size:12px;padding:7px 12px}
+  .phone-wrap .f1{top:26px;left:-44px}
+  .phone-wrap .ticker{bottom:40px;right:-40px;position:absolute;order:0}
+  .tap-hint{order:2;font-size:12px!important;margin-top:12px!important}
+  .cloud-cards{order:3;margin-top:46px}
+}
