@@ -274,3 +274,5 @@ details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
 .tile.wide{min-height:0;max-height:300px;grid-template-columns:1fr 200px}
 .tile.wide img{margin-bottom:-160px}
 .shots{scroll-snap-type:none}
+.pf-grid{padding:10px;margin-left:-10px;margin-right:-10px}
+@media (max-width:600px){.pf-grid{padding:10px 26px 18px;margin:18px -16px 0;scroll-padding-left:26px}}
