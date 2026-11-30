@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 <header class="nav">
@@ -71,10 +71,10 @@
       </div>
       <img src="assets/img/5-pairs.jpg" alt="Pairs screen listing folders and their clouds" loading="lazy" width="1080" height="2280">
     </article>
-    <article class="tile reveal"><span class="ic b">&#9889;</span><h3>Instant sync<span class="tag-pro">PRO</span></h3><p>New photos go up moments after you take them, even with the app closed.</p></article>
-    <article class="tile reveal"><span class="ic o">&#9636;</span><h3>Any folder</h3><p>Camera, screenshots, WhatsApp, documents. The folder structure comes with them.</p></article>
-    <article class="tile reveal"><span class="ic b">&#9678;</span><h3>See before it syncs<span class="tag-pro">PRO</span></h3><p>Preview a sync: what goes up, what comes down, and anything it would remove.</p></article>
-    <article class="tile reveal"><span class="ic o">&#9881;</span><h3>Your rules</h3><p>Wi-Fi only, while charging, battery level, how often. Or just tap Sync now.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Instant sync<span class="tag-pro">PRO</span></h3><p>New photos go up moments after you take them, even with the app closed.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg><h3>Any folder</h3><p>Camera, screenshots, WhatsApp, documents. The folder structure comes with them.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><h3>See before it syncs<span class="tag-pro">PRO</span></h3><p>Preview a sync: what goes up, what comes down, and anything it would remove.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><h3>Your rules</h3><p>Wi-Fi only, while charging, battery level, how often. Or just tap Sync now.</p></article>
     <article class="tile wide reveal">
       <div>
         <h3>Eight at a time<span class="tag-pro">PRO</span></h3>
@@ -186,7 +186,7 @@
 </footer>
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});document.querySelectorAll('.bento,.pf-grid,.checks,.steps,.plans,.stats').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.transitionDelay=(i*70)+'ms'})})})();
 </script>
 <script>
 (function(){var t=document.getElementById('tick');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
