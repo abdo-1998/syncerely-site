@@ -127,9 +127,19 @@ details p{color:var(--sub);margin-top:10px}
   .nav .btn-sm{margin-left:auto}
 }
 @media (max-width:600px){
-  .sec{padding:72px 16px}.wrap{padding:0 16px}
-  .bento{grid-template-columns:1fr}
-  .tile.big,.tile.wide{grid-column:auto}
+  .sec{padding:56px 16px}.wrap{padding:0 16px}
+  .hero{padding:40px 0 56px}
+  .phone{width:min(240px,64vw)}
+  .bento{grid-template-columns:1fr 1fr;gap:10px}
+  .tile{padding:16px;border-radius:18px}
+  .tile h3{font-size:16px}
+  .tile p{font-size:13px}
+  .ic{width:34px;height:34px;font-size:16px;margin-bottom:10px}
+  .tile.big,.tile.wide{grid-column:span 2}
+  .shots{margin-bottom:8px}
+  .shots img{width:170px;border-radius:20px}
+  #pricing{padding-top:40px}
+  h2{margin-bottom:20px}
   .tile.wide{grid-template-columns:1fr}
   .tile.wide img{width:60%;margin:0 auto -60px}
   .plans{grid-template-columns:1fr}
