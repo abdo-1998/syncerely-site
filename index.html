@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
 <header class="nav">
@@ -20,7 +20,7 @@
       <span>Syncerely</span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#features">Features</a><a href="#safety">Safety</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#features">Features</a><a href="#pro">Pro</a><a href="#safety">Safety</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-sm" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Join the beta</a>
   </div>
@@ -45,11 +45,19 @@
       </ul>
     </div>
     <div class="hero-art reveal">
-      <div class="phone tilt"><img src="assets/img/1-home.jpg" alt="Syncerely's Home screen: all pairs up to date" width="900" height="1900"></div>
+      <div class="phone tilt"><img src="assets/img/1-home.jpg" alt="Syncerely's Home screen: all pairs up to date" width="1080" height="2280"></div>
       <div class="float f1"><span class="ok">&#10003;</span> 128 photos verified</div>
+      <div class="ticker" aria-hidden="true"><span class="pulse"></span><span id="tick">Uploading IMG_2041.jpg</span></div>
       <div class="float f2"><span class="warn">&#8645;</span> Conflict: kept both</div>
     </div>
   </div>
+</section>
+
+<section class="stats wrap reveal" aria-label="At a glance">
+  <div><b>3</b><span>clouds: Dropbox, OneDrive, Google Drive</span></div>
+  <div><b>2-way</b><span>or one-way, per folder</span></div>
+  <div><b>8</b><span>transfers at once with Pro</span></div>
+  <div><b>100%</b><span>of copies checked before they count</span></div>
 </section>
 
 <section id="features" class="wrap sec">
@@ -61,7 +69,7 @@
         <h3>Two-way, or one-way</h3>
         <p>Keep both sides matched, back up to the cloud only, or bring a cloud folder down to the phone. Each folder pair has its own setting.</p>
       </div>
-      <img src="assets/img/5-pairs.jpg" alt="Pairs screen listing folders and their clouds" loading="lazy" width="900" height="1900">
+      <img src="assets/img/5-pairs.jpg" alt="Pairs screen listing folders and their clouds" loading="lazy" width="1080" height="2280">
     </article>
     <article class="tile reveal"><span class="ic b">&#9889;</span><h3>Instant sync<span class="tag-pro">PRO</span></h3><p>New photos go up moments after you take them, even with the app closed.</p></article>
     <article class="tile reveal"><span class="ic o">&#9636;</span><h3>Any folder</h3><p>Camera, screenshots, WhatsApp, documents. The folder structure comes with them.</p></article>
@@ -72,7 +80,7 @@
         <h3>Eight at a time<span class="tag-pro">PRO</span></h3>
         <p>Uploads and downloads run side by side, and big videos resume where they stopped instead of starting over.</p>
       </div>
-      <img src="assets/img/8-syncing.jpg" alt="A sync in progress with several files moving at once" loading="lazy" width="900" height="1900">
+      <img src="assets/img/8-syncing.jpg" alt="A sync in progress with several files moving at once" loading="lazy" width="1080" height="2280">
     </article>
   </div>
 </section>
@@ -102,10 +110,33 @@
     <li class="reveal"><span>3</span><h3>Start syncing</h3><p>It keeps going in the background. Home shows what changed today.</p></li>
   </ol>
   <div class="shots reveal" aria-label="Screens from the app">
-    <img src="assets/img/1-home.jpg" alt="Home" loading="lazy" width="900" height="1900">
-    <img src="assets/img/3-preview-sync.jpg" alt="Preview sync" loading="lazy" width="900" height="1900">
-    <img src="assets/img/5-pairs.jpg" alt="Pairs" loading="lazy" width="900" height="1900">
-    <img src="assets/img/8-syncing.jpg" alt="Syncing" loading="lazy" width="900" height="1900">
+    <img src="assets/img/1-home.jpg" alt="Home" loading="lazy" width="1080" height="2280">
+    <img src="assets/img/2-home-new-files.jpg" alt="New files on Home" loading="lazy" width="1080" height="2280">
+    <img src="assets/img/3-preview-sync.jpg" alt="Preview sync" loading="lazy" width="1080" height="2280">
+    <img src="assets/img/4-new-pair.jpg" alt="New folder pair" loading="lazy" width="1080" height="2280">
+    <img src="assets/img/5-pairs.jpg" alt="Pairs" loading="lazy" width="1080" height="2280">
+    <img src="assets/img/6-activity.jpg" alt="Activity" loading="lazy" width="1080" height="2280">
+    <img src="assets/img/7-background-sync.jpg" alt="Background sync" loading="lazy" width="1080" height="2280">
+    <img src="assets/img/8-syncing.jpg" alt="Syncing" loading="lazy" width="1080" height="2280">
+  </div>
+</section>
+
+<section id="pro" class="sec pro-sec">
+  <div class="wrap">
+    <p class="kicker reveal">Syncerely Pro</p>
+    <h2 class="reveal">Everything, everywhere, <span class="grad">all at once.</span></h2>
+    <p class="lede reveal">Pro lifts every limit and adds the tools that make syncing feel effortless. Try it free for 7 days.</p>
+    <div class="pf-grid">
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Instant sync</h3><p>New photos and videos go up within a minute of taking them, even with the app closed.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg><h3>Unlimited folders and clouds</h3><p>Every folder you care about, to Dropbox, OneDrive and Google Drive at the same time.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><h3>Preview sync</h3><p>See exactly what a sync will upload, download or remove, and untick anything first.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zM6 8v12h12V8M10 12h4"/></svg><h3>Free up space</h3><p>Remove phone copies once they're safely in the cloud, checked by size and checksum.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg><h3>Documents, RAW and edits</h3><p>PDFs, Office files, ebooks, RAW photos and .xmp edit files sync too.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 6"/></svg><h3>Cloud changes on Home</h3><p>Home shows what changed in your clouds, so nothing surprises you.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><h3>8 transfers at once</h3><p>Big libraries move fast, and interrupted videos resume instead of starting over.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V4h6v3"/></svg><h3>30-day trash</h3><p>Anything a sync removes from your phone stays restorable for a month.</p></article>
+    <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-1-1-1-2-1h-2a2 2 0 0 1-2-2V7c0-1 0-2-1-2-1-1-1-2-2-2z"/></svg><h3>Themes</h3><p>Colour themes and pure black, on top of light and dark.</p></article>
+    </div>
   </div>
 </section>
 
@@ -128,7 +159,7 @@
   <p class="note reveal">Prices are shown in the app and on Google Play, in your currency.</p>
 </section>
 
-<section id="faq" class="wrap sec narrow">
+<section id="faq" class="wrap sec">
   <p class="kicker reveal">FAQ</p>
   <h2 class="reveal">Questions</h2>
   <details class="reveal"><summary>Do my photos go through your servers?</summary><p>No. Files travel directly between your phone and your own cloud account. Syncerely has no server that sees them.</p></details>
@@ -156,6 +187,11 @@
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+(function(){var t=document.getElementById('tick');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var m=['Uploading IMG_2041.jpg','Verified: size and checksum match','Downloading Holiday.mov','Up to date \u2713'],i=0;
+setInterval(function(){i=(i+1)%m.length;t.style.opacity=0;setTimeout(function(){t.textContent=m[i];t.style.opacity=1},250)},2200)})();
 </script>
 </body>
 </html>
