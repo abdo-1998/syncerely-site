@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Syncerely messages</title>
+<style>
+:root{--bg:#0c1220;--card:#1a2133;--field:#232a3b;--line:#2c3550;--text:#e6e9f2;--sub:#9aa3b8;--blue:#a9c1f7;--amber:#f6c177;--amberBg:#3a2a17;--red:#f28b82;--green:#8fd6a5}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6fb;--card:#fff;--field:#eef1f7;--line:#dde2ee;--text:#1b2233;--sub:#5d6680;--blue:#3d63c9;--amber:#a36410;--amberBg:#fdf0dc;--red:#c0392b;--green:#2e8b57}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:17px;margin:28px 0 10px}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-top:10px}
+label{display:block;font-size:13px;color:var(--sub);margin:14px 0 6px}
+input,textarea,select{width:100%;background:var(--field);color:var(--text);border:0;border-radius:12px;padding:12px 14px;font:inherit;outline:none}
+input:focus,textarea:focus{box-shadow:0 0 0 2px var(--blue)}
+textarea{min-height:84px;resize:vertical}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.seg{display:flex;background:var(--field);border-radius:999px;padding:4px}
+.seg button{flex:1;border:0;background:none;color:var(--sub);padding:9px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--text)}
+.seg button.on.crit{color:var(--amber)}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:600;cursor:pointer;background:var(--blue);color:var(--bg);margin-top:18px}
+.btn:disabled{opacity:.45;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+.msg{display:flex;gap:10px;border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--field)}
+.msg.crit{background:var(--amberBg)}
+.msg .ic{width:20px;height:20px;flex:none;margin-top:2px;color:var(--blue)}
+.msg.crit .ic{color:var(--amber)}
+.msg b{display:block}.msg p{margin:2px 0 0;color:var(--sub);font-size:13px}
+.pill{display:inline-block;margin-top:8px;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;background:var(--amber);color:var(--amberBg)}
+.meta{font-size:12px;color:var(--sub);margin-top:6px}
+.rm{flex:none;align-self:flex-start;border:0;background:none;color:var(--red);font:inherit;font-weight:600;cursor:pointer;padding:2px 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:0;background:var(--field);color:var(--sub);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chips button.on{background:var(--blue);color:var(--bg)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.btn .spin{width:16px;height:16px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.b-live{background:rgba(143,214,165,.18);color:var(--green)}.b-pub{background:rgba(169,193,247,.18);color:var(--blue)}
+.b-sched{background:rgba(246,193,119,.18);color:var(--amber)}.b-end{background:rgba(154,163,184,.18);color:var(--sub)}
+.steps{margin-top:14px;font-size:13px;display:grid;gap:6px}.steps div{color:var(--sub)}.steps .done{color:var(--green)}.steps .now{color:var(--text)}
+.head{display:flex;align-items:center;justify-content:space-between}.head h2{margin:28px 0 10px}
+.link{border:0;background:none;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 0}
+.msg.gone{opacity:.55}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1}
+.bulk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 10px 8px 14px;margin-bottom:6px;font-size:14px}.bulk span{flex:1}.bulk .btn{width:auto;margin:0;padding:9px 16px}
+.danger{background:var(--red);color:var(--bg)}
+.pick{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.q{display:flex;align-items:center;gap:8px;background:var(--field);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px}.q span{flex:1}.q button{border:0;background:none;color:var(--sub);font-size:18px;cursor:pointer}
+.note{font-size:13px;margin-top:12px;min-height:20px}
+.ok{color:var(--green)}.err{color:var(--red)}
+.empty{color:var(--sub);font-size:14px;padding:6px 2px}
+a{color:var(--blue)}
+details{margin-top:14px}summary{cursor:pointer;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Syncerely messages</h1>
+  <div class="sub">What you post here shows on every user's Home: within about 2 minutes in open apps, otherwise the next time the app opens.</div>
+
+  <section id="signin" class="card" hidden>
+    <b>Connect to GitHub, once on this device</b>
+    <p class="sub">Paste a GitHub token that can change this site's files. It stays in this browser only.</p>
+    <details><summary>How to make the token</summary>
+      <ol class="sub" style="padding-left:18px">
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub, new fine-grained token</a>.</li>
+        <li>Name it "Syncerely messages". Repository access: <b>Only select repositories</b>, pick <b>syncerely-site</b>.</li>
+        <li>Permissions, Repository: <b>Contents: Read and write</b>. Nothing else.</li>
+        <li>Generate, copy, and paste it here.</li>
+      </ol>
+    </details>
+    <label for="token">Token</label>
+    <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+    <button class="btn" id="connect">Connect</button>
+    <div class="note" id="signinNote"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="head"><h2>Messages</h2><button class="link" id="refresh">Refresh</button></div>
+    <div class="sub" id="siteState"></div>
+    <div class="bulk" id="bulk" hidden><span id="bulkCount"></span><button class="link" id="bulkClear">Clear</button><button class="btn danger" id="bulkRemove">Remove selected</button></div>
+    <div id="live"><div class="empty">Loading…</div></div>
+
+    <h2>New message</h2>
+    <div class="card">
+      <div class="seg" id="kind"><button data-k="normal" class="on">Normal</button><button data-k="critical">Critical</button></div>
+      <div class="sub" id="kindNote" style="margin-top:8px">A card with a close button.</div>
+      <label for="title">Title</label>
+      <input id="title" maxlength="80" placeholder="Google Drive is slow today">
+      <label for="text">Text</label>
+      <textarea id="text" maxlength="400" placeholder="Uploads may take longer until tonight. Nothing is lost; syncs carry on."></textarea>
+      <label for="link">Link (optional)</label>
+      <select id="linkKind"><option value="">None</option><option value="play">Play Store (button says Update)</option><option value="url">A web page</option></select>
+      <input id="link" placeholder="https://…" style="margin-top:8px" hidden>
+      <label>How long it shows</label>
+      <div class="chips" id="dur"><button data-h="1">1 hour</button><button data-h="6">6 hours</button><button data-h="24">1 day</button><button data-h="168">1 week</button><button data-h="0" class="on">Until removed</button></div>
+      <div class="row">
+        <div><label for="starts">Starts</label><input id="starts" type="datetime-local"></div>
+        <div><label for="ends">Ends</label><input id="ends" type="datetime-local"></div>
+      </div>
+      <div class="sub" style="margin-top:6px">Your time zone. Empty Starts means now; empty Ends means until you remove it. Phones pick it up within about 2 minutes.</div>
+      <div class="row">
+        <div><label for="minV">From app version</label><input id="minV" inputmode="numeric" placeholder="e.g. 110"></div>
+        <div><label for="maxV">Up to app version</label><input id="maxV" inputmode="numeric" placeholder="e.g. 118"></div>
+      </div>
+      <div class="sub" style="margin-top:6px">Leave both empty for every version. The version number is in brackets on Settings' Report a problem, e.g. "0.1.116 (118)" is 118.</div>
+      <label>Preview</label>
+      <div id="preview"></div>
+      <div id="queue"></div>
+      <div class="row2"><button class="btn ghost" id="addq" disabled>Add to batch</button><button class="btn" id="post" disabled>Post message</button></div>
+      <div class="note" id="postNote"></div>
+      <div class="steps" id="steps" hidden></div>
+    </div>
+
+    <details><summary>This device</summary>
+      <p class="sub">Connected with a token saved in this browser.</p>
+      <button class="btn ghost" id="signout">Forget the token on this device</button>
+    </details>
+  </section>
+</main>
+<script>
+const REPO="abdo-1998/syncerely-site", FILE="messages.json", API=`https://api.github.com/repos/${REPO}/contents/${FILE}`;
+const PLAY="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syncerely";
+const PUBLIC="https://abdo-1998.github.io/syncerely-site/messages.json";
+const $=id=>document.getElementById(id);
+let selected=new Set(), queue=[];
+let token=null, kind="normal", current={messages:[]}, sha=null, site=null, siteAt=0, watching=null;
+const SPIN='<span class="spin"></span>';
+const busy=(btn,label)=>{btn.dataset.label=btn.dataset.label||btn.innerHTML;btn.disabled=true;btn.innerHTML=SPIN+label};
+const idle=btn=>{if(btn.dataset.label){btn.innerHTML=btn.dataset.label;delete btn.dataset.label}btn.disabled=false};
+try{token=localStorage.getItem("ghToken")}catch(e){}
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ICON={normal:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16z"/></svg>',critical:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>'};
+function status(m){
+  const now=Date.now(), today=new Date().toISOString().slice(0,10);
+  if((m.endsAt&&m.endsAt<=now)||(m.expires&&m.expires<today))return ["Ended","b-end","Phones no longer show it. Remove it to tidy up."];
+  if(site&&!site.some(x=>x.id===m.id))return ["Publishing","b-pub","Saved; the site updates in about a minute."];
+  if(m.startsAt&&m.startsAt>now)return ["Scheduled","b-sched",""];
+  return site?["Live","b-live",""]:["","",""];
+}
+function card(m,removable,gone){
+  const crit=m.severity==="critical";
+  const [st,cls,why]=removable&&!gone?status(m):gone?["Removing","b-pub","Removed; still on the site for about a minute."]:["","",""];
+  const btn=crit&&m.link?`<div><span class="pill">${m.link.includes("play.google.com")?"Update":"Read more"}</span></div>`:"";
+  const when=t=>new Date(t).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+  const meta=[m.startsAt&&m.startsAt>Date.now()?`from ${when(m.startsAt)}`:"",m.endsAt?`until ${when(m.endsAt)}`:"",m.expires?`until ${m.expires}`:"",m.minVersion!=null||m.maxVersion!=null?`versions ${m.minVersion??"any"}–${m.maxVersion??"any"}`:"",removable?`id ${m.id}`:""].filter(Boolean).join(" · ");
+  const badge=st?`<span class="badge ${cls}" title="${esc(why)}">${st}</span>`:"";
+  const pick=removable&&!gone?`<input type="checkbox" class="pick" data-id="${esc(m.id)}" ${selected.has(m.id)?"checked":""} aria-label="Select">`:"";
+  return `<div class="msg ${crit?"crit":""} ${gone?"gone":""}">${pick}${ICON[crit?"critical":"normal"]}<div style="flex:1;min-width:0"><b>${esc(m.title||"Title")}</b>${badge}<p>${esc(m.text||"Text")}</p>${btn}${meta?`<div class="meta">${esc(meta)}</div>`:""}${why&&st!=="Live"?`<div class="meta">${esc(why)}</div>`:""}</div>${removable&&!gone?`<button class="rm" data-id="${esc(m.id)}">Remove</button>`:""}</div>`;
+}
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
+const b64e=s=>{const b=new TextEncoder().encode(s);let x="";b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+async function gh(method,body){
+  const r=await fetch(API+(method==="GET"?`?t=${Date.now()}`:""),{method,headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
+  if(!r.ok){const e=new Error(r.status===401?"The token isn't valid any more. Forget it and connect again.":r.status===404||r.status===403?"The token can't change syncerely-site. Check it has Contents: Read and write on that repo.":r.status===409?"Someone changed the messages meanwhile. Try again.":`GitHub said ${r.status}.`);e.status=r.status;throw e}
+  return r.json();
+}
+async function readSite(){
+  try{const r=await fetch(PUBLIC+"?t="+Date.now(),{cache:"no-store"});site=(await r.json()).messages||[];siteAt=Date.now()}catch(e){site=null}
+}
+async function load(){
+  const [f]=await Promise.all([gh("GET"),readSite()]);sha=f.sha;
+  try{current=JSON.parse(b64d(f.content));}catch(e){current={messages:[]}}
+  current.messages=current.messages||[];render();
+}
+function render(){
+  const gone=site?site.filter(x=>!current.messages.some(m=>m.id===x.id)):[];
+  const html=current.messages.map(m=>card(m,true,false)).concat(gone.map(m=>card(m,true,true))).join("");
+  $("live").innerHTML=html||'<div class="empty">No messages. Users see nothing extra on Home.</div>';
+  document.querySelectorAll(".rm").forEach(b=>b.onclick=()=>remove(b.dataset.id,b));
+  // Tick several, then remove them in one go (one commit).
+  [...selected].forEach(id=>{if(!current.messages.some(m=>m.id===id))selected.delete(id)});
+  document.querySelectorAll(".pick").forEach(c=>c.onchange=()=>{c.checked?selected.add(c.dataset.id):selected.delete(c.dataset.id);bulkBar()});
+  bulkBar();
+  const pending=current.messages.some(m=>status(m)[0]==="Publishing")||gone.length>0;
+  $("siteState").innerHTML=site===null?"Couldn't read the public site just now.":pending?SPIN+"The site is updating. This list follows it.":`Site checked ${new Date(siteAt).toLocaleTimeString(undefined,{timeStyle:"short"})}. Open apps pick changes up within about a minute after the site updates.`;
+  if(pending&&!watching)watch();
+}
+// While something is publishing, re-read the public site every 5 s (up to 3 minutes).
+function watch(){
+  const start=Date.now();
+  watching=setInterval(async()=>{
+    await readSite();render();
+    const pending=current.messages.some(m=>status(m)[0]==="Publishing")||(site||[]).some(x=>!current.messages.some(m=>m.id===x.id));
+    if(!pending||Date.now()-start>180000){clearInterval(watching);watching=null;render()}
+  },5000);
+}
+function bulkBar(){
+  $("bulk").hidden=selected.size===0;
+  $("bulkCount").textContent=`${selected.size} selected`;
+  $("bulkRemove").textContent=selected.size===1?"Remove 1":`Remove ${selected.size}`;
+}
+async function save(next,what){
+  const f=await gh("GET");
+  const body={message:what,content:b64e(JSON.stringify(next,null,2)+"\n"),sha:f.sha};
+  await gh("PUT",body);await load();
+}
+async function remove(id,btn){
+  const m=current.messages.find(x=>x.id===id);
+  if(!confirm(`Remove "${m?m.title:id}"? Open apps drop it within about 2 minutes.`))return;
+  if(btn)busy(btn,"Removing");
+  try{await save({...current,messages:current.messages.filter(x=>x.id!==id)},`Remove message ${id}`)}catch(e){if(btn)idle(btn);alert(e.message)}
+}
+function draft(){
+  const m={title:$("title").value.trim(),text:$("text").value.trim().replace(/\s+/g," ")};
+  if(kind==="critical")m.severity="critical";
+  const lk=$("linkKind").value;
+  if(lk==="play")m.link=PLAY;else if(lk==="url"&&$("link").value.trim())m.link=$("link").value.trim();
+  const st=$("starts").value?new Date($("starts").value).getTime():null, en=$("ends").value?new Date($("ends").value).getTime():null;
+  if(st&&st>Date.now())m.startsAt=st;
+  if(en)m.endsAt=en;
+  const a=parseInt($("minV").value,10),z=parseInt($("maxV").value,10);
+  if(!isNaN(a))m.minVersion=a;if(!isNaN(z))m.maxVersion=z;
+  return m;
+}
+function problem(m){
+  if(!m.title||!m.text)return "Add a title and a text.";
+  if(m.link&&!m.link.startsWith("https://"))return "The web page must start with https://";
+  if(m.minVersion!=null&&m.maxVersion!=null&&m.minVersion>m.maxVersion)return "From version is above Up to version.";
+  if(m.endsAt&&m.endsAt<=Date.now())return "Ends is in the past.";
+  if(m.endsAt&&m.startsAt&&m.endsAt<=m.startsAt)return "Ends is before Starts.";
+  return null;
+}
+function update(){
+  const m=draft();$("preview").innerHTML=card(m,false);
+  const p=problem(m),filled=m.title||m.text;
+  $("addq").disabled=!!p;
+  $("post").disabled=filled?!!p:queue.length===0;
+  const n=queue.length+(filled&&!p?1:0);
+  $("post").textContent=n>1?`Post ${n} messages`:"Post message";
+  note("postNote",filled?(p||""):"",false);
+}
+function note(id,t,ok){const n=$(id);n.textContent=t;n.className="note "+(ok?"ok":"err")}
+document.querySelectorAll("#kind button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll("#kind button").forEach(x=>x.className=x===b?("on"+(kind==="critical"?" crit":"")):"");$("kindNote").textContent=kind==="critical"?"Warning colour, also one notification, no close button. It goes when it no longer applies, so set an end time or Up to version.":"A card with a close button.";update()});
+["title","text","link","minV","maxV"].forEach(id=>$(id).oninput=update);
+const local=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+function pick(h){document.querySelectorAll("#dur button").forEach(b=>b.className=b.dataset.h==String(h)?"on":"");
+  if(h===null)return;const base=$("starts").value?new Date($("starts").value).getTime():Date.now();$("ends").value=h?local(base+h*3600000):"";update()}
+document.querySelectorAll("#dur button").forEach(b=>b.onclick=()=>pick(+b.dataset.h));
+["starts","ends"].forEach(id=>$(id).oninput=()=>{if(id==="ends")pick(null);else{const on=document.querySelector("#dur button.on");if(on&&+on.dataset.h)pick(+on.dataset.h)}update()});
+$("linkKind").onchange=()=>{$("link").hidden=$("linkKind").value!=="url";update()};
+function withId(m){
+  const slug=m.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
+  return {id:`${new Date().toISOString().slice(0,10)}-${slug}-${Math.random().toString(36).slice(2,6)}`,...m};
+}
+function clearForm(){["title","text","link","starts","ends","minV","maxV"].forEach(id=>$(id).value="");pick(0);$("linkKind").value="";$("link").hidden=true;update()}
+function renderQueue(){
+  $("queue").innerHTML=queue.length?`<label style="margin-top:14px">Ready to post (${queue.length})</label>`+queue.map((m,i)=>`<div class="q"><span>${m.severity==="critical"?"⚠ ":""}${esc(m.title)}</span><button data-i="${i}" aria-label="Take out">×</button></div>`).join(""):"";
+  document.querySelectorAll("#queue button").forEach(b=>b.onclick=()=>{queue.splice(+b.dataset.i,1);renderQueue();update()});
+}
+// Keep this one and write the next; Post sends them all as one change.
+$("addq").onclick=()=>{const m=draft(),p=problem(m);if(p)return note("postNote",p,false);queue.push(withId(m));clearForm();renderQueue();note("postNote",`Added. Write the next one, or Post to send ${queue.length===1?"it":"all "+queue.length}.`,true)};
+$("bulkClear").onclick=()=>{selected.clear();render()};
+$("bulkRemove").onclick=async()=>{
+  const ids=[...selected];if(!ids.length)return;
+  if(!confirm(`Remove ${ids.length===1?"this message":ids.length+" messages"}? Open apps drop ${ids.length===1?"it":"them"} within about 2 minutes.`))return;
+  busy($("bulkRemove"),"Removing");
+  try{await save({...current,messages:current.messages.filter(x=>!selected.has(x.id))},`Remove ${ids.length} message${ids.length===1?"":"s"}`);selected.clear();render()}
+  catch(e){alert(e.message)}finally{idle($("bulkRemove"));bulkBar()}
+};
+$("post").onclick=async()=>{
+  const m=draft(),filled=m.title||m.text;
+  if(filled){const p=problem(m);if(p)return note("postNote",p,false)}
+  const batch=[...queue,...(filled?[withId(m)]:[])];if(!batch.length)return;
+  const ordered=batch[batch.length-1];
+  busy($("post"),"Posting");note("postNote","",true);
+  const t0=Date.now(),steps=$("steps");steps.hidden=false;
+  const show=(a,b,c)=>steps.innerHTML=`<div class="${a}">${a==="now"?SPIN:"✓ "}Saved to GitHub</div><div class="${b}">${b==="now"?SPIN:b==="done"?"✓ ":"○ "}Live on the site${b==="done"?` (after ${Math.round((Date.now()-t0)/1000)} s)`:""}</div><div class="${c}">${c==="done"?"✓ ":"○ "}Phones: open apps within about a minute, others when opened</div>`;
+  show("now","","");
+  try{await save({...current,messages:[...current.messages,...batch]},batch.length===1?`Post message: ${batch[0].title}`:`Post ${batch.length} messages`);
+    queue=[];renderQueue();idle($("post"));clearForm();
+    show("done","now","");
+    const until=Date.now()+180000;
+    while(Date.now()<until){await new Promise(r=>setTimeout(r,4000));await readSite();render();if(site&&site.some(x=>x.id===ordered.id)){show("done","done","done");return}}
+    steps.innerHTML+='<div class="err">The site hasn\'t updated after 3 minutes. GitHub may be slow; Refresh later.</div>';
+  }catch(e){idle($("post"));steps.hidden=true;note("postNote",e.message,false)}
+};
+$("connect").onclick=async()=>{
+  token=$("token").value.trim();if(!token)return;
+  busy($("connect"),"Checking");note("signinNote","",true);
+  try{await load();try{localStorage.setItem("ghToken",token)}catch(e){}show(true)}catch(e){token=null;note("signinNote",e.message,false)}finally{idle($("connect"))}
+};
+$("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token=null;show(false)};
+function show(on){$("signin").hidden=on;$("app").hidden=!on;if(on)update()}
+$("refresh").onclick=async()=>{busy($("refresh"),"Refreshing");try{await load()}catch(e){$("live").innerHTML=`<div class="empty err">${esc(e.message)}</div>`}finally{idle($("refresh"))}};
+if(token){show(true);$("live").innerHTML=`<div class="empty">${SPIN}Loading…</div>`;load().catch(e=>{$("live").innerHTML=`<div class="empty err">${esc(e.message)}</div>`})}else show(false);
+</script>
+</body>
+</html>
