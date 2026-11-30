@@ -383,3 +383,6 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 .phone-btn .device{transition:scale .55s cubic-bezier(.34,1.56,.64,1)}
 .phone-btn.down .device{scale:.955;transition:scale .18s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:901px){.phone-btn .phone,.device{width:290px}.device{border-radius:48px}.device img{border-radius:41px}.device .btns{top:130px;height:64px}}
+.nav{margin-bottom:-64px}
+.hero,.doc-hero{padding-top:136px}
+@media (max-width:600px){.hero{padding-top:104px}.doc-hero{padding-top:100px}}
