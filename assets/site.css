@@ -319,3 +319,4 @@ a:active,button:active,summary:active{transform:scale(.97)}
 .ticker{left:20%;bottom:-2px}
 .tap-hint{left:20%;bottom:-38px}
 @media (max-width:600px){.phone-btn .phone{width:190px}.cloud-cards{right:0}.f1{left:0}.ticker,.tap-hint{left:34%}}
+@media (max-width:600px){.pf-grid .pf,.pf-grid .pf:hover{box-shadow:none!important;transform:none!important}}
