@@ -368,3 +368,7 @@ img{-webkit-touch-callout:none;pointer-events:none}
   .ticker{position:static;translate:none;transform:none;margin-top:16px}
   .tap-hint{position:static;translate:none;margin-top:10px}
 }
+.cc.hit{transform:none;border-color:rgba(165,205,181,.3)}
+.cc{transition:border-color .8s ease}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(165,205,181,.22)}100%{box-shadow:0 0 0 6px rgba(165,205,181,0)}}
+.cc.hit .ring{animation:halo .9s ease-out}

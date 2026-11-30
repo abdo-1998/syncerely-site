@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=20">
 </head>
 <body>
 <header class="nav top">
@@ -47,7 +47,7 @@
     <div class="hero-art reveal" id="heroArt">
       <canvas id="fx" aria-hidden="true"></canvas>
       <button class="phone-btn" id="phoneBtn" type="button" aria-label="Sync a burst of photos">
-        <div class="phone tilt3d device"><span class="cam"></span><span class="btns"></span><img src="assets/img/1-home.jpg" alt="Syncerely's Home screen: all pairs up to date" width="1080" height="2280"><span class="shine"></span></div>
+        <div class="phone tilt3d device"><span class="cam"></span><span class="btns"></span><img src="assets/img/1-home.jpg" alt="Syncerely's Home screen: all pairs up to date" width="720" height="1520"><span class="shine"></span></div>
       </button>
       <div class="cloud-cards" aria-hidden="true">
         <div class="cc" data-c="0"><span class="ci" style="--c:#4C8DFF"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg></span><div><b>Dropbox</b><small><em data-n="1204">1,204</em> files synced</small></div><span class="ring"></span></div>
@@ -77,7 +77,7 @@
         <h3>Two-way, or one-way</h3>
         <p>Keep both sides matched, back up to the cloud only, or bring a cloud folder down to the phone. Each folder pair has its own setting.</p>
       </div>
-      <img src="assets/img/5-pairs.jpg" alt="Pairs screen listing folders and their clouds" loading="lazy" width="1080" height="2280">
+      <img src="assets/img/5-pairs.jpg" alt="Pairs screen listing folders and their clouds" loading="lazy" width="720" height="1520">
     </article>
     <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Instant sync<span class="tag-pro">PRO</span></h3><p>New photos go up moments after you take them, even with the app closed.</p></article>
     <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg><h3>Any folder</h3><p>Camera, screenshots, WhatsApp, documents. The folder structure comes with them.</p></article>
@@ -88,7 +88,7 @@
         <h3>Eight at a time<span class="tag-pro">PRO</span></h3>
         <p>Uploads and downloads run side by side, and big videos resume where they stopped instead of starting over.</p>
       </div>
-      <img src="assets/img/8-syncing.jpg" alt="A sync in progress with several files moving at once" loading="lazy" width="1080" height="2280">
+      <img src="assets/img/8-syncing.jpg" alt="A sync in progress with several files moving at once" loading="lazy" width="720" height="1520">
     </article>
   </div>
 </section>
@@ -118,14 +118,14 @@
     <li class="reveal"><span>3</span><h3>Start syncing</h3><p>It keeps going in the background. Home shows what changed today.</p></li>
   </ol>
   <div class="shots reveal" aria-label="Screens from the app">
-    <img src="assets/img/1-home.jpg" alt="Home" loading="lazy" width="1080" height="2280">
-    <img src="assets/img/2-home-new-files.jpg" alt="New files on Home" loading="lazy" width="1080" height="2280">
-    <img src="assets/img/3-preview-sync.jpg" alt="Preview sync" loading="lazy" width="1080" height="2280">
-    <img src="assets/img/4-new-pair.jpg" alt="New folder pair" loading="lazy" width="1080" height="2280">
-    <img src="assets/img/5-pairs.jpg" alt="Pairs" loading="lazy" width="1080" height="2280">
-    <img src="assets/img/6-activity.jpg" alt="Activity" loading="lazy" width="1080" height="2280">
-    <img src="assets/img/7-background-sync.jpg" alt="Background sync" loading="lazy" width="1080" height="2280">
-    <img src="assets/img/8-syncing.jpg" alt="Syncing" loading="lazy" width="1080" height="2280">
+    <img src="assets/img/1-home.jpg" alt="Home" loading="lazy" width="720" height="1520">
+    <img src="assets/img/2-home-new-files.jpg" alt="New files on Home" loading="lazy" width="720" height="1520">
+    <img src="assets/img/3-preview-sync.jpg" alt="Preview sync" loading="lazy" width="720" height="1520">
+    <img src="assets/img/4-new-pair.jpg" alt="New folder pair" loading="lazy" width="720" height="1520">
+    <img src="assets/img/5-pairs.jpg" alt="Pairs" loading="lazy" width="720" height="1520">
+    <img src="assets/img/6-activity.jpg" alt="Activity" loading="lazy" width="720" height="1520">
+    <img src="assets/img/7-background-sync.jpg" alt="Background sync" loading="lazy" width="720" height="1520">
+    <img src="assets/img/8-syncing.jpg" alt="Syncing" loading="lazy" width="720" height="1520">
   </div>
 </section>
 
@@ -253,12 +253,12 @@ function size(){var r=art.getBoundingClientRect();W=r.width;H=r.height;cv.width=
 size();addEventListener('resize',size);
 function pt(el){var a=art.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2,w:b.width,h:b.height}}
 function spawn(n,burst){var p=pt(ph);for(var k=0;k<n;k++){var c=Math.random()*3|0,t=pt(cards[c]);var L=lines[c]||{sx:p.x,sy:p.y,cx:(p.x+t.x)/2,cy:p.y-80,tx:t.x-t.w/2,ty:t.y};parts.push({sx:L.sx,sy:L.sy,tx:L.tx,ty:L.ty,c:c,t:0,sp:(burst?.012:.008)+Math.random()*.008,s:5+Math.random()*3,col:cols[Math.random()*3|0],cx:L.cx,cy:L.cy,d:burst?k*18:0})}}
-function land(c){var em=cards[c].querySelector('em');var n=+em.dataset.n+1;em.dataset.n=n;em.textContent=n.toLocaleString('en-GB');cards[c].classList.remove('hit');void cards[c].offsetWidth;cards[c].classList.add('hit');count++;ver.textContent=count}
+var hitAt=[0,0,0];function land(c){var em=cards[c].querySelector('em');var n=+em.dataset.n+1;em.dataset.n=n;em.textContent=n.toLocaleString('en-GB');var now=performance.now();if(now-hitAt[c]>700){hitAt[c]=now;cards[c].classList.remove('hit');void cards[c].offsetWidth;cards[c].classList.add('hit')}count++;ver.textContent=count}
 function frame(){ctx.clearRect(0,0,W,H);var P=pt(ph);for(var c=0;c<3;c++){var T=pt(cards[c]),narrow=W<600,sx,sy,tx2,ty2,cx,cy;if(narrow){sx=P.x+(c-1)*P.w*.25;sy=P.y+P.h*.42;tx2=T.x;ty2=T.y-T.h/2;cx=(sx+tx2)/2;cy=(sy+ty2)/2+10}else{sx=P.x+P.w*.42;sy=P.y-30+c*30;tx2=T.x-T.w/2;ty2=T.y;cx=(sx+tx2)/2;cy=(sy+ty2)/2-40}var g=narrow?ctx.createLinearGradient(0,sy,0,ty2):ctx.createLinearGradient(sx,0,tx2,0);g.addColorStop(0,'rgba(143,182,255,0)');g.addColorStop(.5,'rgba(143,182,255,.35)');g.addColorStop(1,'rgba(255,178,122,.5)');ctx.strokeStyle=g;ctx.lineWidth=1.2;ctx.shadowBlur=0;ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(cx,cy,tx2,ty2);ctx.stroke();lines[c]={sx:sx,sy:sy,cx:cx,cy:cy,tx:tx2,ty:ty2}}for(var i=parts.length-1;i>=0;i--){var q=parts[i];if(q.d>0){q.d--;continue}q.t+=q.sp;var t=q.t,u=1-t;if(t>=1){land(q.c);parts.splice(i,1);continue}
 var x=u*u*q.sx+2*u*t*q.cx+t*t*q.tx,y=u*u*q.sy+2*u*t*q.cy+t*t*q.ty;ctx.globalAlpha=Math.min(1,t*4,(1-t)*5);ctx.shadowBlur=16;ctx.shadowColor=q.col;ctx.fillStyle=q.col;var s=q.s*(.6+t*.6);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-s/2,y-s/2,s,s,s*.3):ctx.rect(x-s/2,y-s/2,s,s);ctx.fill()}
-ctx.globalAlpha=1;requestAnimationFrame(frame)}
+ctx.globalAlpha=1;if(visible)requestAnimationFrame(frame);else running=false}var visible=true,running=true;new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden;if(visible&&!running&&!still){running=true;requestAnimationFrame(frame)}}).observe(art);document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible&&!running&&!still){running=true;requestAnimationFrame(frame)}});
 if(!still){requestAnimationFrame(frame);setInterval(function(){if(!document.hidden)spawn(1)},700)}
-btn.addEventListener('click',function(){btn.classList.remove('pressed');void btn.offsetWidth;btn.classList.add('pressed');if(still){count+=12;ver.textContent=count;return}spawn(24,true);if(navigator.vibrate)navigator.vibrate(12)});
+btn.addEventListener('click',function(){btn.classList.remove('pressed');void btn.offsetWidth;btn.classList.add('pressed');if(still){count+=12;ver.textContent=count;return}if(parts.length<60)spawn(24,true);if(navigator.vibrate)navigator.vibrate(12)});
 var rx=4,ry=-10,tx=4,ty=-10,touch=matchMedia('(hover:none)').matches,t0=performance.now();function tilt(){rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;if(touch&&!dragging){var k=(performance.now()-t0)/1000;tx=4+Math.sin(k*.7)*3;ty=-10+Math.sin(k*.5)*6}ph.style.transform='perspective(1600px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ(1deg)';ph.style.setProperty('--gx',(50+ry*2.5)+'%');requestAnimationFrame(tilt)}
 if(!still){tilt();
 document.querySelector('.hero').addEventListener('pointermove',function(e){var r=art.getBoundingClientRect(),cl=function(v){return Math.max(-.5,Math.min(.5,v))},nx=cl((e.clientX-r.left)/r.width-.5),ny=cl((e.clientY-r.top)/r.height-.5);if(e.pointerType!=='mouse')return;ty=-8+nx*12;tx=3-ny*8;var h=document.querySelector('.hero');h.style.setProperty('--mx',e.clientX+'px');h.style.setProperty('--my',(e.clientY-h.getBoundingClientRect().top)+'px')});
