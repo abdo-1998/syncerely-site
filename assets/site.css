@@ -377,3 +377,9 @@ img{-webkit-touch-callout:none;pointer-events:none}
 .phone-btn,.phone-btn:focus,.phone-btn:focus-visible{outline:none!important}
 a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
 .pf-nav button:focus{outline:none}
+.shots,.shots *,.hero-art,.hero-art *{-webkit-user-select:none;user-select:none}
+.shots img{outline:none}
+.phone-btn.pressed .phone{animation:none}
+.phone-btn .device{transition:scale .55s cubic-bezier(.34,1.56,.64,1)}
+.phone-btn.down .device{scale:.955;transition:scale .18s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:901px){.phone-btn .phone,.device{width:290px}.device{border-radius:48px}.device img{border-radius:41px}.device .btns{top:130px;height:64px}}
