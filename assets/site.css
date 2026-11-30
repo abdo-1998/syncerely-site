@@ -259,3 +259,15 @@ details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
   .pf-grid::-webkit-scrollbar{display:none}
   .pf{scroll-snap-align:start}
 }
+.pf-nav{display:none}
+.shots{overflow-y:hidden;overscroll-behavior-x:contain}
+@media (max-width:600px){
+  .pf-grid{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+  .pf:hover{transform:none}
+  .shots img:hover{transform:none}
+  .pf-nav{display:flex;justify-content:center;gap:12px;margin-top:6px}
+  .pf-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;transition:opacity .2s,border-color .2s}
+  .pf-nav button:not(:disabled):active{border-color:var(--blue)}
+  .pf-nav button:disabled{opacity:.35}
+  .pf-nav svg{width:20px;height:20px;fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}

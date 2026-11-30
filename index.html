@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 </head>
 <body>
 <header class="nav">
@@ -126,7 +126,7 @@
     <p class="kicker reveal">Syncerely Pro</p>
     <h2 class="reveal">Everything, everywhere, <span class="grad">all at once.</span></h2>
     <p class="lede reveal">Pro lifts every limit and adds the tools that make syncing feel effortless. Try it free for 7 days.</p>
-    <div class="pf-grid">
+    <div class="pf-grid" id="pfGrid">
     <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Instant sync</h3><p>New photos and videos go up within a minute of taking them, even with the app closed.</p></article>
     <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg><h3>Unlimited folders and clouds</h3><p>Every folder you care about, to Dropbox, OneDrive and Google Drive at the same time.</p></article>
     <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><h3>Preview sync</h3><p>See exactly what a sync will upload, download or remove, and untick anything first.</p></article>
@@ -136,6 +136,10 @@
     <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><h3>8 transfers at once</h3><p>Big libraries move fast, and interrupted videos resume instead of starting over.</p></article>
     <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V4h6v3"/></svg><h3>30-day trash</h3><p>Anything a sync removes from your phone stays restorable for a month.</p></article>
     <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-1-1-1-2-1h-2a2 2 0 0 1-2-2V7c0-1 0-2-1-2-1-1-1-2-2-2z"/></svg><h3>Themes</h3><p>Colour themes and pure black, on top of light and dark.</p></article>
+    </div>
+    <div class="pf-nav" aria-label="Scroll Pro features">
+      <button type="button" data-dir="-1" aria-label="Previous features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-dir="1" aria-label="Next features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </section>
@@ -211,6 +215,12 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 (function(){var t=document.getElementById('tick');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var m=['Uploading IMG_2041.jpg','Verified: size and checksum match','Downloading Holiday.mov','Up to date \u2713'],i=0;
 setInterval(function(){i=(i+1)%m.length;t.style.opacity=0;setTimeout(function(){t.textContent=m[i];t.style.opacity=1},250)},2200)})();
+</script>
+<script>
+(function(){var g=document.getElementById('pfGrid');if(!g)return;
+document.querySelectorAll('.pf-nav button').forEach(function(b){b.addEventListener('click',function(){var c=g.querySelector('.pf');var w=c?c.getBoundingClientRect().width+12:g.clientWidth*.8;g.scrollBy({left:w*+b.dataset.dir,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});
+function upd(){var bs=document.querySelectorAll('.pf-nav button');bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4}
+g.addEventListener('scroll',upd,{passive:true});upd()})();
 </script>
 </body>
 </html>
