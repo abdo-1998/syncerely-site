@@ -1,7 +1,161 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Syncerely</title>
-<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:48px auto;padding:0 16px;line-height:1.6;color:#1b1f2a;background:#fff}@media (prefers-color-scheme:dark){body{color:#e6e9f2;background:#0c1220}}</style></head>
-<body><h1>Syncerely</h1><p>Photo and video sync between your phone and Dropbox, OneDrive and Google Drive.</p>
-<p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a> · <a href="delete-data.html">Delete your data</a></p></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syncerely: photo and file sync for Android</title>
+<meta name="description" content="Keep phone folders in sync with your own Dropbox, OneDrive and Google Drive, both ways. Built never to lose a photo.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="Syncerely">
+<meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
+<meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="Syncerely home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg>
+      <span>Syncerely</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a><a href="#safety">Safety</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Join the beta</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy reveal">
+      <p class="eyebrow"><span class="dot"></span>Now in beta on Android</p>
+      <h1>Your photos, in sync with your clouds. <span class="grad">Never lost.</span></h1>
+      <p class="lede">Pick a folder, pick a cloud. Syncerely keeps them matched in both directions, with the folders kept as they are, and checks every copy before it counts.</p>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9.5-8.5L4 3.5Zm10.6 7.5 2.6-2.3-11-6.3 8.4 8.6Zm0 2-8.4 8.6 11-6.3-2.6-2.3Zm3.6-4.3-2.9 2.6 0 0 2.9 2.6 2.4-1.4c.9-.5.9-1.9 0-2.4l-2.4-1.4Z" fill="currentColor"/></svg>
+          Join the beta on Google Play</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <ul class="clouds" aria-label="Works with">
+        <li>Dropbox</li><li>OneDrive</li><li>Google Drive</li>
+      </ul>
+    </div>
+    <div class="hero-art reveal">
+      <div class="phone tilt"><img src="assets/img/1-home.jpg" alt="Syncerely's Home screen: all pairs up to date" width="900" height="1900"></div>
+      <div class="float f1"><span class="ok">&#10003;</span> 128 photos verified</div>
+      <div class="float f2"><span class="warn">&#8645;</span> Conflict: kept both</div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="wrap sec">
+  <p class="kicker reveal">Features</p>
+  <h2 class="reveal">Everything a sync app should do. Quietly.</h2>
+  <div class="bento">
+    <article class="tile big reveal">
+      <div>
+        <h3>Two-way, or one-way</h3>
+        <p>Keep both sides matched, back up to the cloud only, or bring a cloud folder down to the phone. Each folder pair has its own setting.</p>
+      </div>
+      <img src="assets/img/5-pairs.jpg" alt="Pairs screen listing folders and their clouds" loading="lazy" width="900" height="1900">
+    </article>
+    <article class="tile reveal"><span class="ic b">&#9889;</span><h3>Instant sync<span class="pro">PRO</span></h3><p>New photos go up moments after you take them, even with the app closed.</p></article>
+    <article class="tile reveal"><span class="ic o">&#9636;</span><h3>Any folder</h3><p>Camera, screenshots, WhatsApp, documents. The folder structure comes with them.</p></article>
+    <article class="tile reveal"><span class="ic b">&#9678;</span><h3>See before it syncs<span class="pro">PRO</span></h3><p>Preview a sync: what goes up, what comes down, and anything it would remove.</p></article>
+    <article class="tile reveal"><span class="ic o">&#9881;</span><h3>Your rules</h3><p>Wi-Fi only, while charging, battery level, how often. Or just tap Sync now.</p></article>
+    <article class="tile wide reveal">
+      <div>
+        <h3>Eight at a time<span class="pro">PRO</span></h3>
+        <p>Uploads and downloads run side by side, and big videos resume where they stopped instead of starting over.</p>
+      </div>
+      <img src="assets/img/8-syncing.jpg" alt="A sync in progress with several files moving at once" loading="lazy" width="900" height="1900">
+    </article>
+  </div>
+</section>
+
+<section id="safety" class="sec safety">
+  <div class="wrap safety-in">
+    <div class="reveal">
+      <p class="kicker">Safety</p>
+      <h2>Built never to lose a photo.</h2>
+      <p class="lede">Sync apps are trusted with things people can't replace. So the safety features are on every plan, including Free, and on from the start.</p>
+    </div>
+    <ul class="checks">
+      <li class="reveal"><b>Nothing is deleted outright.</b> Files a sync removes go to a trash first: the app's own, or your cloud's.</li>
+      <li class="reveal"><b>Big deletions wait for you.</b> If a sync would empty a whole folder, or your cloud folder has gone, it stops and asks.</li>
+      <li class="reveal"><b>Conflicts keep both.</b> Changed on the phone and in the cloud? Both versions stay, and you choose.</li>
+      <li class="reveal"><b>Every copy is checked.</b> A file only counts as synced once its size and checksum match on the other side.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how" class="wrap sec">
+  <p class="kicker reveal">How it works</p>
+  <h2 class="reveal">Three steps, then it runs on its own.</h2>
+  <ol class="steps">
+    <li class="reveal"><span>1</span><h3>Connect a cloud</h3><p>Sign in on Dropbox's, Microsoft's or Google's own page. Syncerely never sees your password.</p></li>
+    <li class="reveal"><span>2</span><h3>Pick a folder</h3><p>Choose one or more phone folders and how each one syncs.</p></li>
+    <li class="reveal"><span>3</span><h3>Start syncing</h3><p>It keeps going in the background. Home shows what changed today.</p></li>
+  </ol>
+  <div class="shots reveal" aria-label="Screens from the app">
+    <img src="assets/img/1-home.jpg" alt="Home" loading="lazy" width="900" height="1900">
+    <img src="assets/img/3-preview-sync.jpg" alt="Preview sync" loading="lazy" width="900" height="1900">
+    <img src="assets/img/5-pairs.jpg" alt="Pairs" loading="lazy" width="900" height="1900">
+    <img src="assets/img/8-syncing.jpg" alt="Syncing" loading="lazy" width="900" height="1900">
+  </div>
+</section>
+
+<section id="pricing" class="wrap sec">
+  <p class="kicker reveal">Pricing</p>
+  <h2 class="reveal">Start free. Go Pro when you need more.</h2>
+  <div class="plans">
+    <article class="plan reveal">
+      <h3>Free</h3>
+      <p class="sub">For one folder you care about</p>
+      <ul><li>1 folder pair, 1 cloud</li><li>Every safety feature</li><li>Background sync</li><li>App trash for 24 hours</li></ul>
+    </article>
+    <article class="plan pro reveal">
+      <p class="badge">7 days free</p>
+      <h3>Pro</h3>
+      <p class="sub">Monthly, yearly, or once for life</p>
+      <ul><li>Every folder, every cloud</li><li>Instant sync and Preview sync</li><li>Documents, RAW and edit files</li><li>Free up space, 30-day trash, themes</li></ul>
+    </article>
+  </div>
+  <p class="note reveal">Prices are shown in the app and on Google Play, in your currency.</p>
+</section>
+
+<section id="faq" class="wrap sec narrow">
+  <p class="kicker reveal">FAQ</p>
+  <h2 class="reveal">Questions</h2>
+  <details class="reveal"><summary>Do my photos go through your servers?</summary><p>No. Files travel directly between your phone and your own cloud account. Syncerely has no server that sees them.</p></details>
+  <details class="reveal"><summary>What happens if I delete a photo by mistake?</summary><p>A deletion only spreads to files that synced before, it goes to a trash first, and big deletions wait for you to confirm.</p></details>
+  <details class="reveal"><summary>Does it drain the battery?</summary><p>Syncs run when Android allows background work, and you can limit them to Wi-Fi, charging, or a minimum battery level.</p></details>
+  <details class="reveal"><summary>Is there an iPhone version?</summary><p>Not yet. Syncerely is Android only for now.</p></details>
+  <details class="reveal"><summary>How do I get help?</summary><p>Use Report a problem in Settings, or write to <a href="mailto:support@syncerely.app">support@syncerely.app</a>.</p></details>
+</section>
+
+<section class="wrap sec">
+  <div class="band reveal">
+    <h2>Try it in the beta.</h2>
+    <p>Free to join. Your feedback shapes the launch.</p>
+    <a class="btn" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Join the beta on Google Play</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>&copy; 2026 Abdo's Dev Studio · <a href="mailto:support@syncerely.app">support@syncerely.app</a></p>
+    <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-data.html">Delete your data</a></p>
+  </div>
+</footer>
+<script>
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)})})();
+</script>
+</body>
 </html>
