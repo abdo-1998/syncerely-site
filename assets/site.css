@@ -127,8 +127,8 @@ details p{color:var(--sub);margin-top:10px}
   .nav .btn-sm{margin-left:auto}
 }
 @media (max-width:600px){
-  .sec{padding:56px 16px}.wrap{padding:0 16px}
-  .hero{padding:40px 0 56px}
+  .sec{padding:80px 16px 56px}.wrap{padding:0 16px}
+  .hero{padding:40px 0 72px}
   .phone{width:min(240px,64vw)}
   .bento{grid-template-columns:1fr 1fr;gap:10px}
   .tile{padding:16px;border-radius:18px}
