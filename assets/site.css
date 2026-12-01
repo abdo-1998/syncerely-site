@@ -488,3 +488,4 @@ summary::after{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
   .nav .btn-sm{margin-left:auto}
 }
 @media (max-width:900px){.nav .links{background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4)}}
+@media (max-width:900px){.nav .links{background:var(--card)!important}}
