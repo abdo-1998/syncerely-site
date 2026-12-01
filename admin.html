@@ -81,10 +81,13 @@ input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-m
 .seg{border:1px solid var(--line)}.seg button.on{box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .chips button{border:1px solid var(--line)}.chips button.on{background:linear-gradient(90deg,var(--blue),var(--orange));color:#0B1220;border-color:transparent}
 .msg{border:1px solid var(--line);border-radius:16px}
+.topbar .home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
 </style>
+<link rel="icon" href="assets/img/icon.png">
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar"><div class="topbar-in"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg>Syncerely<small>Admin</small></div></header>
+<header class="topbar"><div class="topbar-in"><a href="./" class="home" aria-label="Syncerely home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg>Syncerely</a><small>Admin</small></div></header>
 <main>
   <h1>Syncerely messages</h1>
   <div class="sub">What you post here shows on every user's Home: within about 2 minutes in open apps, otherwise the next time the app opens.</div>
@@ -152,7 +155,7 @@ input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-m
 <script>
 const REPO="abdo-1998/syncerely-site", FILE="messages.json", API=`https://api.github.com/repos/${REPO}/contents/${FILE}`;
 const PLAY="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syncerely";
-const PUBLIC="https://abdo-1998.github.io/syncerely-site/messages.json";
+const PUBLIC="https://syncerely.app/messages.json";
 const $=id=>document.getElementById(id);
 let selected=new Set(), queue=[];
 let token=null, kind="normal", current={messages:[]}, sha=null, site=null, siteAt=0, watching=null;
