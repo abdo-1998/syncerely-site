@@ -483,7 +483,6 @@ summary::after{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
   .nav.menu-open .links{opacity:1;transform:none;pointer-events:auto}
   .nav .links a{padding:13px 14px;border-radius:12px;font-size:17px;color:var(--text)}
   .nav .links a:active{background:var(--card)}
-  .nav.menu-open{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .nav-in{position:relative}
   .nav .btn-sm{margin-left:auto}
 }
