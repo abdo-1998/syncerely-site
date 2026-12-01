@@ -21,8 +21,6 @@
 .g-ic.o{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
 .g-ic.g{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}
 .g-ic.v{background:color-mix(in srgb,#9C8CF0 20%,transparent);color:#9C8CF0}
-.g-pro{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:700 11px/1.5 "DM Sans",sans-serif;letter-spacing:.04em;vertical-align:3px;background:color-mix(in srgb,var(--orange) 20%,transparent);color:var(--orange)}
-.g-pro.big{font-size:13px;vertical-align:10px;margin-left:12px}
 .g-none{color:var(--sub);margin-top:30px}
 .g-head{display:flex;align-items:center;gap:20px}
 .kicker a{text-decoration:none}

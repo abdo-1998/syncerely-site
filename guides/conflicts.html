@@ -8,15 +8,15 @@
 <meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="https://syncerely.app/guides/conflicts.html">
 <link rel="icon" href="../assets/img/icon.png">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/guides.css">
+<link rel="stylesheet" href="../assets/site.css?v=40">
+<link rel="stylesheet" href="../assets/guides.css?v=40">
 </head>
 <body>
 <!-- Made by tools/site_guides.py in the app's repo, from the app's own guides. Edit the app, not this file. -->
 <header class="nav top"><div class="wrap nav-in">
 <a class="brand" href="../" aria-label="Syncerely home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg><span>Syncerely</span></a>
 <nav class="links" aria-label="Pages"><a href="../#features">Features</a><a href="../#pro">Pro</a><a href="../#safety">Safety</a><a href="../#pricing">Pricing</a><a href="./">Guides</a><a href="../#faq">FAQ</a></nav>
-<a class="btn btn-sm" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Join the alpha</a>
+<a class="btn btn-sm" href="https://play.google.com/apps/testing/com.abdosdevstudio.syncerely">Join the alpha</a><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </div></header>
 <main>
 <section class="doc-hero"><div class="wrap">
@@ -38,5 +38,6 @@
 <p><a href="./">Guides</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../delete-data.html">Delete your data</a></p>
 </div></footer>
 <script>(function(){var n=document.querySelector(".nav");function u(){n.classList.toggle("top",scrollY<8)}addEventListener("scroll",u,{passive:true});u()})();</script>
+<script>(function(){var b=document.querySelector(".menu-btn"),n=document.querySelector(".nav");if(!b)return;function set(o){n.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){set(!n.classList.contains("menu-open"))});n.querySelectorAll(".links a").forEach(function(a){a.addEventListener("click",function(){set(false)})})})();</script>
 </body>
 </html>
