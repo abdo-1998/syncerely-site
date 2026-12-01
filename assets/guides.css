@@ -15,10 +15,12 @@
 .g-go{color:var(--sub);font-size:24px}
 .g-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;font-size:20px;font-weight:700}
 .g-ic.big{width:60px;height:60px;border-radius:18px;font-size:28px}
+.g-ic svg{width:22px;height:22px}
+.g-ic.big svg{width:30px;height:30px}
 .g-ic.b{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
 .g-ic.o{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
 .g-ic.g{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}
-.g-ic.v{background:color-mix(in srgb,#B9A2FF 22%,transparent);color:#B9A2FF}
+.g-ic.v{background:color-mix(in srgb,#9C8CF0 20%,transparent);color:#9C8CF0}
 .g-pro{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:700 11px/1.5 "DM Sans",sans-serif;letter-spacing:.04em;vertical-align:3px;background:color-mix(in srgb,var(--orange) 20%,transparent);color:var(--orange)}
 .g-pro.big{font-size:13px;vertical-align:10px;margin-left:12px}
 .g-none{color:var(--sub);margin-top:30px}
@@ -43,6 +45,7 @@
   .g-grid{grid-template-columns:1fr}
   .g-head{gap:14px}
   .g-ic.big{width:48px;height:48px;font-size:22px}
+  .g-ic.big svg{width:24px;height:24px}
   .g-steps li{font-size:16px!important;padding-left:42px}
   .g-pager{grid-template-columns:1fr}
   .g-pager .next{text-align:left}
