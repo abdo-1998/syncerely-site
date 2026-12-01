@@ -441,3 +441,12 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 .stats .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .stats .chips i{font-style:normal;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
 @media (max-width:600px){.stats div{padding:16px}.stats b{font-size:22px}.stats h3{font-size:14px}.stats p{font-size:12.5px}.stats .si{width:32px;height:32px;padding:7px}}
+.cc{width:236px;min-width:236px}
+.cc small{white-space:nowrap}
+.phone-wrap .float,.phone-wrap .ticker{background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.08)}
+.phone-wrap .f1{animation:levitate 6s ease-in-out infinite}
+.phone-wrap .ticker{animation:levitate 6s ease-in-out -3s infinite}
+@keyframes levitate{50%{translate:0 -8px}}
+@media (min-width:601px) and (max-width:1300px){.cc{width:212px;min-width:212px}}
+@media (max-width:600px){.cc{width:auto;min-width:0}}
+@media (prefers-reduced-motion:reduce){.phone-wrap .f1,.phone-wrap .ticker{animation:none}}
