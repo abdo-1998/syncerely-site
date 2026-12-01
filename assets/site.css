@@ -432,3 +432,12 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 @media (max-width:600px){.phone-wrap .tap-hint{top:auto!important;right:auto!important}}
 @media (min-width:1301px){.hero-art{gap:110px}}
 @media (min-width:901px) and (max-width:1300px){.hero-art{gap:72px}}
+.stats div{display:flex;flex-direction:column;padding:22px}
+.stats .si{width:38px;height:38px;padding:8px;border-radius:12px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--blue) 14%,transparent);margin-bottom:14px}
+.stats div:nth-child(even) .si{stroke:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent)}
+.stats b{font-size:30px;margin-bottom:4px}
+.stats h3{font-size:16px;margin:0 0 6px}
+.stats p{color:var(--sub);font-size:14px;line-height:1.5;margin:0 0 14px}
+.stats .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stats .chips i{font-style:normal;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}
+@media (max-width:600px){.stats div{padding:16px}.stats b{font-size:22px}.stats h3{font-size:14px}.stats p{font-size:12.5px}.stats .si{width:32px;height:32px;padding:7px}}
