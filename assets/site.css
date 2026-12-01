@@ -473,3 +473,17 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 #faq .ans{overflow:hidden;transition:height .32s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
 #faq details p{margin-top:10px}
 summary::after{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.menu-btn{display:none}
+@media (max-width:900px){
+  .menu-btn{display:grid;place-items:center;gap:5px;align-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 60%,transparent);cursor:pointer;margin-left:10px;padding:0}
+  .menu-btn span{display:block;width:16px;height:2px;border-radius:2px;background:var(--text);transition:transform .3s,opacity .3s}
+  .nav.menu-open .menu-btn span:first-child{transform:translateY(3.5px) rotate(45deg)}
+  .nav.menu-open .menu-btn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+  .nav .links{display:flex;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:2px;padding:10px;margin:6px 0 0;border-radius:20px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);box-shadow:0 24px 50px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;transition:opacity .25s,transform .25s}
+  .nav.menu-open .links{opacity:1;transform:none;pointer-events:auto}
+  .nav .links a{padding:13px 14px;border-radius:12px;font-size:17px;color:var(--text)}
+  .nav .links a:active{background:var(--card)}
+  .nav.menu-open{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .nav-in{position:relative}
+  .nav .btn-sm{margin-left:auto}
+}
