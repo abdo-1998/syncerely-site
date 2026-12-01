@@ -1,0 +1,50 @@
+/* Guides (made by tools/site_guides.py in the app's repo) */
+.g-search{display:flex;align-items:center;gap:10px;max-width:520px;margin-top:26px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.g-search span{color:var(--sub);font-size:18px}
+.g-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;padding:13px 0;outline:none}
+.g-wrap{padding-bottom:80px}
+.g-sec{margin-top:34px}
+.g-sec h2{font-size:22px;margin:0 0 14px;color:var(--sub);font-weight:600}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.g-tile{display:flex;align-items:center;gap:16px;padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .2s,border-color .2s}
+.g-tile:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.g-tile[hidden],.g-sec[hidden]{display:none}
+.g-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.g-txt b{font:600 17px/1.3 "Bricolage",sans-serif}
+.g-txt span{color:var(--sub);font-size:14px}
+.g-go{color:var(--sub);font-size:24px}
+.g-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;font-size:20px;font-weight:700}
+.g-ic.big{width:60px;height:60px;border-radius:18px;font-size:28px}
+.g-ic.b{background:color-mix(in srgb,var(--blue) 18%,transparent);color:var(--blue)}
+.g-ic.o{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
+.g-ic.g{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green)}
+.g-ic.v{background:color-mix(in srgb,#B9A2FF 22%,transparent);color:#B9A2FF}
+.g-pro{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:700 11px/1.5 "DM Sans",sans-serif;letter-spacing:.04em;vertical-align:3px;background:color-mix(in srgb,var(--orange) 20%,transparent);color:var(--orange)}
+.g-pro.big{font-size:13px;vertical-align:10px;margin-left:12px}
+.g-none{color:var(--sub);margin-top:30px}
+.g-head{display:flex;align-items:center;gap:20px}
+.kicker a{text-decoration:none}
+.g-steps{list-style:none;counter-reset:s;padding:0!important;margin:0!important;display:grid;gap:18px}
+.g-steps li{counter-increment:s;position:relative;padding-left:48px;margin:0!important;color:var(--text)!important;font-size:17px!important;line-height:1.6}
+.g-steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px "Bricolage",sans-serif;background:linear-gradient(135deg,var(--blue),var(--orange));color:#0B1220}
+.chip{display:inline-block;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-weight:600;font-size:.9em;line-height:1.7;white-space:nowrap}
+.g-tip{margin-top:28px;padding:18px 20px;border-radius:18px;background:color-mix(in srgb,var(--green) 12%,transparent);border:1px solid color-mix(in srgb,var(--green) 30%,transparent)}
+.g-tip b{display:block;color:var(--green);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.g-tip p{margin:0!important;color:var(--text)!important}
+.g-doc a,.g-tip a{color:var(--blue)}
+.g-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px;margin-top:18px}
+.g-pager a{display:flex;flex-direction:column;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
+.g-pager a span{color:var(--sub);font-size:13px;font-weight:400}
+.g-pager .next{text-align:right}
+.g-pager a:hover{border-color:var(--blue)}
+.g-back{margin-top:22px}
+.g-back a{color:var(--blue)}
+@media (max-width:600px){
+  .g-grid{grid-template-columns:1fr}
+  .g-head{gap:14px}
+  .g-ic.big{width:48px;height:48px;font-size:22px}
+  .g-steps li{font-size:16px!important;padding-left:42px}
+  .g-pager{grid-template-columns:1fr}
+  .g-pager .next{text-align:left}
+  .g-wrap{padding:0 16px 56px}
+}
