@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png">
-<link rel="stylesheet" href="assets/site.css?v=32">
+<link rel="stylesheet" href="assets/site.css?v=33">
 </head>
 <body>
 <header class="nav top">
@@ -150,6 +150,7 @@
     <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v4M3 6v12h7M14 15h7M14 19h7M14 11h4"/></svg><h3>Every subfolder</h3><p>The whole folder tree, as deep as it goes. Free syncs 5 subfolders per folder.</p></article>
     <article class="pf reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><h3>Pause and resume</h3><p>Pause a big sync and pick it up later. Interrupted files continue instead of starting over.</p></article>
     </div>
+    <button type="button" class="btn ghost pf-more" id="pfMore" aria-expanded="false">Show more Pro features</button>
     <div class="pf-nav" aria-label="Scroll Pro features">
       <button type="button" data-dir="-1" aria-label="Previous features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" data-dir="1" aria-label="Next features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -274,5 +275,8 @@ var dragging=false,dx0=0,dy0=0;btn.addEventListener('touchstart',function(e){dra
 })();
 </script>
 <script>(function(){var n=document.querySelector(".nav");function u(){n.classList.toggle("top",scrollY<8)}addEventListener("scroll",u,{passive:true});u()})();</script>
+<script>
+(function(){var b=document.getElementById('pfMore'),g=document.getElementById('pfGrid');if(!b)return;b.addEventListener('click',function(){var o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Show fewer':'Show more Pro features';if(!o)document.getElementById('pro').scrollIntoView({behavior:'smooth'})})})();
+</script>
 </body>
 </html>

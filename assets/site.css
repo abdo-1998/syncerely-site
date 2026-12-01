@@ -450,3 +450,7 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 @media (min-width:601px) and (max-width:1300px){.cc{width:212px;min-width:212px}}
 @media (max-width:600px){.cc{width:auto;min-width:0}}
 @media (prefers-reduced-motion:reduce){.phone-wrap .f1,.phone-wrap .ticker{animation:none}}
+.pf-more{display:flex;margin:28px auto 0;width:auto;padding:12px 26px;justify-content:center}
+@media (min-width:601px){.pf-grid:not(.open) .pf:nth-child(n+7){display:none}.pf-grid.open .pf:nth-child(n+7){animation:pfin .5s ease both}}
+@keyframes pfin{from{opacity:0;transform:translateY(12px)}}
+@media (max-width:600px){.pf-more{display:none}}
