@@ -470,3 +470,6 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 .pf-more[aria-expanded="true"] svg{transform:rotate(180deg)}
 .pf-grid.open+.pf-more-wrap{margin-top:24px}
 @media (max-width:600px){.pf-more-wrap{display:none}}
+#faq .ans{overflow:hidden;transition:height .32s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+#faq details p{margin-top:10px}
+summary::after{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
