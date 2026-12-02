@@ -32,8 +32,10 @@
 .g-tip b{display:block;color:var(--green);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .g-tip p{margin:0!important;color:var(--text)!important}
 .g-doc a,.g-tip a{color:var(--blue)}
-.g-shot{display:block;box-sizing:border-box;width:100%;max-width:340px;margin-top:16px;padding:8px;border-radius:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 55%,transparent),color-mix(in srgb,var(--orange) 55%,transparent));box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.g-shot{display:block;box-sizing:border-box;width:100%;max-width:340px;margin-top:16px;padding:5px;border-radius:27px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 55%,transparent),color-mix(in srgb,var(--orange) 55%,transparent));box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .g-shot img{display:block;width:100%;height:auto;border-radius:22px}
+.g-shots{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin-top:16px}
+.g-shots .g-shot{flex:1 1 230px;max-width:320px;margin-top:0}
 .g-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px;margin-top:18px}
 .g-pager a{display:flex;flex-direction:column;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
 .g-pager a span{color:var(--sub);font-size:13px;font-weight:400}
