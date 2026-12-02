@@ -494,3 +494,17 @@ summary::after{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .nav .btn-sm{white-space:nowrap}
 .nav .menu-btn{flex:none}
 @media (max-width:400px){.nav-in{gap:10px}.nav .btn-sm{padding:9px 14px}.menu-btn{margin-left:6px}}
+
+/* Hover fixes (2026-12-02) */
+/* The lift uses translate, which the fade-in's transform:none doesn't override, and every part eases. */
+.tile,.pf,.plan,.steps li{transition:translate .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
+.tile:hover,.pf:hover,.plan:hover,.steps li:hover{transform:none;translate:0 -4px}
+.tile::before,.pf::before,.plan::before,.steps li::before,.stats div::before{transition:opacity .3s ease}
+/* Room at the sides so the Pro boxes' hover shadow isn't cut by the section's clip. */
+@media (min-width:601px){.pro-sec{overflow:visible}.pro-sec .wrap{overflow:visible}.pro-sec{overflow-x:clip;overflow-y:visible}.pf-grid{padding:24px 28px 40px;margin:12px -28px 0}}
+/* The whole FAQ row opens it, not only the question's text. */
+details{padding:0}
+summary{padding:18px 22px;border-radius:16px;-webkit-user-select:none;user-select:none}
+details p{padding:0 22px 18px;margin-top:0}
+@media (hover:none){.tile:hover,.pf:hover,.plan:hover,.steps li:hover{translate:none}}
+@media (prefers-reduced-motion:reduce){.tile,.pf,.plan,.steps li{transition:none}}
