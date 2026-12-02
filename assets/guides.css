@@ -32,7 +32,8 @@
 .g-tip b{display:block;color:var(--green);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .g-tip p{margin:0!important;color:var(--text)!important}
 .g-doc a,.g-tip a{color:var(--blue)}
-.g-shot{display:block;width:100%;max-width:340px;height:auto;margin-top:14px;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.g-shot{display:block;box-sizing:border-box;width:100%;max-width:340px;margin-top:16px;padding:8px;border-radius:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 55%,transparent),color-mix(in srgb,var(--orange) 55%,transparent));box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.g-shot img{display:block;width:100%;height:auto;border-radius:22px}
 .g-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:860px;margin-top:18px}
 .g-pager a{display:flex;flex-direction:column;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600}
 .g-pager a span{color:var(--sub);font-size:13px;font-weight:400}
