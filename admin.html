@@ -6,93 +6,79 @@
 <meta name="robots" content="noindex">
 <title>Syncerely messages</title>
 <style>
-:root{--bg:#0c1220;--card:#1a2133;--field:#232a3b;--line:#2c3550;--text:#e6e9f2;--sub:#9aa3b8;--blue:#a9c1f7;--amber:#f6c177;--amberBg:#3a2a17;--red:#f28b82;--green:#8fd6a5}
-@media (prefers-color-scheme:light){:root{--bg:#f4f6fb;--card:#fff;--field:#eef1f7;--line:#dde2ee;--text:#1b2233;--sub:#5d6680;--blue:#3d63c9;--amber:#a36410;--amberBg:#fdf0dc;--red:#c0392b;--green:#2e8b57}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
-h1{font-size:24px;margin:8px 0 4px}h2{font-size:17px;margin:28px 0 10px}
+@font-face{font-family:Bricolage;src:url(assets/fonts/bricolage_grotesque.ttf);font-weight:200 800}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dm_sans.ttf);font-weight:100 1000}
+:root{--bg:#0B1220;--card:#141E32;--field:#1A2640;--line:#22304A;--text:#EEF2F8;--sub:#A9B6CC;--blue:#8FB6FF;--orange:#FFB27A;--amber:#f6c177;--green:#8fd6a5;--red:#f28b82;--on:#31415f;--a:var(--blue);color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#F3F5F9;--card:#fff;--field:#fff;--line:#D5DCE8;--text:#0F1B2D;--sub:#4E5B72;--blue:#2F63CC;--orange:#E8813D;--amber:#8f5600;--green:#1c7a3e;--red:#c5221f;--on:#dde6f7;color-scheme:light}.chips .on{color:#fff!important}.post{background:linear-gradient(90deg,#8FB6FF,#FFB27A)!important}}
+[hidden]{display:none!important}
+.stage,.track{--a:var(--blue)}body.crit .stage,body.crit .track,body.crit .phone{--a:var(--amber)}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font:14px/1.5 "DM Sans",system-ui,sans-serif;background:var(--bg);min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2{font-family:Bricolage,sans-serif;margin:0;letter-spacing:-.01em}h1{font-size:20px}h2{font-size:18px}
 .sub{color:var(--sub);font-size:13px}
-.card{background:var(--card);border-radius:16px;padding:16px;margin-top:10px}
-label{display:block;font-size:13px;color:var(--sub);margin:14px 0 6px}
-input,textarea,select{width:100%;background:var(--field);color:var(--text);border:0;border-radius:12px;padding:12px 14px;font:inherit;outline:none}
-input:focus,textarea:focus{box-shadow:0 0 0 2px var(--blue)}
-textarea{min-height:84px;resize:vertical}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.seg{display:flex;background:var(--field);border-radius:999px;padding:4px}
-.seg button{flex:1;border:0;background:none;color:var(--sub);padding:9px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
-.seg button.on{background:var(--card);color:var(--text)}
-.seg button.on.crit{color:var(--amber)}
-.btn{display:block;width:100%;border:0;border-radius:999px;padding:13px;font:inherit;font-weight:600;cursor:pointer;background:var(--blue);color:var(--bg);margin-top:18px}
-.btn:disabled{opacity:.45;cursor:default}
-.ghost{background:none;border:1px solid var(--line);color:var(--text)}
-.msg{display:flex;gap:10px;border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--field)}
-.msg.crit{background:var(--amberBg)}
-.msg .ic{width:20px;height:20px;flex:none;margin-top:2px;color:var(--blue)}
-.msg.crit .ic{color:var(--amber)}
-.msg b{display:block}.msg p{margin:2px 0 0;color:var(--sub);font-size:13px}
-.pill{display:inline-block;margin-top:8px;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;background:var(--amber);color:var(--amberBg)}
-.meta{font-size:12px;color:var(--sub);margin-top:6px}
-.rm{flex:none;align-self:flex-start;border:0;background:none;color:var(--red);font:inherit;font-weight:600;cursor:pointer;padding:2px 4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:0;background:var(--field);color:var(--sub);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.chips button.on{background:var(--blue);color:var(--bg)}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
-@keyframes sp{to{transform:rotate(360deg)}}
-.btn .spin{width:16px;height:16px}
-.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
-.b-live{background:rgba(143,214,165,.18);color:var(--green)}.b-pub{background:rgba(169,193,247,.18);color:var(--blue)}
-.b-sched{background:rgba(246,193,119,.18);color:var(--amber)}.b-end{background:rgba(154,163,184,.18);color:var(--sub)}
-.steps{margin-top:14px;font-size:13px;display:grid;gap:6px}.steps div{color:var(--sub)}.steps .done{color:var(--green)}.steps .now{color:var(--text)}
-.head{display:flex;align-items:center;justify-content:space-between}.head h2{margin:28px 0 10px}
-.link{border:0;background:none;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 0}
-.msg.gone{opacity:.55}
-.row2{display:flex;gap:10px}.row2 .btn{flex:1}
-.bulk{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 10px 8px 14px;margin-bottom:6px;font-size:14px}.bulk span{flex:1}.bulk .btn{width:auto;margin:0;padding:9px 16px}
-.danger{background:var(--red);color:var(--bg)}
-.pick{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--blue)}
-.q{display:flex;align-items:center;gap:8px;background:var(--field);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:14px}.q span{flex:1}.q button{border:0;background:none;color:var(--sub);font-size:18px;cursor:pointer}
-.note{font-size:13px;margin-top:12px;min-height:20px}
-.ok{color:var(--green)}.err{color:var(--red)}
-.empty{color:var(--sub);font-size:14px;padding:6px 2px}
-a{color:var(--blue)}
-details{margin-top:14px}summary{cursor:pointer;color:var(--sub);font-size:13px}
+header{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--line)}header svg{width:30px}header .sub{margin-left:auto}
+.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px}
+.grid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(400px,1.5fr) minmax(400px,1.5fr);min-height:calc(100vh - 250px)}
+.grid>section{padding:24px 28px;min-width:0}.grid>section+section{border-left:1px solid var(--line)}
+.row{display:flex;gap:12px;align-items:center}.row>*{flex:1;min-width:0}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.text{border:0;background:none;color:var(--blue);font-weight:600;padding:4px}.rm{color:var(--red)}
+label{display:block;font-size:13px;color:var(--sub);margin:16px 0 6px}
+input,textarea,select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 13px;outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--a)}#title{font:650 20px Bricolage,sans-serif}textarea{min-height:92px;resize:vertical}
+.seg{display:flex;background:var(--field);border-radius:12px;padding:4px}.seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 12px;font-weight:600;color:var(--sub)}.seg .on{background:var(--on);color:var(--text)}body.crit #kind .on{color:var(--amber)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1px solid var(--line);border-radius:99px;background:none;padding:6px 13px;color:var(--sub)}.chips .on{background:var(--blue);color:#0B1220;border-color:transparent;font-weight:600}
+.post{border:0;border-radius:99px;padding:13px;font-weight:700;background:linear-gradient(90deg,var(--blue),var(--orange));color:#0B1220}.ghost{border:1px solid var(--line);background:none;border-radius:99px;padding:12px}
+/* stage */
+.stage{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;perspective:1300px;background:radial-gradient(55% 42% at 50% 55%,color-mix(in srgb,var(--a) 26%,transparent),transparent)}
+.stage .seg{width:100%;max-width:360px;z-index:2}
+.rings{position:absolute;left:50%;top:56%;pointer-events:none}.rings i{position:absolute;width:420px;height:420px;margin:-210px;border-radius:50%;border:1px solid var(--a);opacity:0}
+.send .rings i{animation:ring 1.6s ease-out}.send .rings i:nth-child(2){animation-delay:.25s}.send .rings i:nth-child(3){animation-delay:.5s}
+@keyframes ring{0%{transform:scale(.5);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.phone{position:relative;width:296px;height:600px;margin:26px 0 16px;border-radius:46px;padding:9px;background:linear-gradient(140deg,#56657f,#131b2a 35%,#0a101c 70%,#4a5872);box-shadow:0 40px 80px -20px #000c;transform:rotateY(var(--ry,-9deg)) rotateX(var(--rx,4deg));transition:transform .25s ease-out}
+.scr{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#0B1220}.cam{position:absolute;top:11px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#000;z-index:9}
+.v{position:absolute;inset:0;opacity:0;transition:opacity .25s;padding:40px 14px 14px;pointer-events:none}.v.on{opacity:1}
+.phone{--bg:#0B1220;--line:#22304A;--text:#EEF2F8;--sub:#A9B6CC;--blue:#8FB6FF;--amber:#f6c177;color:var(--text)}.lock{background:linear-gradient(165deg,#27406f,#131d35 45%,#7a4c36);text-align:center}.clock{font:500 62px/1 Bricolage;margin-top:30px}
+.n{text-align:left;background:#1d2739f2;border-radius:22px;padding:13px 14px;margin-top:34px;display:flex;gap:10px}.on .n{animation:drop .5s cubic-bezier(.2,1.2,.4,1)}@keyframes drop{from{transform:translateY(-50px);opacity:0}}
+.n b,.mr b{display:block;font-size:13px}.n p,.mr p{margin:0;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+.pc{background:#162036;border-radius:16px;padding:13px;margin-top:10px;font-size:12.5px}.bar{height:8px;background:#2a3854;border-radius:9px;margin-top:8px;width:60%}
+.mr{display:flex;gap:10px;align-items:center}.mr>div{flex:1;min-width:0}.mr b,.mr p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent)}
+.pill{background:var(--amber);color:#3a2a17;font-weight:600;font-size:11.5px;border-radius:99px;padding:5px 11px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#0f182a;border-radius:24px 24px 0 0;padding:24px 18px;border-top:1px solid var(--line);overflow-wrap:anywhere}.on .sheet{animation:up .35s ease-out}@keyframes up{from{transform:translateY(100%)}}
+.sheet .row{margin-top:16px}.sheet .row span{text-align:center;border-radius:99px;padding:9px;font-weight:600;font-size:13px;border:1px solid var(--line)}.sheet .go{background:var(--a);color:#0B1220;border:0!important}
+/* timeline */
+.tl{border-top:1px solid var(--line);padding:18px 28px 26px}.days{display:grid;grid-template-columns:repeat(8,1fr);margin-top:10px;color:var(--sub);font-size:12.5px}
+.track{position:relative;height:104px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
+.b{position:absolute;height:26px;border-radius:8px;padding:3px 10px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 24%,var(--bg));border:1px solid var(--c);transition:left .3s,width .3s}.b.d{border-style:dashed;--c:var(--a)}
+.now{position:absolute;top:-4px;bottom:0;left:6.25%;width:2px;background:var(--orange)}
+@media(max-width:1180px){.grid{grid-template-columns:1fr 1fr}.grid>section:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.grid>section:nth-child(2){border-left:0}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.grid>section+section{border-left:0}.grid>section{padding:20px 16px}.tl{overflow-x:auto}.tl>div{min-width:640px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.phone{transform:none}}
 
-@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage_grotesque.ttf) format("truetype");font-weight:200 800;font-display:swap}
-@font-face{font-family:"DM Sans";src:url(assets/fonts/dm_sans.ttf) format("truetype");font-weight:100 1000;font-display:swap}
-:root{--bg:#0B1220;--card:#141E32;--field:#1A2640;--line:#22304A;--text:#EEF2F8;--sub:#A9B6CC;--blue:#8FB6FF;--orange:#FFB27A}
-@media (prefers-color-scheme:light){:root{--bg:#F3F5F9;--card:#fff;--field:#EEF1F7;--line:#DCE2EC;--text:#0F1B2D;--sub:#4E5B72;--blue:#3D74E0;--orange:#E8813D}}
-*{-webkit-tap-highlight-color:transparent}
-body{font:15px/1.55 "DM Sans",system-ui,sans-serif;background:radial-gradient(60% 40% at 100% 0%,color-mix(in srgb,var(--blue) 18%,transparent),transparent 70%),radial-gradient(50% 40% at 0% 100%,color-mix(in srgb,var(--orange) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
-.topbar{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:640px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;font:700 18px "Bricolage",sans-serif}
-.topbar svg{width:26px;height:26px}.topbar small{margin-left:auto;font:600 12px "DM Sans";color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-main{max-width:640px;padding-top:28px}
-h1{font:700 34px/1.1 "Bricolage",sans-serif;letter-spacing:-.02em}
-h2{font:650 19px "Bricolage",sans-serif;letter-spacing:-.01em}
-.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:20px}
-.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--blue),transparent 45%,transparent 55%,var(--orange));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.35;pointer-events:none}
-input,textarea,select{border:1px solid var(--line);border-radius:14px;transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
-.btn{background:linear-gradient(90deg,var(--blue),var(--orange));color:#0B1220;box-shadow:0 10px 30px -8px color-mix(in srgb,var(--blue) 50%,transparent);transition:transform .15s,box-shadow .2s}
-.btn:not(:disabled):hover{transform:translateY(-1px)}.btn:not(:disabled):active{transform:scale(.98)}
-.btn.ghost{background:none;box-shadow:none;border:1px solid var(--line);color:var(--text)}
-.btn.danger{background:var(--red);box-shadow:none}
-.seg{border:1px solid var(--line)}.seg button.on{box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.chips button{border:1px solid var(--line)}.chips button.on{background:linear-gradient(90deg,var(--blue),var(--orange));color:#0B1220;border-color:transparent}
-.msg{border:1px solid var(--line);border-radius:16px}
-.topbar .home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+header .home{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}header .sub{text-align:right}
+a{color:var(--blue)}#signin{max-width:520px;margin:8vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.btn{border:0;border-radius:99px;padding:12px 18px;font-weight:700;background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220}#signin .btn{width:100%;margin-top:18px}
+.btn.danger{background:var(--red);color:var(--bg)}.ghost{color:var(--text);padding:12px 18px}button:disabled{opacity:.45;cursor:default}
+.link,.rm{border:0;background:none;color:var(--blue);font-weight:600;padding:4px;flex:none;align-self:flex-start}.rm{color:var(--red)}
+.msg{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.msg .ic{display:block;background:none;border-radius:0;width:20px;height:20px;flex:none;color:var(--blue)}.msg.crit .ic{color:var(--amber)}.msg p{margin:2px 0 0;color:var(--sub);font-size:13px}.msg.gone{opacity:.55}.meta{font-size:12px;color:var(--sub);margin-top:4px}
+.msg .pill{display:none}.msg .pick{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
+.badge{display:inline-block;font-size:12px;font-weight:600;margin-left:8px;color:var(--sub)}.b-live{color:var(--green)}.b-pub{color:var(--blue)}.b-sched{color:var(--amber)}
+.bulk{display:flex;align-items:center;gap:8px;padding:10px 0}.bulk span{flex:1}.bulk .link{align-self:center}.bulk .btn{padding:8px 14px}
+.q{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}.q span:first-child{flex:1}.q button{border:0;background:none;font-size:18px;color:var(--sub)}
+.note{font-size:13px;margin-top:10px;min-height:20px}.note.ok::before{display:none}.note.ok{color:var(--green)}.err{color:var(--red)}.empty{color:var(--sub);padding:12px 0}
+.steps{font-size:13px;display:grid;gap:6px;color:var(--sub)}.steps .done{color:var(--green)}.steps .now{position:static;width:auto;background:none;color:var(--text)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
+details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
+.hint{font-size:12.5px;color:var(--sub);margin-top:6px}
+@media(max-width:800px){header{padding:12px 16px}.tl{padding:18px 16px 26px}input,textarea,select{font-size:16px}}
 </style>
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="topbar"><div class="topbar-in"><a href="./" class="home" aria-label="Syncerely home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg>Syncerely</a><small>Admin</small></div></header>
+<header><a href="./" class="home" aria-label="Syncerely home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg><h1>Syncerely messages</h1></a><div class="sub" id="siteState"></div></header>
 <main>
-  <h1>Syncerely messages</h1>
-  <div class="sub">What you post here shows on every user's Home: within about 2 minutes in open apps, otherwise the next time the app opens.</div>
-
-  <section id="signin" class="card" hidden>
+<section id="signin" class="card" hidden>
     <b>Connect to GitHub, once on this device</b>
     <p class="sub">Paste a GitHub token that can change this site's files. It stays in this browser only.</p>
     <details><summary>How to make the token</summary>
@@ -108,50 +94,33 @@ input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-m
     <button class="btn" id="connect">Connect</button>
     <div class="note" id="signinNote"></div>
   </section>
-
-  <section id="app" hidden>
-    <div class="head"><h2>Messages</h2><button class="link" id="refresh">Refresh</button></div>
-    <div class="sub" id="siteState"></div>
-    <div class="bulk" id="bulk" hidden><span id="bulkCount"></span><button class="link" id="bulkClear">Clear</button><button class="btn danger" id="bulkRemove">Remove selected</button></div>
-    <div id="live"><div class="empty">Loading…</div></div>
-
-    <h2>New message</h2>
-    <div class="card">
-      <div class="seg" id="kind"><button data-k="normal" class="on">Normal</button><button data-k="critical">Critical</button></div>
-      <div class="sub" id="kindNote" style="margin-top:8px">A card with a close button.</div>
-      <label for="title">Title</label>
-      <input id="title" maxlength="80" placeholder="Google Drive is slow today">
-      <label for="text">Text</label>
-      <textarea id="text" maxlength="400" placeholder="Uploads may take longer until tonight. Nothing is lost; syncs carry on."></textarea>
-      <label for="link">Link (optional)</label>
-      <select id="linkKind"><option value="">None</option><option value="play">Play Store (button says Update)</option><option value="url">A web page</option></select>
-      <input id="link" placeholder="https://…" style="margin-top:8px" hidden>
-      <label>How long it shows</label>
-      <div class="chips" id="dur"><button data-h="1">1 hour</button><button data-h="6">6 hours</button><button data-h="24">1 day</button><button data-h="168">1 week</button><button data-h="0" class="on">Until removed</button></div>
-      <div class="row">
-        <div><label for="starts">Starts</label><input id="starts" type="datetime-local"></div>
-        <div><label for="ends">Ends</label><input id="ends" type="datetime-local"></div>
-      </div>
-      <div class="sub" style="margin-top:6px">Your time zone. Empty Starts means now; empty Ends means until you remove it. Phones pick it up within about 2 minutes.</div>
-      <div class="row">
-        <div><label for="minV">From app version</label><input id="minV" inputmode="numeric" placeholder="e.g. 110"></div>
-        <div><label for="maxV">Up to app version</label><input id="maxV" inputmode="numeric" placeholder="e.g. 118"></div>
-      </div>
-      <div class="sub" style="margin-top:6px">Leave both empty for every version. The version number is in brackets on Settings' Report a problem, e.g. "0.1.116 (118)" is 118.</div>
-      <label>Preview</label>
-      <div id="preview"></div>
-      <div id="queue"></div>
-      <div class="row2"><button class="btn ghost" id="addq" disabled>Add to batch</button><button class="btn" id="post" disabled>Post message</button></div>
-      <div class="note" id="postNote"></div>
-      <div class="steps" id="steps" hidden></div>
-    </div>
-
-    <details><summary>This device</summary>
-      <p class="sub">Connected with a token saved in this browser.</p>
-      <button class="btn ghost" id="signout">Forget the token on this device</button>
-    </details>
-  </section>
-</main>
+<div id="app" hidden>
+<div class="grid">
+<section><div class="between"><h2>Messages</h2><button class="link" id="refresh">Refresh</button></div>
+<div class="bulk" id="bulk" hidden><span id="bulkCount"></span><button class="link" id="bulkClear">Clear</button><button class="btn danger" id="bulkRemove">Remove selected</button></div>
+<div id="live"><div class="empty">Loading…</div></div>
+<details><summary>This device</summary><p class="sub">Connected with a token saved in this browser.</p><button class="ghost" id="signout">Forget the token on this device</button></details></section>
+<section><div class="between"><h2>New message</h2><div class="seg" id="kind"><button data-k="normal" class="on">Normal</button><button data-k="critical">Critical</button></div></div>
+<div class="hint" id="kindNote">A row on Home that users can dismiss. No notification.</div>
+<label for="title">Title</label><input id="title" maxlength="80" placeholder="Google Drive is slow today">
+<label for="text">Text</label><textarea id="text" maxlength="400" placeholder="Uploads may take longer until tonight. Nothing is lost; syncs carry on."></textarea>
+<label>How long it shows</label><div class="chips" id="dur"><button data-h="1">1 hour</button><button data-h="6">6 hours</button><button data-h="24">1 day</button><button data-h="72">3 days</button><button data-h="168">1 week</button><button data-h="0" class="on">Until removed</button></div>
+<div class="row"><div><label for="starts">Starts</label><input id="starts" type="datetime-local"></div><div><label for="ends">Ends</label><input id="ends" type="datetime-local"></div></div>
+<div class="hint">Your time zone. Empty Starts means now; empty Ends means until you remove it.</div>
+<div class="row"><div><label for="linkKind">Link</label><select id="linkKind"><option value="">None</option><option value="play">Play Store</option><option value="url">A web page</option></select></div><div><label for="minV">From version</label><input id="minV" inputmode="numeric" placeholder="Any"></div><div><label for="maxV">Up to version</label><input id="maxV" inputmode="numeric" placeholder="Any"></div></div>
+<input id="link" aria-label="Web page address" placeholder="https://…" style="margin-top:8px" hidden>
+<div class="hint">The version is the number in brackets on Settings' Report a problem: "0.1.116 (118)" is 118.</div>
+<div id="queue"></div>
+<div class="row" style="margin-top:22px"><button class="ghost" id="addq" disabled>Add to batch</button><button class="post" id="post" disabled>Post message</button></div>
+<div class="note" id="postNote" role="status"></div><div class="steps" id="steps" hidden></div></section>
+<section class="stage" id="stage"><div class="rings"><i></i><i></i><i></i></div><div class="seg" id="tabs"><button data-v="lock">Notification</button><button data-v="home" class="on">Home</button><button data-v="opened">Opened</button></div>
+<div class="phone" id="phone" aria-hidden="true"><div class="scr"><div class="cam"></div>
+<div class="v lock" id="lock"><div class="clock" id="clock"></div><div id="date"></div><div id="nn"></div></div>
+<div class="v on" id="home"><div style="font:700 22px Bricolage;margin:8px 2px">Syncerely</div><div class="pc"><b>Everything is synced</b><div class="bar"></div></div><div class="sub" style="margin:14px 2px 0;font-size:11px">MESSAGES · 1</div><div class="pc mr"><span class="ic"></span><div><b class="ti"></b><p class="tx"></p></div><span id="hb"></span></div><div class="pc"><b>Camera</b><div class="bar"></div></div><div class="pc"><b>Screenshots</b><div class="bar" style="width:40%"></div></div></div>
+<div class="v" id="opened" style="background:#0009"><div class="sheet"><div class="mr"><span class="ic"></span><div style="font:650 17px/1.25 Bricolage" class="ti"></div></div><p class="tx sub" style="margin:12px 0 0"></p><div class="row" id="sb"></div></div></div>
+</div></div><div class="sub" id="cap" style="text-align:center;max-width:340px"></div></section></div>
+<div class="tl"><div><div class="between"><h2>Next 7 days</h2><span class="sub">The dashed bar is the message you're writing</span></div><div class="days" id="days"></div><div class="track" id="track"></div></div></div>
+</div></main>
 <script>
 const REPO="abdo-1998/syncerely-site", FILE="messages.json", API=`https://api.github.com/repos/${REPO}/contents/${FILE}`;
 const PLAY="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syncerely";
@@ -206,7 +175,7 @@ function render(){
   // Tick several, then remove them in one go (one commit).
   [...selected].forEach(id=>{if(!current.messages.some(m=>m.id===id))selected.delete(id)});
   document.querySelectorAll(".pick").forEach(c=>c.onchange=()=>{c.checked?selected.add(c.dataset.id):selected.delete(c.dataset.id);bulkBar()});
-  bulkBar();
+  bulkBar();timeline();
   const pending=current.messages.some(m=>status(m)[0]==="Publishing")||gone.length>0;
   $("siteState").innerHTML=site===null?"Couldn't read the public site just now.":pending?SPIN+"The site is updating. This list follows it.":`Site checked ${new Date(siteAt).toLocaleTimeString(undefined,{timeStyle:"short"})}. Open apps pick changes up within about a minute after the site updates.`;
   if(pending&&!watching)watch();
@@ -257,7 +226,7 @@ function problem(m){
   return null;
 }
 function update(){
-  const m=draft();$("preview").innerHTML=card(m,false);
+  const m=draft();phone();timeline();
   const p=problem(m),filled=m.title||m.text;
   $("addq").disabled=!!p;
   $("post").disabled=filled?!!p:queue.length===0;
@@ -266,7 +235,7 @@ function update(){
   note("postNote",filled?(p||""):"",false);
 }
 function note(id,t,ok){const n=$(id);n.textContent=t;n.className="note "+(ok?"ok":"err")}
-document.querySelectorAll("#kind button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll("#kind button").forEach(x=>x.className=x===b?("on"+(kind==="critical"?" crit":"")):"");$("kindNote").textContent=kind==="critical"?"Warning colour, also one notification, no close button. It goes when it no longer applies, so set an end time or Up to version.":"A card with a close button.";update()});
+document.querySelectorAll("#kind button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll("#kind button").forEach(x=>x.className=x===b?("on"+(kind==="critical"?" crit":"")):"");posted=null;view=kind==="critical"?"lock":"home";$("kindNote").textContent=kind==="critical"?"Warning colour and one notification. Users can't dismiss it, so set an end time or Up to version.":"A row on Home that users can dismiss. No notification.";update()});
 ["title","text","link","minV","maxV"].forEach(id=>$(id).oninput=update);
 const local=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
 function pick(h){document.querySelectorAll("#dur button").forEach(b=>b.className=b.dataset.h==String(h)?"on":"");
@@ -306,7 +275,7 @@ $("post").onclick=async()=>{
     queue=[];renderQueue();idle($("post"));clearForm();
     show("done","now","");
     const until=Date.now()+180000;
-    while(Date.now()<until){await new Promise(r=>setTimeout(r,4000));await readSite();render();if(site&&site.some(x=>x.id===ordered.id)){show("done","done","done");return}}
+    while(Date.now()<until){await new Promise(r=>setTimeout(r,4000));await readSite();render();if(site&&site.some(x=>x.id===ordered.id)){show("done","done","done");celebrate(ordered);return}}
     steps.innerHTML+='<div class="err">The site hasn\'t updated after 3 minutes. GitHub may be slow; Refresh later.</div>';
   }catch(e){idle($("post"));steps.hidden=true;note("postNote",e.message,false)}
 };
@@ -316,7 +285,54 @@ $("connect").onclick=async()=>{
   try{await load();try{localStorage.setItem("ghToken",token)}catch(e){}show(true)}catch(e){token=null;note("signinNote",e.message,false)}finally{idle($("connect"))}
 };
 $("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token=null;show(false)};
-function show(on){$("signin").hidden=on;$("app").hidden=!on;if(on)update()}
+// The phone shows what's being written; once a message goes live, that one until the next is written.
+let view="home",posted=null;
+function phone(){
+  const d=draft(),filled=d.title||d.text;if(filled)posted=null;
+  const m=filled?d:posted||d,crit=m.severity==="critical",t=m.title||"Title",x=m.text||"Text";
+  const label=m.link?m.button||(m.link.includes("play.google.com")?"Update":"Read more"):"";
+  document.body.classList.toggle("crit",crit);
+  document.querySelectorAll(".v").forEach(e=>e.classList.toggle("on",e.id===view));
+  document.querySelectorAll("#tabs button").forEach(b=>b.className=b.dataset.v===view?"on":"");
+  document.querySelectorAll("#phone .ti").forEach(e=>e.textContent=t);
+  document.querySelectorAll("#phone .tx").forEach(e=>e.textContent=x);
+  document.querySelectorAll("#phone .mr .ic").forEach(e=>e.textContent=crit?"!":"?");
+  // Rebuilt only when it changes, so it doesn't drop in again on its own.
+  const n=crit?`<div class="n"><span class="ic">S</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`:"";
+  if(crit&&$("nn").firstChild){$("nn").querySelector("b").textContent=t;$("nn").querySelector("p").textContent=x}else $("nn").innerHTML=n;
+  $("hb").innerHTML=crit&&label?`<span class="pill">${esc(label)}</span>`:"›";
+  $("sb").innerHTML=(crit?"":"<span>Dismiss</span>")+(label?`<span class="go">${esc(label)}</span>`:"");
+  $("cap").textContent={lock:crit?"The notification on the lock screen.":"Normal messages don't send a notification. Choose Critical to send one.",home:"Where it shows on Home.",opened:"After tapping the message on Home."}[view];
+  const now=new Date();$("clock").textContent=now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+  $("date").textContent=now.toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric"});
+}
+function timeline(){
+  const day=i=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d};
+  const a=+day(0),z=+day(8),now=Date.now(),pct=t=>(t-a)/(z-a)*100;
+  $("days").innerHTML=[...Array(8)].map((_,i)=>`<span>${i?day(i).toLocaleDateString(undefined,{weekday:"short",day:"numeric"}):"Today"}</span>`).join("");
+  const until=m=>Math.min(m.endsAt||Infinity,m.expires?+new Date(m.expires+"T23:59:59Z"):Infinity);
+  const lanes=[];let out="";
+  const add=(m,mine)=>{
+    const s=Math.max(m.startsAt||0,now),e=Math.min(until(m),z);if(e<=s||s>=z)return;
+    const l=pct(s),w=Math.max(pct(e)-l,1);
+    let n=mine?lanes.length:lanes.findIndex(x=>x<=l);if(n<0)n=lanes.length;lanes[n]=l+w;
+    const c=m.severity==="critical"?"var(--amber)":"var(--blue)";
+    out+=`<div class="b ${mine?"d":""}" title="${esc(m.title||"New message")}" style="${mine?"":`--c:${c};`}left:${l}%;width:${w}%;top:${n*32}px">${esc(m.title||"New message")}</div>`;
+  };
+  current.messages.forEach(m=>add(m,false));
+  const d=draft();if(d.title||d.text)add(d,true);
+  $("track").style.height=Math.max(lanes.length,2)*32+8+"px";
+  $("track").innerHTML=`<div class="now" style="left:${pct(now)}%"></div>`+out;
+}
+function celebrate(m){
+  const s=$("stage");if(!(draft().title||draft().text)){posted=m;view=m.severity==="critical"?"lock":"home"}
+  phone();s.classList.remove("send");void s.offsetWidth;s.classList.add("send");
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;phone()});
+$("stage").onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=$("stage").getBoundingClientRect(),p=$("phone").style;p.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*22+"deg");p.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*14+"deg")};
+$("stage").onpointerleave=()=>{$("phone").style.removeProperty("--ry");$("phone").style.removeProperty("--rx")};
+setInterval(()=>{if(token){phone();timeline()}},30000);
+function show(on){$("siteState").hidden=!on;$("signin").hidden=on;$("app").hidden=!on;if(on)update()}
 $("refresh").onclick=async()=>{busy($("refresh"),"Refreshing");try{await load()}catch(e){$("live").innerHTML=`<div class="empty err">${esc(e.message)}</div>`}finally{idle($("refresh"))}};
 if(token){show(true);$("live").innerHTML=`<div class="empty">${SPIN}Loading…</div>`;load().catch(e=>{$("live").innerHTML=`<div class="empty err">${esc(e.message)}</div>`})}else show(false);
 </script>
