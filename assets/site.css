@@ -508,3 +508,26 @@ summary{padding:18px 22px;border-radius:16px;-webkit-user-select:none;user-selec
 details p{padding:0 22px 18px;margin-top:0}
 @media (hover:none){.tile:hover,.pf:hover,.plan:hover,.steps li:hover{translate:none}}
 @media (prefers-reduced-motion:reduce){.tile,.pf,.plan,.steps li{transition:none}}
+
+/* Fixes (2026-12-06) */
+/* The fade-in's stagger delays only the fade-in, so every hover starts at once. */
+.reveal{transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
+.tile.reveal,.pf.reveal,.plan.reveal,.steps>li.reveal,.checks>li.reveal,.stats>.reveal{transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms),translate .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
+.checks li:hover{transform:none;translate:4px 0}
+@media (hover:none){.checks li:hover{translate:none}}
+@media (prefers-reduced-motion:reduce){.reveal,.tile.reveal,.pf.reveal,.plan.reveal,.steps>li.reveal,.checks>li.reveal,.stats>.reveal{transition:none}}
+/* Room round the closed Pro grid for a box's hover lift and shadow. */
+@media (min-width:601px){.pf-grid{padding:44px 56px 40px;margin:-8px -56px 0}.pf-grid:not(.open){max-height:calc(var(--rowh,250px)*2 + 32px + 130px)}}
+/* FAQ toggle: a drawn plus in a circle, level with the question's first line, turning into a cross. */
+#faq summary{align-items:flex-start}
+#faq summary:active{transform:none}
+#faq summary::after{content:"";flex:none;width:28px;height:28px;margin-top:1px;border-radius:50%;border:1px solid color-mix(in srgb,var(--blue) 35%,var(--line));background:linear-gradient(var(--blue),var(--blue)) center/12px 2px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2px 12px no-repeat;font-size:0;line-height:0;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .25s}
+#faq details[open] summary::after{transform:none}
+#faq details.opening summary::after{transform:rotate(45deg);border-color:color-mix(in srgb,var(--blue) 60%,var(--line))}
+@media (prefers-reduced-motion:reduce){#faq details[open] summary::after{transform:rotate(45deg)}}
+/* Pro pill in the card's top-right corner, level with the icon. */
+.tile .tag-pro{position:absolute;top:47px;right:26px;margin:0;translate:0 -50%;vertical-align:0}
+@media (max-width:600px){.tile .tag-pro{top:37px;right:16px}}
+/* The wide card has no icon: its pill takes the icon's place, above the title. */
+.tile.wide h3{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}
+.tile.wide .tag-pro{position:static;translate:none}

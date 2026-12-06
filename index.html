@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=41">
+<link rel="stylesheet" href="assets/site.css?v=42">
 </head>
 <body>
 <header class="nav top">
@@ -223,7 +223,7 @@
 </footer>
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});document.querySelectorAll('.bento,.pf-grid,.checks,.steps,.plans,.stats').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.transitionDelay=(i*70)+'ms'})})})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});document.querySelectorAll('.bento,.pf-grid,.checks,.steps,.plans,.stats').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*70)+'ms')})})})();
 </script>
 <script>
 (function(){var t=document.getElementById('tick');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
