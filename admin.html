@@ -72,6 +72,7 @@ a{color:var(--blue)}#signin{max-width:520px;margin:8vh auto;padding:28px;backgro
 details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
 .hint{font-size:12.5px;color:var(--sub);margin-top:6px}
 @media(max-width:800px){header{padding:12px 16px}.tl{padding:18px 16px 26px}input,textarea,select{font-size:16px}}
+.v.on{pointer-events:auto}.rows{padding:0 12px}.rows .mr{padding:12px 0;cursor:pointer}.rows .mr+.mr,.more{border-top:1px solid var(--line)}.rows .mr.mine{position:relative}.rows .mr.mine::after{content:"";position:absolute;inset:4px -7px;border:1px dashed var(--a);border-radius:12px;pointer-events:none}.more{text-align:center;color:var(--blue);font-weight:600;padding:11px 0;cursor:pointer}#allMsgs{max-height:380px;overflow-y:auto;margin-top:6px}
 </style>
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 </head>
@@ -116,8 +117,9 @@ details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
 <section class="stage" id="stage"><div class="rings"><i></i><i></i><i></i></div><div class="seg" id="tabs"><button data-v="lock">Notification</button><button data-v="home" class="on">Home</button><button data-v="opened">Opened</button></div>
 <div class="phone" id="phone" aria-hidden="true"><div class="scr"><div class="cam"></div>
 <div class="v lock" id="lock"><div class="clock" id="clock"></div><div id="date"></div><div id="nn"></div></div>
-<div class="v on" id="home"><div style="font:700 22px Bricolage;margin:8px 2px">Syncerely</div><div class="pc"><b>Everything is synced</b><div class="bar"></div></div><div class="sub" style="margin:14px 2px 0;font-size:11px">MESSAGES · 1</div><div class="pc mr"><span class="ic"></span><div><b class="ti"></b><p class="tx"></p></div><span id="hb"></span></div><div class="pc"><b>Camera</b><div class="bar"></div></div><div class="pc"><b>Screenshots</b><div class="bar" style="width:40%"></div></div></div>
-<div class="v" id="opened" style="background:#0009"><div class="sheet"><div class="mr"><span class="ic"></span><div style="font:650 17px/1.25 Bricolage" class="ti"></div></div><p class="tx sub" style="margin:12px 0 0"></p><div class="row" id="sb"></div></div></div>
+<div class="v on" id="home"><div style="font:700 22px Bricolage;margin:8px 2px">Syncerely</div><div class="pc"><b>Everything is synced</b><div class="bar"></div></div><div id="homeMsgs"></div><div class="pc"><b>Camera</b><div class="bar"></div></div><div class="pc"><b>Screenshots</b><div class="bar" style="width:40%"></div></div></div>
+<div class="v" id="opened" style="background:#0009"><div class="sheet" id="sheet"><div class="mr"><span class="ic"></span><div style="font:650 17px/1.25 Bricolage" class="ti"></div></div><p class="tx sub" style="margin:12px 0 0"></p><div class="row" id="sb"></div></div></div>
+<div class="v" id="all" style="background:#0009"><div class="sheet"><div style="font:650 17px Bricolage">Messages</div><div id="allMsgs" class="rows"></div></div></div>
 </div></div><div class="sub" id="cap" style="text-align:center;max-width:340px"></div></section></div>
 <div class="tl"><div><div class="between"><h2>Next 7 days</h2><span class="sub">The dashed bar is the message you're writing</span></div><div class="days" id="days"></div><div class="track" id="track"></div></div></div>
 </div></main>
@@ -175,7 +177,7 @@ function render(){
   // Tick several, then remove them in one go (one commit).
   [...selected].forEach(id=>{if(!current.messages.some(m=>m.id===id))selected.delete(id)});
   document.querySelectorAll(".pick").forEach(c=>c.onchange=()=>{c.checked?selected.add(c.dataset.id):selected.delete(c.dataset.id);bulkBar()});
-  bulkBar();timeline();
+  bulkBar();phone();timeline();
   const pending=current.messages.some(m=>status(m)[0]==="Publishing")||gone.length>0;
   $("siteState").innerHTML=site===null?"Couldn't read the public site just now.":pending?SPIN+"The site is updating. This list follows it.":`Site checked ${new Date(siteAt).toLocaleTimeString(undefined,{timeStyle:"short"})}. Open apps pick changes up within about a minute after the site updates.`;
   if(pending&&!watching)watch();
@@ -235,7 +237,7 @@ function update(){
   note("postNote",filled?(p||""):"",false);
 }
 function note(id,t,ok){const n=$(id);n.textContent=t;n.className="note "+(ok?"ok":"err")}
-document.querySelectorAll("#kind button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll("#kind button").forEach(x=>x.className=x===b?("on"+(kind==="critical"?" crit":"")):"");posted=null;view=kind==="critical"?"lock":"home";$("kindNote").textContent=kind==="critical"?"Warning colour and one notification. Users can't dismiss it, so set an end time or Up to version.":"A row on Home that users can dismiss. No notification.";update()});
+document.querySelectorAll("#kind button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll("#kind button").forEach(x=>x.className=x===b?("on"+(kind==="critical"?" crit":"")):"");posted=tapped=null;view=kind==="critical"?"lock":"home";$("kindNote").textContent=kind==="critical"?"Warning colour and one notification. Users can't dismiss it, so set an end time or Up to version.":"A row on Home that users can dismiss. No notification.";update()});
 ["title","text","link","minV","maxV"].forEach(id=>$(id).oninput=update);
 const local=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
 function pick(h){document.querySelectorAll("#dur button").forEach(b=>b.className=b.dataset.h==String(h)?"on":"");
@@ -287,22 +289,34 @@ $("connect").onclick=async()=>{
 $("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token=null;show(false)};
 // The phone shows what's being written; once a message goes live, that one until the next is written.
 let view="home",posted=null;
+let tapped=null;
+// What Home shows now, in the app's order: critical first, then as posted. Plus the batch and the one being written.
+function onHome(){
+  const now=Date.now(),today=new Date().toISOString().slice(0,10),d=draft();
+  const live=current.messages.filter(m=>!(m.startsAt>now)&&!(m.endsAt<=now)&&!(m.expires<today));
+  return [...live,...queue,...(d.title||d.text?[{...d,mine:true}]:[])].sort((a,b)=>(b.severity==="critical")-(a.severity==="critical"));
+}
+const label=m=>m.link?m.button||(m.link.includes("play.google.com")?"Update":"Read more"):"";
+const phoneRow=(m,i)=>{const c=m.severity==="critical";return `<div class="mr ${m.mine?"mine":""}" data-i="${i}" style="--a:var(--${c?"amber":"blue"})"><span class="ic">${c?"!":"?"}</span><div><b>${esc(m.title||"Title")}</b><p>${esc(m.text||"Text")}</p></div>${c&&m.link?`<span class="pill">${esc(label(m))}</span>`:"<span>›</span>"}</div>`};
 function phone(){
+  const list=onHome(),vis=list.slice(0,2),more=list.length-vis.length;
+  $("homeMsgs").innerHTML=list.length?`<div class="sub" style="margin:14px 2px 0;font-size:11px">MESSAGES · ${list.length}</div><div class="pc rows">${vis.map(phoneRow).join("")}${more>0?`<div class="more">+ ${more} more</div>`:""}</div>`:"";
+  $("allMsgs").innerHTML=list.map(phoneRow).join("");
+  document.querySelectorAll("#phone .mr[data-i]").forEach(r=>r.onclick=()=>{tapped=list[+r.dataset.i];view="opened";phone()});
+  const me=document.querySelector("#homeMsgs .more");if(me)me.onclick=()=>{view="all";phone()};
   const d=draft(),filled=d.title||d.text;if(filled)posted=null;
   const m=filled?d:posted||d,crit=m.severity==="critical",t=m.title||"Title",x=m.text||"Text";
-  const label=m.link?m.button||(m.link.includes("play.google.com")?"Update":"Read more"):"";
   document.body.classList.toggle("crit",crit);
   document.querySelectorAll(".v").forEach(e=>e.classList.toggle("on",e.id===view));
-  document.querySelectorAll("#tabs button").forEach(b=>b.className=b.dataset.v===view?"on":"");
-  document.querySelectorAll("#phone .ti").forEach(e=>e.textContent=t);
-  document.querySelectorAll("#phone .tx").forEach(e=>e.textContent=x);
-  document.querySelectorAll("#phone .mr .ic").forEach(e=>e.textContent=crit?"!":"?");
+  document.querySelectorAll("#tabs button").forEach(b=>b.className=b.dataset.v===(view==="all"?"home":view)?"on":"");
+  const s=(tapped&&list.find(y=>tapped.mine?y.mine:y.id===tapped.id))||(filled?d:posted||list[0]||d),sc=s.severity==="critical",sl=label(s);
+  $("sheet").style.setProperty("--a",`var(--${sc?"amber":"blue"})`);
+  document.querySelector("#sheet .ti").textContent=s.title||"Title";document.querySelector("#sheet .tx").textContent=s.text||"Text";document.querySelector("#sheet .ic").textContent=sc?"!":"?";
   // Rebuilt only when it changes, so it doesn't drop in again on its own.
   const n=crit?`<div class="n"><span class="ic">S</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`:"";
   if(crit&&$("nn").firstChild){$("nn").querySelector("b").textContent=t;$("nn").querySelector("p").textContent=x}else $("nn").innerHTML=n;
-  $("hb").innerHTML=crit&&label?`<span class="pill">${esc(label)}</span>`:"›";
-  $("sb").innerHTML=(crit?"":"<span>Dismiss</span>")+(label?`<span class="go">${esc(label)}</span>`:"");
-  $("cap").textContent={lock:crit?"The notification on the lock screen.":"Normal messages don't send a notification. Choose Critical to send one.",home:"Where it shows on Home.",opened:"After tapping the message on Home."}[view];
+  $("sb").innerHTML=(sc?"":"<span>Dismiss</span>")+(sl?`<span class="go">${esc(sl)}</span>`:"");
+  $("cap").textContent={lock:crit?"The notification on the lock screen.":"Normal messages don't send a notification. Choose Critical to send one.",all:"Every message, after tapping + more. Tap one to open it.",home:!list.length?"No active messages, so Home shows nothing extra.":list.some(y=>y.mine)&&!vis.some(y=>y.mine)?`Home shows two messages. Yours is under + ${more} more.`:"What Home shows. Tap a message to open it.",opened:"After tapping the message on Home."}[view];
   const now=new Date();$("clock").textContent=now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
   $("date").textContent=now.toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric"});
 }
@@ -328,7 +342,7 @@ function celebrate(m){
   const s=$("stage");if(!(draft().title||draft().text)){posted=m;view=m.severity==="critical"?"lock":"home"}
   phone();s.classList.remove("send");void s.offsetWidth;s.classList.add("send");
 }
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;phone()});
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;tapped=null;phone()});
 $("stage").onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=$("stage").getBoundingClientRect(),p=$("phone").style;p.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*22+"deg");p.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*14+"deg")};
 $("stage").onpointerleave=()=>{$("phone").style.removeProperty("--ry");$("phone").style.removeProperty("--rx")};
 setInterval(()=>{if(token){phone();timeline()}},30000);
