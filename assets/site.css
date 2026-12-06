@@ -251,7 +251,10 @@ details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
   .doc-wrap{padding:0 12px 56px}
 }
 .doc-hero .glow{display:none}
-.doc-hero{background:radial-gradient(70% 90% at 95% 0%,color-mix(in srgb,var(--blue) 26%,transparent),transparent 72%),radial-gradient(50% 70% at 0% 100%,color-mix(in srgb,var(--orange) 10%,transparent),transparent 70%)}
+/* The glow fades out behind the box below, so there is no hard edge where the banner ends. */
+.doc-hero{overflow:visible}
+.doc-hero::before{content:"";position:absolute;inset:0 0 -260px;pointer-events:none;background:radial-gradient(70% 60% at 95% 0%,color-mix(in srgb,var(--blue) 26%,transparent),transparent 72%),radial-gradient(45% 45% at 0% 50%,color-mix(in srgb,var(--orange) 10%,transparent),transparent 70%);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.doc-hero .wrap,.doc-hero~section{position:relative;z-index:1}
 .more-link{color:var(--orange);font-weight:600;text-decoration:none;margin:-14px 0 24px}
 .more-link:hover{text-decoration:underline}
 .plan:not(.featured) .ticks{margin-bottom:auto!important}
