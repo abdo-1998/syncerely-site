@@ -531,3 +531,11 @@ details p{padding:0 22px 18px;margin-top:0}
 /* The wide card has no icon: its pill takes the icon's place, above the title. */
 .tile.wide h3{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}
 .tile.wide .tag-pro{position:static;translate:none}
+/* Two-way section (2026-12-06) */
+.tw{padding-bottom:40px}
+.tw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.tw-grid .tile h3{margin:0 0 6px}
+.tw-grid .tile p{margin:0;color:var(--sub)}
+.tw-note{color:var(--sub);margin:26px 0 0}
+@media (max-width:900px){.tw-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.tw-grid{gap:12px;margin-top:24px}.tw{padding-bottom:24px}}

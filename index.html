@@ -10,7 +10,7 @@
 <meta property="og:description" content="Your photos, in sync with your clouds. Never lost.">
 <meta property="og:image" content="https://syncerely.app/assets/img/icon.png">
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=42">
+<link rel="stylesheet" href="assets/site.css?v=43">
 </head>
 <body>
 <header class="nav top">
@@ -68,6 +68,19 @@
   <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><b>2-way</b><h3>Or one-way, per folder</h3><p>Keep both sides matched, back up only, or bring a cloud folder down.</p><span class="chips"><i>Two-way</i><i>Backup</i></span></div>
   <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>8 at once</b><h3>Fast, even for big libraries</h3><p>Parallel transfers, and videos resume where they stopped.</p><span class="chips"><i>Pro</i><i>Resumable</i></span></div>
   <div><svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg><b>100%</b><h3>Every copy checked</h3><p>A file only counts as synced once its size and checksum match.</p><span class="chips"><i>Size</i><i>Checksum</i></span></div>
+</section>
+
+<section id="two-way" class="wrap sec tw">
+  <p class="kicker reveal">Two-way sync</p>
+  <h2 class="reveal">Change it anywhere. It changes everywhere.</h2>
+  <p class="lede reveal">Not just new photos. Every edit, rename, move and deletion, on your phone or in your cloud, is copied to the other side.</p>
+  <div class="tw-grid">
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v14h14M2 6h14v14"/></svg><h3>Edits</h3><p>Crop or edit a photo, and the other side gets the new version.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg><h3>Renames</h3><p>Rename a photo, or a whole folder on your phone. It's renamed in the cloud, not uploaded again.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3zM10 14h6M13 11l3 3-3 3"/></svg><h3>Moves</h3><p>Sort photos into folders, and the other side is sorted to match.</p></article>
+    <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><h3>Deletions</h3><p>Delete on one side, and it goes to the bin on the other. Big deletions ask you first.</p></article>
+  </div>
+  <p class="tw-note reveal">Just want a backup? Phone to cloud uploads new photos and edits, and never deletes anything from your cloud.</p>
 </section>
 
 <section id="features" class="wrap sec">
@@ -223,7 +236,7 @@
 </footer>
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});document.querySelectorAll('.bento,.pf-grid,.checks,.steps,.plans,.stats').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*70)+'ms')})})})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});document.querySelectorAll('.bento,.tw-grid,.pf-grid,.checks,.steps,.plans,.stats').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*70)+'ms')})})})();
 </script>
 <script>
 (function(){var t=document.getElementById('tick');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
