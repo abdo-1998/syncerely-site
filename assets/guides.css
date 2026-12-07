@@ -12,6 +12,9 @@
 .g-txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .g-txt b{font:600 17px/1.3 "Bricolage",sans-serif}
 .g-txt span{color:var(--sub);font-size:14px}
+.g-txt b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.g-txt .tag-pro{margin:0;vertical-align:0;gap:3px;padding:1px 7px 1px 5px;font-size:11px;line-height:1.3;color:var(--text)}
+.g-txt .tag-pro svg{width:10px;height:10px}
 .g-go{color:var(--sub);font-size:24px}
 .g-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;font-size:20px;font-weight:700}
 .g-ic.big{width:60px;height:60px;border-radius:18px;font-size:28px}
@@ -49,6 +52,7 @@
 .g-back a{color:var(--blue)}
 @media (max-width:600px){
   .g-grid{grid-template-columns:1fr}
+  .g-tile{gap:13px;padding:16px}
   .g-head{gap:14px;align-items:flex-start}
   .g-head .doc-title{gap:8px 10px;margin-bottom:8px}
   .g-head .tag-pro.big{font-size:12px;padding:2px 9px 2px 7px}
