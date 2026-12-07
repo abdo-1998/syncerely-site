@@ -290,7 +290,7 @@ var dragging=false,dx0=0,dy0=0;btn.addEventListener('touchstart',function(e){dra
 </script>
 <script>(function(){var n=document.querySelector(".nav");function u(){n.classList.toggle("top",scrollY<8)}addEventListener("scroll",u,{passive:true});u()})();</script>
 <script>
-(function(){var b=document.getElementById('pfMore'),g=document.getElementById('pfGrid');if(!b)return;function rh(){var c=g.querySelector('.pf');if(c)g.style.setProperty('--rowh',c.offsetHeight+'px')}rh();addEventListener('resize',rh);b.addEventListener('click',function(){var o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'Show fewer':'Show all 12 Pro features';if(!o)document.getElementById('pro').scrollIntoView({behavior:'smooth'})})})();
+(function(){var b=document.getElementById('pfMore'),g=document.getElementById('pfGrid');if(!b)return;function rh(){var c=g.querySelector('.pf');if(c)g.style.setProperty('--rowh',c.offsetHeight+'px')}rh();addEventListener('resize',rh);b.addEventListener('click',function(){var o=g.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'Show fewer':'Show all 12 Pro features';if(!o)document.getElementById('pro').scrollIntoView({behavior:'smooth'})});if(location.hash==='#pro'&&!g.classList.contains('open'))b.click()})();
 </script>
 <script>
 (function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
