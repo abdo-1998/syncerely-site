@@ -203,7 +203,7 @@ details{max-width:900px}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px;transition:border-color .25s}
 details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
 .band{position:relative;overflow:hidden}
-.band::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--blue) 18%,transparent) 18.75%,transparent 37.5%,color-mix(in srgb,var(--orange) 16%,transparent) 56.25%,transparent 75%);animation:spin 14s linear infinite;z-index:0}
+.band::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--blue) 18%,transparent),transparent 30%,color-mix(in srgb,var(--orange) 16%,transparent),transparent 60%);animation:spin 14s linear infinite;z-index:0}
 .band>*{position:relative;z-index:1}
 @keyframes spin{to{transform:rotate(1turn)}}
 .shots img{transition:transform .3s}
