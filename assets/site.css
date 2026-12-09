@@ -190,7 +190,10 @@ details{max-width:900px}
 .steps li,.plan{transition:transform .25s,box-shadow .25s}
 .steps li:hover,.plan:hover{transform:translateY(-4px)}
 .steps{position:relative}
-.steps::before{content:"";position:absolute;left:8%;right:8%;top:46px;height:2px;background:linear-gradient(90deg,var(--blue),var(--orange));opacity:.35;z-index:0}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:46px;height:2px;background:linear-gradient(90deg,var(--blue),var(--orange));opacity:0;transition:opacity .4s ease .85s;z-index:0}
+/* The line waits for its boxes: they fade in over it, so it showed through them first. */
+.steps:has(li:last-child.in)::before{opacity:.35}
+@media (prefers-reduced-motion:reduce){.steps::before{transition:none}}
 .steps li{z-index:1}
 .checks li{transition:transform .25s,border-color .25s}
 .checks li:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
@@ -463,8 +466,9 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:
 @media (max-width:600px){.pf-more{display:none}}
 @media (min-width:601px){
   .pf-grid:not(.open) .pf:nth-child(n+7){display:block}
-  .pf-grid:not(.open) .pf:nth-child(n+10){display:none}
-  .pf-grid{transition:max-height .7s cubic-bezier(.2,.8,.2,1)}
+  .pf-grid:not(.open):not(.moving) .pf:nth-child(n+10){display:none}
+  .pf-grid{transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
+  .pf-grid.moving{overflow:hidden}
   .pf-grid:not(.open){max-height:calc(var(--rowh,250px)*2 + 32px + 110px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 calc(100% - 190px),transparent);mask-image:linear-gradient(#000 calc(100% - 190px),transparent)}
   .pf-grid.open{max-height:2000px}
   .pf-grid.open .pf:nth-child(n+7){animation:none}
