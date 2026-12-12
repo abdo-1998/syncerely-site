@@ -564,3 +564,6 @@ details p{padding:0 22px 18px;margin-top:0}
 @media (prefers-reduced-motion:reduce){.twb-track i{animation:none;left:43px}}
 @media (max-width:900px){.tw-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.tw-grid{gap:12px;margin-top:24px}.tw{padding-bottom:24px}}
+
+/* Mouse over the navbar's empty space reaches what's under it, so a card's hover doesn't stop under the see-through bar (2026-12-12). Its links and buttons still take clicks. */
+@media (hover:hover) and (min-width:901px){.nav{pointer-events:none}.nav a,.nav button{pointer-events:auto}}
