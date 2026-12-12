@@ -568,3 +568,6 @@ details p{padding:0 22px 18px;margin-top:0}
 /* Mouse over the navbar's empty space reaches what's under it, so a card's hover doesn't stop under the see-through bar (2026-12-12). Its links and buttons still take clicks. */
 @media (hover:hover) and (min-width:901px){.nav{pointer-events:none}.nav a,.nav button{pointer-events:auto}}
 html.nav-over,html.nav-over *{cursor:default!important}
+/* The question and its + button centred on each other, on one line or two (2026-12-12; the button sat 4px low). */
+#faq summary{align-items:center;line-height:1.35}
+#faq summary::after{margin-top:0}
