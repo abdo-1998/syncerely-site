@@ -8,13 +8,14 @@ https://abdo-1998.github.io/syncerely-site/
 
 ## Sending a message to every user
 
-The app reads `messages.json` at most once a day (when it opens, and after a background sync). Nothing
-about the user is sent. Changes go live about a minute after you save, and users see them at their next
-daily read.
+The app reads `messages.json` when it opens, then every minute while it's on screen. Changes go live
+about a minute after you save, so open apps show them within about 2 minutes. When the app isn't open,
+it reads the file after a scheduled background sync, at most once a day, so a critical message's
+notification can take a day or more to arrive. Nothing about the user is sent.
 
 ### The easy way: the messages page (phone or computer)
 
-Open https://abdo-1998.github.io/syncerely-site/admin.html
+Open https://syncerely.app/admin.html
 
 It has two tabs, **Messages** and **Releases**. On a phone, writing one opens its own page.
 
