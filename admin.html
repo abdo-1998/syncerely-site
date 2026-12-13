@@ -73,6 +73,13 @@ details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
 .hint{font-size:12.5px;color:var(--sub);margin-top:6px}
 @media(max-width:800px){header{padding:12px 16px}.tl{padding:18px 16px 26px}input,textarea,select{font-size:16px}}
 .v.on{pointer-events:auto}.rows{padding:0 12px}.rows .mr{padding:12px 0;cursor:pointer}.rows .mr+.mr,.more{border-top:1px solid var(--line)}.rows .mr.mine{position:relative}.rows .mr.mine::after{content:"";position:absolute;inset:4px -7px;border:1px dashed var(--a);border-radius:12px;pointer-events:none}.more{text-align:center;color:var(--blue);font-weight:600;padding:11px 0;cursor:pointer}#allMsgs{max-height:380px;overflow-y:auto;margin-top:6px}
+/* release notes */
+.rel{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(270px,1fr) minmax(400px,1.5fr) minmax(400px,1.5fr)}.rel>section{padding:24px 28px;min-width:0}.rel>section+section{border-left:1px solid var(--line)}
+.rel .msg ul,.upd ul{margin:4px 0 0;padding-left:18px;color:var(--sub);font-size:13px}.msg .acts{display:flex;flex-direction:column;align-items:flex-end}.link.red{color:var(--red)}
+.upd{--text:#EEF2F8;--sub:#A9B6CC;color:var(--text);max-width:340px;margin:10px auto 0;border-radius:20px;padding:1.5px;background:linear-gradient(90deg,#8FB6FF,#FFB27A);overflow-wrap:anywhere}.upd>div{background:#141E32;border-radius:18.5px;padding:14px 16px}
+.upd .two{display:flex;gap:10px;margin-top:12px}.upd .two span{flex:1;text-align:center;border-radius:99px;padding:9px;font-weight:600;font-size:13px;border:1px solid #22304A;color:var(--sub)}.upd .two .go{background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220;border-color:transparent}
+@media(max-width:1180px){.rel{grid-template-columns:1fr 1fr}.rel>section:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.rel>section:nth-child(2){border-left:0}}
+@media(max-width:800px){.rel{grid-template-columns:1fr}.rel>section{padding:20px 16px}.rel>section+section{border-left:0}}
 </style>
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 </head>
@@ -122,6 +129,17 @@ details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
 <div class="v" id="all" style="background:#0009"><div class="sheet"><div style="font:650 17px Bricolage">Messages</div><div id="allMsgs" class="rows"></div></div></div>
 </div></div><div class="sub" id="cap" style="text-align:center;max-width:340px"></div></section></div>
 <div class="tl"><div><div class="between"><h2>Next 7 days</h2><span class="sub">The dashed bar is the message you're writing</span></div><div class="days" id="days"></div><div class="track" id="track"></div></div></div>
+<div class="rel">
+<section><h2>Release notes</h2><div id="rels"><div class="empty">Loading…</div></div></section>
+<section><div class="between"><h2 id="relHead">New release</h2><button class="link" id="relCancel" hidden>Cancel</button></div>
+<div class="row"><div><label for="relCode">Version code</label><input id="relCode" inputmode="numeric" placeholder="152"></div><div><label for="relName">Version name</label><input id="relName" maxlength="20" placeholder="0.1.150"></div></div>
+<div class="hint">For 0.1.149 (151), the code is 151. It must match the bundle on Play.</div>
+<label for="relNotes">Notes, one per line</label><textarea id="relNotes" maxlength="800" placeholder="Smoother animations"></textarea>
+<div class="hint">The update card shows the first three. What's new shows them all.</div>
+<button class="post" id="relSave" style="width:100%;margin-top:22px" disabled>Save release notes</button>
+<div class="note" id="relNote" role="status"></div></section>
+<section><h2>Update card on Home</h2><div id="relCard" aria-hidden="true"></div></section>
+</div>
 </div></main>
 <script>
 const REPO="abdo-1998/syncerely-site", FILE="messages.json", API=`https://api.github.com/repos/${REPO}/contents/${FILE}`;
@@ -129,6 +147,7 @@ const PLAY="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syn
 const PUBLIC="https://syncerely.app/messages.json";
 const $=id=>document.getElementById(id);
 let selected=new Set(), queue=[];
+let siteRels=null, editing=null;
 let token=null, kind="normal", current={messages:[]}, sha=null, site=null, siteAt=0, watching=null;
 const SPIN='<span class="spin"></span>';
 const busy=(btn,label)=>{btn.dataset.label=btn.dataset.label||btn.innerHTML;btn.disabled=true;btn.innerHTML=SPIN+label};
@@ -162,12 +181,12 @@ async function gh(method,body){
   return r.json();
 }
 async function readSite(){
-  try{const r=await fetch(PUBLIC+"?t="+Date.now(),{cache:"no-store"});site=(await r.json()).messages||[];siteAt=Date.now()}catch(e){site=null}
+  try{const r=await fetch(PUBLIC+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();site=j.messages||[];siteRels=j.releases||[];siteAt=Date.now()}catch(e){site=null;siteRels=null}
 }
 async function load(){
   const [f]=await Promise.all([gh("GET"),readSite()]);sha=f.sha;
   try{current=JSON.parse(b64d(f.content));}catch(e){current={messages:[]}}
-  current.messages=current.messages||[];render();
+  current.messages=current.messages||[];current.releases=current.releases||[];render();
 }
 function render(){
   const gone=site?site.filter(x=>!current.messages.some(m=>m.id===x.id)):[];
@@ -177,8 +196,8 @@ function render(){
   // Tick several, then remove them in one go (one commit).
   [...selected].forEach(id=>{if(!current.messages.some(m=>m.id===id))selected.delete(id)});
   document.querySelectorAll(".pick").forEach(c=>c.onchange=()=>{c.checked?selected.add(c.dataset.id):selected.delete(c.dataset.id);bulkBar()});
-  bulkBar();phone();timeline();
-  const pending=current.messages.some(m=>status(m)[0]==="Publishing")||gone.length>0;
+  bulkBar();phone();timeline();renderRels();
+  const pending=current.messages.some(m=>status(m)[0]==="Publishing")||gone.length>0||relsPending();
   $("siteState").innerHTML=site===null?"Couldn't read the public site just now.":pending?SPIN+"The site is updating. This list follows it.":`Site checked ${new Date(siteAt).toLocaleTimeString(undefined,{timeStyle:"short"})}. Open apps pick changes up within about a minute after the site updates.`;
   if(pending&&!watching)watch();
 }
@@ -187,7 +206,7 @@ function watch(){
   const start=Date.now();
   watching=setInterval(async()=>{
     await readSite();render();
-    const pending=current.messages.some(m=>status(m)[0]==="Publishing")||(site||[]).some(x=>!current.messages.some(m=>m.id===x.id));
+    const pending=current.messages.some(m=>status(m)[0]==="Publishing")||(site||[]).some(x=>!current.messages.some(m=>m.id===x.id))||relsPending();
     if(!pending||Date.now()-start>180000){clearInterval(watching);watching=null;render()}
   },5000);
 }
@@ -196,8 +215,10 @@ function bulkBar(){
   $("bulkCount").textContent=`${selected.size} selected`;
   $("bulkRemove").textContent=selected.size===1?"Remove 1":`Remove ${selected.size}`;
 }
-async function save(next,what){
-  const f=await gh("GET");
+// Only the list being changed is replaced; the other is kept as it is on GitHub now, so a page left
+// open can't undo release notes (or messages) saved meanwhile.
+async function save(change,what){
+  const f=await gh("GET"),next={...JSON.parse(b64d(f.content)),...change};
   const body={message:what,content:b64e(JSON.stringify(next,null,2)+"\n"),sha:f.sha};
   await gh("PUT",body);await load();
 }
@@ -205,7 +226,7 @@ async function remove(id,btn){
   const m=current.messages.find(x=>x.id===id);
   if(!confirm(`Remove "${m?m.title:id}"? Open apps drop it within about 2 minutes.`))return;
   if(btn)busy(btn,"Removing");
-  try{await save({...current,messages:current.messages.filter(x=>x.id!==id)},`Remove message ${id}`)}catch(e){if(btn)idle(btn);alert(e.message)}
+  try{await save({messages:current.messages.filter(x=>x.id!==id)},`Remove message ${id}`)}catch(e){if(btn)idle(btn);alert(e.message)}
 }
 function draft(){
   const m={title:$("title").value.trim(),text:$("text").value.trim().replace(/\s+/g," ")};
@@ -261,7 +282,7 @@ $("bulkRemove").onclick=async()=>{
   const ids=[...selected];if(!ids.length)return;
   if(!confirm(`Remove ${ids.length===1?"this message":ids.length+" messages"}? Open apps drop ${ids.length===1?"it":"them"} within about 2 minutes.`))return;
   busy($("bulkRemove"),"Removing");
-  try{await save({...current,messages:current.messages.filter(x=>!selected.has(x.id))},`Remove ${ids.length} message${ids.length===1?"":"s"}`);selected.clear();render()}
+  try{await save({messages:current.messages.filter(x=>!selected.has(x.id))},`Remove ${ids.length} message${ids.length===1?"":"s"}`);selected.clear();render()}
   catch(e){alert(e.message)}finally{idle($("bulkRemove"));bulkBar()}
 };
 $("post").onclick=async()=>{
@@ -273,7 +294,7 @@ $("post").onclick=async()=>{
   const t0=Date.now(),steps=$("steps");steps.hidden=false;
   const show=(a,b,c)=>steps.innerHTML=`<div class="${a}">${a==="now"?SPIN:"✓ "}Saved to GitHub</div><div class="${b}">${b==="now"?SPIN:b==="done"?"✓ ":"○ "}Live on the site${b==="done"?` (after ${Math.round((Date.now()-t0)/1000)} s)`:""}</div><div class="${c}">${c==="done"?"✓ ":"○ "}Phones: open apps within about a minute, others when opened</div>`;
   show("now","","");
-  try{await save({...current,messages:[...current.messages,...batch]},batch.length===1?`Post message: ${batch[0].title}`:`Post ${batch.length} messages`);
+  try{await save({messages:[...current.messages,...batch]},batch.length===1?`Post message: ${batch[0].title}`:`Post ${batch.length} messages`);
     queue=[];renderQueue();idle($("post"));clearForm();
     show("done","now","");
     const until=Date.now()+180000;
@@ -288,6 +309,44 @@ $("connect").onclick=async()=>{
 };
 $("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token=null;show(false)};
 // The phone shows what's being written; once a message goes live, that one until the next is written.
+// Release notes: the update card and What's new read them by version code.
+const relKey=x=>JSON.stringify([x.code,x.name,x.notes||[]]);
+const relLive=x=>siteRels&&siteRels.some(y=>relKey(y)===relKey(x));
+const relsPending=()=>!!siteRels&&((current.releases||[]).some(x=>!relLive(x))||siteRels.some(y=>!(current.releases||[]).some(x=>x.code===y.code)));
+function relDraft(){const c=$("relCode").value.trim();return {code:/^\d+$/.test(c)?+c:null,name:$("relName").value.trim(),notes:$("relNotes").value.split("\n").map(x=>x.trim().replace(/^[-•]\s*/,"")).filter(Boolean)}}
+function relProblem(x){
+  if(!x.code)return "The version code is a whole number, like 152.";
+  if(!x.name)return "Add the version name, like 0.1.150.";
+  if(!x.notes.length)return "Add at least one note.";
+  if(x.code!==editing&&current.releases.some(y=>y.code===x.code))return `${x.code} already has notes. Edit those instead.`;
+  return null;
+}
+function relUpdate(){
+  const x=relDraft(),p=relProblem(x),filled=$("relCode").value||x.name||x.notes.length;
+  $("relSave").disabled=!!p;note("relNote",filled?p||"":"",false);
+  $("relHead").textContent=editing===null?"New release":`Edit ${editing}`;$("relCancel").hidden=editing===null;
+  $("relCard").innerHTML=`<div class="upd"><div><b>Syncerely ${esc(x.name||"0.1.150")} is ready</b><div class="sub" style="font-size:12px">From Google Play</div><ul>${(x.notes.length?x.notes.slice(0,3):["Your notes"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="two"><span>Not now</span><span class="go">Update</span></div></div></div>`;
+}
+function relClear(){editing=null;["relCode","relName","relNotes"].forEach(id=>$(id).value="");relUpdate()}
+function renderRels(){
+  const list=[...current.releases].sort((a,b)=>b.code-a.code);
+  $("rels").innerHTML=list.map(x=>`<div class="msg"><div style="flex:1;min-width:0"><b>${esc(x.name)} (${esc(x.code)})</b>${siteRels?relLive(x)?'<span class="badge b-live">Live</span>':'<span class="badge b-pub">Publishing</span>':""}<ul>${(x.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div><div class="acts"><button class="link" data-edit="${esc(x.code)}">Edit</button><button class="link red" data-del="${esc(x.code)}">Remove</button></div></div>`).join("")||'<div class="empty">No release notes yet.</div>';
+  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=current.releases.find(y=>y.code===+b.dataset.edit);editing=x.code;$("relCode").value=x.code;$("relName").value=x.name;$("relNotes").value=(x.notes||[]).join("\n");relUpdate();$("relNotes").focus()});
+  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+    const code=+b.dataset.del;if(!confirm(`Remove the notes for ${code}?`))return;
+    busy(b,"Removing");try{await saveRels(l=>l.filter(x=>x.code!==code),`Remove release notes for ${code}`);if(editing===code)relClear()}catch(e){idle(b);alert(e.message)}
+  });
+}
+async function saveRels(change,what){await load();await save({releases:change(current.releases).sort((a,b)=>b.code-a.code)},what)}
+["relCode","relName","relNotes"].forEach(id=>$(id).oninput=relUpdate);
+$("relCancel").onclick=relClear;
+$("relSave").onclick=async()=>{
+  const x=relDraft(),old=editing;busy($("relSave"),"Saving");
+  try{
+    await saveRels(l=>{const p=relProblem(x);if(p)throw new Error(p);return [...l.filter(y=>y.code!==old),x]},`Release notes for ${x.name} (${x.code})`);
+    idle($("relSave"));relClear();note("relNote","Saved. The list shows Live once the site has updated.",true);
+  }catch(e){idle($("relSave"));note("relNote",e.message,false)}
+};
 let view="home",posted=null;
 let tapped=null;
 // What Home shows now, in the app's order: critical first, then as posted. Plus the batch and the one being written.
@@ -346,7 +405,7 @@ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.datas
 $("stage").onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=$("stage").getBoundingClientRect(),p=$("phone").style;p.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*22+"deg");p.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*14+"deg")};
 $("stage").onpointerleave=()=>{$("phone").style.removeProperty("--ry");$("phone").style.removeProperty("--rx")};
 setInterval(()=>{if(token){phone();timeline()}},30000);
-function show(on){$("siteState").hidden=!on;$("signin").hidden=on;$("app").hidden=!on;if(on)update()}
+function show(on){$("siteState").hidden=!on;$("signin").hidden=on;$("app").hidden=!on;if(on){update();relUpdate()}}
 $("refresh").onclick=async()=>{busy($("refresh"),"Refreshing");try{await load()}catch(e){$("live").innerHTML=`<div class="empty err">${esc(e.message)}</div>`}finally{idle($("refresh"))}};
 if(token){show(true);$("live").innerHTML=`<div class="empty">${SPIN}Loading…</div>`;load().catch(e=>{$("live").innerHTML=`<div class="empty err">${esc(e.message)}</div>`})}else show(false);
 </script>
