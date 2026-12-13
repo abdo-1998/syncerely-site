@@ -8,6 +8,15 @@
   ],
   "releases": [
     {
+      "code": 152,
+      "name": "0.1.150",
+      "notes": [
+        "Settings shows which notifications are off in Android, and opens the right page to turn them on",
+        "Clearer phone space notification",
+        "Small layout fixes"
+      ]
+    },
+    {
       "code": 151,
       "name": "0.1.149",
       "notes": [
