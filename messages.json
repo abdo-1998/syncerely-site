@@ -5,5 +5,16 @@
       "title": "Thanks for testing my app <3",
       "text": "- Abdo the dev"
     }
+  ],
+  "releases": [
+    {
+      "code": 151,
+      "name": "0.1.149",
+      "notes": [
+        "Sync as often as every 15 minutes, or at a time you pick",
+        "Choose which notifications you get",
+        "Smoother pull to refresh and animations"
+      ]
+    }
   ]
 }
