@@ -8,6 +8,15 @@
   ],
   "releases": [
     {
+      "code": 153,
+      "name": "0.1.151",
+      "notes": [
+        "What's new opens once, when Home is ready",
+        "A clearer Welcome back page when you set up again",
+        "A new screen for updates that can't wait"
+      ]
+    },
+    {
       "code": 152,
       "name": "0.1.150",
       "notes": [
