@@ -2,92 +2,88 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Syncerely messages</title>
+<title>Syncerely admin</title>
+<link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <style>
 @font-face{font-family:Bricolage;src:url(assets/fonts/bricolage_grotesque.ttf);font-weight:200 800}
 @font-face{font-family:"DM Sans";src:url(assets/fonts/dm_sans.ttf);font-weight:100 1000}
-:root{--bg:#0B1220;--card:#141E32;--field:#1A2640;--line:#22304A;--text:#EEF2F8;--sub:#A9B6CC;--blue:#8FB6FF;--orange:#FFB27A;--amber:#f6c177;--green:#8fd6a5;--red:#f28b82;--on:#31415f;--a:var(--blue);color-scheme:dark}
-@media(prefers-color-scheme:light){:root{--bg:#F3F5F9;--card:#fff;--field:#fff;--line:#D5DCE8;--text:#0F1B2D;--sub:#4E5B72;--blue:#2F63CC;--orange:#E8813D;--amber:#8f5600;--green:#1c7a3e;--red:#c5221f;--on:#dde6f7;color-scheme:light}.chips .on{color:#fff!important}.post{background:linear-gradient(90deg,#8FB6FF,#FFB27A)!important}}
-[hidden]{display:none!important}
-.stage,.track{--a:var(--blue)}body.crit .stage,body.crit .track,body.crit .phone{--a:var(--amber)}
-*{box-sizing:border-box}body{margin:0;color:var(--text);font:14px/1.5 "DM Sans",system-ui,sans-serif;background:var(--bg);min-height:100vh}
-button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
-button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-h1,h2{font-family:Bricolage,sans-serif;margin:0;letter-spacing:-.01em}h1{font-size:20px}h2{font-size:18px}
-.sub{color:var(--sub);font-size:13px}
-header{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--line)}header svg{width:30px}header .sub{margin-left:auto}
-.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px}
-.grid{display:grid;grid-template-columns:minmax(270px,1fr) minmax(400px,1.5fr) minmax(400px,1.5fr);min-height:calc(100vh - 250px)}
-.grid>section{padding:24px 28px;min-width:0}.grid>section+section{border-left:1px solid var(--line)}
-.row{display:flex;gap:12px;align-items:center}.row>*{flex:1;min-width:0}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.text{border:0;background:none;color:var(--blue);font-weight:600;padding:4px}.rm{color:var(--red)}
-label{display:block;font-size:13px;color:var(--sub);margin:16px 0 6px}
-input,textarea,select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 13px;outline:0}
-input:focus,textarea:focus,select:focus{border-color:var(--a)}#title{font:650 20px Bricolage,sans-serif}textarea{min-height:92px;resize:vertical}
-.seg{display:flex;background:var(--field);border-radius:12px;padding:4px}.seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 12px;font-weight:600;color:var(--sub)}.seg .on{background:var(--on);color:var(--text)}body.crit #kind .on{color:var(--amber)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1px solid var(--line);border-radius:99px;background:none;padding:6px 13px;color:var(--sub)}.chips .on{background:var(--blue);color:#0B1220;border-color:transparent;font-weight:600}
-.post{border:0;border-radius:99px;padding:13px;font-weight:700;background:linear-gradient(90deg,var(--blue),var(--orange));color:#0B1220}.ghost{border:1px solid var(--line);background:none;border-radius:99px;padding:12px}
-/* stage */
-.stage{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;perspective:1300px;background:radial-gradient(55% 42% at 50% 55%,color-mix(in srgb,var(--a) 26%,transparent),transparent)}
-.stage .seg{width:100%;max-width:360px;z-index:2}
-.rings{position:absolute;left:50%;top:56%;pointer-events:none}.rings i{position:absolute;width:420px;height:420px;margin:-210px;border-radius:50%;border:1px solid var(--a);opacity:0}
-.send .rings i{animation:ring 1.6s ease-out}.send .rings i:nth-child(2){animation-delay:.25s}.send .rings i:nth-child(3){animation-delay:.5s}
-@keyframes ring{0%{transform:scale(.5);opacity:.9}to{transform:scale(2.2);opacity:0}}
-.phone{position:relative;width:296px;height:600px;margin:26px 0 16px;border-radius:46px;padding:9px;background:linear-gradient(140deg,#56657f,#131b2a 35%,#0a101c 70%,#4a5872);box-shadow:0 40px 80px -20px #000c;transform:rotateY(var(--ry,-9deg)) rotateX(var(--rx,4deg));transition:transform .25s ease-out}
-.scr{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#0B1220}.cam{position:absolute;top:11px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#000;z-index:9}
-.v{position:absolute;inset:0;opacity:0;transition:opacity .25s;padding:40px 14px 14px;pointer-events:none}.v.on{opacity:1}
-.phone{--bg:#0B1220;--line:#22304A;--text:#EEF2F8;--sub:#A9B6CC;--blue:#8FB6FF;--amber:#f6c177;color:var(--text)}.lock{background:linear-gradient(165deg,#27406f,#131d35 45%,#7a4c36);text-align:center}.clock{font:500 62px/1 Bricolage;margin-top:30px}
-.n{text-align:left;background:#1d2739f2;border-radius:22px;padding:13px 14px;margin-top:34px;display:flex;gap:10px}.on .n{animation:drop .5s cubic-bezier(.2,1.2,.4,1)}@keyframes drop{from{transform:translateY(-50px);opacity:0}}
-.n b,.mr b{display:block;font-size:13px}.n p,.mr p{margin:0;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
-.pc{background:#162036;border-radius:16px;padding:13px;margin-top:10px;font-size:12.5px}.bar{height:8px;background:#2a3854;border-radius:9px;margin-top:8px;width:60%}
-.mr{display:flex;gap:10px;align-items:center}.mr>div{flex:1;min-width:0}.mr b,.mr p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ic{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent)}
-.pill{background:var(--amber);color:#3a2a17;font-weight:600;font-size:11.5px;border-radius:99px;padding:5px 11px}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#0f182a;border-radius:24px 24px 0 0;padding:24px 18px;border-top:1px solid var(--line);overflow-wrap:anywhere}.on .sheet{animation:up .35s ease-out}@keyframes up{from{transform:translateY(100%)}}
-.sheet .row{margin-top:16px}.sheet .row span{text-align:center;border-radius:99px;padding:9px;font-weight:600;font-size:13px;border:1px solid var(--line)}.sheet .go{background:var(--a);color:#0B1220;border:0!important}
-/* timeline */
-.tl{border-top:1px solid var(--line);padding:18px 28px 26px}.days{display:grid;grid-template-columns:repeat(8,1fr);margin-top:10px;color:var(--sub);font-size:12.5px}
-.track{position:relative;height:104px;margin-top:6px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
-.b{position:absolute;height:26px;border-radius:8px;padding:3px 10px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 24%,var(--bg));border:1px solid var(--c);transition:left .3s,width .3s}.b.d{border-style:dashed;--c:var(--a)}
-.now{position:absolute;top:-4px;bottom:0;left:6.25%;width:2px;background:var(--orange)}
-@media(max-width:1180px){.grid{grid-template-columns:1fr 1fr}.grid>section:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.grid>section:nth-child(2){border-left:0}}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.grid>section+section{border-left:0}.grid>section{padding:20px 16px}.tl{overflow-x:auto}.tl>div{min-width:640px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.phone{transform:none}}
-
-header .home{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}header .sub{text-align:right}
-a{color:var(--blue)}#signin{max-width:520px;margin:8vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:22px}
-.btn{border:0;border-radius:99px;padding:12px 18px;font-weight:700;background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220}#signin .btn{width:100%;margin-top:18px}
-.btn.danger{background:var(--red);color:var(--bg)}.ghost{color:var(--text);padding:12px 18px}button:disabled{opacity:.45;cursor:default}
-.link,.rm{border:0;background:none;color:var(--blue);font-weight:600;padding:4px;flex:none;align-self:flex-start}.rm{color:var(--red)}
-.msg{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.msg .ic{display:block;background:none;border-radius:0;width:20px;height:20px;flex:none;color:var(--blue)}.msg.crit .ic{color:var(--amber)}.msg p{margin:2px 0 0;color:var(--sub);font-size:13px}.msg.gone{opacity:.55}.meta{font-size:12px;color:var(--sub);margin-top:4px}
-.msg .pill{display:none}.msg .pick{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
-.badge{display:inline-block;font-size:12px;font-weight:600;margin-left:8px;color:var(--sub)}.b-live{color:var(--green)}.b-pub{color:var(--blue)}.b-sched{color:var(--amber)}
-.bulk{display:flex;align-items:center;gap:8px;padding:10px 0}.bulk span{flex:1}.bulk .link{align-self:center}.bulk .btn{padding:8px 14px}
-.q{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}.q span:first-child{flex:1}.q button{border:0;background:none;font-size:18px;color:var(--sub)}
-.note{font-size:13px;margin-top:10px;min-height:20px}.note.ok::before{display:none}.note.ok{color:var(--green)}.err{color:var(--red)}.empty{color:var(--sub);padding:12px 0}
-.steps{font-size:13px;display:grid;gap:6px;color:var(--sub)}.steps .done{color:var(--green)}.steps .now{position:static;width:auto;background:none;color:var(--text)}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
-details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
-.hint{font-size:12.5px;color:var(--sub);margin-top:6px}
-@media(max-width:800px){header{padding:12px 16px}.tl{padding:18px 16px 26px}input,textarea,select{font-size:16px}}
-.v.on{pointer-events:auto}.rows{padding:0 12px}.rows .mr{padding:12px 0;cursor:pointer}.rows .mr+.mr,.more{border-top:1px solid var(--line)}.rows .mr.mine{position:relative}.rows .mr.mine::after{content:"";position:absolute;inset:4px -7px;border:1px dashed var(--a);border-radius:12px;pointer-events:none}.more{text-align:center;color:var(--blue);font-weight:600;padding:11px 0;cursor:pointer}#allMsgs{max-height:380px;overflow-y:auto;margin-top:6px}
-/* release notes */
-#force{border:1px solid var(--red);border-radius:14px;padding:12px 14px;margin:12px 0 4px;font-size:13.5px}#force .sub{margin-top:4px}#force .link{margin-top:6px;padding-left:0}
-.rel{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(270px,1fr) minmax(400px,1.5fr) minmax(400px,1.5fr)}.rel>section{padding:24px 28px;min-width:0}.rel>section+section{border-left:1px solid var(--line)}
-.rel .msg ul,.upd ul{margin:4px 0 0;padding-left:18px;color:var(--sub);font-size:13px}.msg .acts{display:flex;flex-direction:column;align-items:flex-end}.link.red{color:var(--red)}
-.upd{--text:#EEF2F8;--sub:#A9B6CC;color:var(--text);max-width:340px;margin:10px auto 0;border-radius:20px;padding:1.5px;background:linear-gradient(90deg,#8FB6FF,#FFB27A);overflow-wrap:anywhere}.upd>div{background:#141E32;border-radius:18.5px;padding:14px 16px}
-.upd .two{display:flex;gap:10px;margin-top:12px}.upd .two span{flex:1;text-align:center;border-radius:99px;padding:9px;font-weight:600;font-size:13px;border:1px solid #22304A;color:var(--sub)}.upd .two .go{background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220;border-color:transparent}
-@media(max-width:1180px){.rel{grid-template-columns:1fr 1fr}.rel>section:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.rel>section:nth-child(2){border-left:0}}
-@media(max-width:800px){.rel{grid-template-columns:1fr}.rel>section{padding:20px 16px}.rel>section+section{border-left:0}}
+:root{--bg:#0B1220;--card:#141E32;--field:#1A2640;--line:#22304A;--box:#5b6b88;--text:#EEF2F8;--sub:#A9B6CC;--blue:#8FB6FF;--amber:#f6c177;--green:#8fd6a5;--red:#f28b82;--on:#31415f;--menu:#22304A;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#F3F5F9;--card:#fff;--field:#fff;--line:#D5DCE8;--box:#8391a8;--text:#0F1B2D;--sub:#4E5B72;--blue:#2F63CC;--amber:#8f5600;--green:#1c7a3e;--red:#c5221f;--on:#dde6f7;--menu:#fff;color-scheme:light}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 "DM Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:disabled{opacity:.45;cursor:default}
+:is(button,a,summary,.bar):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2{font-family:Bricolage,sans-serif;margin:0;letter-spacing:-.01em;font-size:20px;line-height:1.25}h3{margin:0;font-size:15px}
+p{margin:0}a{color:var(--blue)}.sub{color:var(--sub);font-size:13.5px}.err{color:var(--red)}.ok{color:var(--green)}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.link{color:var(--blue);font-weight:600;padding:8px 4px}.link.red{color:var(--red)}
+/* page */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1200px;margin:auto;padding:16px 24px}
+header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}header svg{width:32px;flex:none}
+#state{font-size:13.5px;color:var(--sub);padding:8px 4px;text-align:right}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 420px;max-width:1200px;margin:auto;padding:4px 24px 40px;align-items:start}
+#list{padding-right:28px;display:grid;gap:12px}#edit{border-left:1px solid var(--line);padding-left:28px;min-height:calc(100vh - 120px)}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px}.seg button{flex:1;white-space:nowrap;border-radius:11px;padding:9px 12px;font-weight:600;color:var(--sub)}.seg .on{background:var(--on);color:var(--text)}
+#kind .on[data-k=critical]{color:var(--amber)}.seg.small{padding:3px}.seg.small button{padding:6px 14px;font-size:14px}
+#tabs{width:300px;max-width:100%}
+.primary{border-radius:99px;padding:13px 18px;font-weight:700;background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220;width:100%}
+.ghost{border:1px solid var(--line);border-radius:99px;padding:12px 18px;font-weight:600;color:var(--text);width:100%}.ghost.red{border-color:var(--red);color:var(--red);background:var(--bg)}
+#select{margin-left:auto}
+/* list */
+.cards{display:grid;gap:12px}.card{background:var(--card);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}.card>div{flex:1;min-width:0}
+.card p,.card ul{color:var(--sub);font-size:14px}.card ul{margin:4px 0 0;padding-left:18px}.card .st{margin-top:6px;font-size:13.5px;color:var(--sub)}.card.gone{opacity:.55}label.card{cursor:pointer}
+.card input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--blue)}
+.more{flex:none;width:44px;height:40px;margin:-9px -12px -9px 0;border-radius:12px;display:grid;place-items:center;color:var(--sub)}.more:hover{background:var(--on)}.more svg{width:20px}
+.b-live{color:var(--green)}.b-sched,.b-pub{color:var(--blue)}.b-crit{color:var(--amber)}.st b{font-weight:600}
+#force{border:1px solid var(--red);border-radius:16px;padding:14px 16px 8px}#force .link{padding-left:0}
+.empty{color:var(--sub);padding:22px 4px}
+#menu{position:absolute;z-index:20;width:196px;background:var(--menu);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 30px #0006}#menu button{display:block;width:100%;text-align:left;padding:11px 12px;border-radius:10px}#menu button:hover{background:var(--on)}
+#toast{position:fixed;z-index:30;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100vw - 32px));background:var(--text);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:14px}
+/* week */
+#week{background:var(--card);border-radius:16px;padding:14px 16px}.days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px;color:var(--sub);font-size:13px}
+.track{position:relative;margin-top:6px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/7))}
+.bar{position:absolute;height:30px;border-radius:8px;padding:0 8px;font-size:13px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 22%,var(--card));border:1px solid var(--c)}.bar.d{border-style:dashed}
+.now{position:absolute;top:-3px;bottom:0;width:2px;background:#FFB27A}
+/* forms */
+.field{display:block;margin-top:14px}.field>span{display:block;font-size:13.5px;color:var(--sub);margin-bottom:5px}
+input:not([type=checkbox]),textarea,select{width:100%;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:0}input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+::placeholder{color:var(--sub);opacity:.75}textarea{min-height:88px;resize:vertical;display:block}input[type=datetime-local]{-webkit-appearance:none;appearance:none;min-height:46px}
+select{-webkit-appearance:none;appearance:none;padding-right:38px!important;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238391a8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center/18px!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:13px;color:var(--sub);margin-top:6px}
+#edit .seg{margin-top:14px}details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:600;padding:6px 0}summary small{display:block;font-weight:400;font-size:13px;color:var(--sub)}details[open]>summary small{display:none}details .field:first-of-type{margin-top:6px}
+.batch{background:var(--card);border-radius:16px;padding:12px 16px;margin-top:16px}.batch .between{font-size:14px;color:var(--sub)}.batch .link{font-size:14px}
+.go{display:flex;gap:10px;margin-top:18px}.go>*{flex:1;padding-left:8px;padding-right:8px}.note{font-size:13.5px;margin-top:10px}.note:empty{display:none}
+/* preview */
+.pv{margin-top:18px;--a:var(--blue)}.pv.crit{--a:var(--amber)}.pvbox{margin-top:10px;background:var(--card);border-radius:16px;padding:4px 14px}.pvbox.mine,.row.mine b{color:inherit}
+.row{display:flex;gap:11px;align-items:center;padding:11px 0}.row+.row,.rest{border-top:1px solid var(--line)}.row>div{flex:1;min-width:0}.row b,.row p{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row p{color:var(--sub);font-size:13.5px}.row.wrap b,.row.wrap p{white-space:normal}
+.row.crit{--a:var(--amber)}.row.norm{--a:var(--blue)}.ic{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent)}
+.pill{flex:none;background:#f6c177;color:#3a2a17;font-weight:600;font-size:12.5px;border-radius:99px;padding:5px 11px}.rest{color:var(--blue);font-weight:600;text-align:center;padding:10px 0}
+.btns{display:flex;gap:10px;margin:6px 0 10px}.btns span{flex:1;text-align:center;border-radius:99px;padding:9px;font-weight:600;font-size:13.5px;border:1px solid var(--line);color:var(--sub)}.btns .yes{background:var(--a);color:var(--bg);border-color:transparent}
+.upd{margin-top:10px;border-radius:17px;padding:1.5px;background:linear-gradient(90deg,#8FB6FF,#FFB27A)}.upd>div{background:var(--card);border-radius:16px;padding:14px 16px}.upd ul{margin:6px 0 10px;padding-left:18px;color:var(--sub);font-size:14px}.upd .yes{background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
+/* sign-in */
+#signin{max-width:520px;margin:6vh auto;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:20px}#signin label{display:block;margin:16px 0 6px;font-size:13.5px;color:var(--sub)}#signin .btn{margin-top:16px}
+#device{margin-top:4px}#device summary{color:var(--sub);font-weight:400;font-size:13.5px}#device .ghost{width:auto;margin-top:10px}
+/* A computer shows both sides. A phone shows one: the list, or what's being written (body.ed). */
+.phone{display:none}
+@media(min-width:901px){#foot:not(.sel){display:none}}
+#foot{position:sticky;bottom:0;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14px)}
+@media(max-width:900px){
+.phone{display:flex}header{padding:12px 16px}#app{display:block;padding:4px 16px 0;max-width:640px}#list{padding:0;min-height:calc(100dvh - 66px);grid-template-rows:auto 1fr auto auto}#tabs{width:100%}#edit{display:none;border:0;padding:0 0 12px;min-height:0}
+body.ed #list,body.ed header{display:none}body.ed #edit{display:block;padding-top:14px}
+#msgs.week #live,#msgs:not(.week) #week{display:none}input:not([type=checkbox]),textarea,select{font-size:16px}
+.go{position:sticky;bottom:0;margin:8px 0 0;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 14px)}.go .ghost{background:var(--bg)}body.ed #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.bar{padding:0 6px}.days{font-size:12px}.days i{display:block}
+}
+.days i{font-style:normal}@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
 </style>
-<link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
 </head>
 <body>
-<header><a href="./" class="home" aria-label="Syncerely home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg><h1>Syncerely messages</h1></a><div class="sub" id="siteState"></div></header>
+<header><a href="./" aria-label="Syncerely home"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27,20h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#8FB6FF"/><path d="M49,36h24a11,11 0 0 1 11,11v24a11,11 0 0 1-11,11h-24a11,11 0 0 1-11-11v-24a11,11 0 0 1 11-11Z" fill="#FFB27A"/><path d="M38,47a11,11 0 0 1 11-11h13v19a11,11 0 0 1-11,11h-13Z" fill="#F7E6DF"/></svg><h1>Syncerely admin</h1></a><button id="state" title="Check the site again" hidden></button></header>
 <main>
-<section id="signin" class="card" hidden>
+<section id="signin" hidden>
     <b>Connect to GitHub, once on this device</b>
     <p class="sub">Paste a GitHub token that can change this site's files. It stays in this browser only.</p>
     <details><summary>How to make the token</summary>
@@ -100,334 +96,386 @@ details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
     </details>
     <label for="token">Token</label>
     <input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
-    <button class="btn" id="connect">Connect</button>
-    <div class="note" id="signinNote"></div>
+    <button class="primary btn" id="connect">Connect</button>
+    <div class="note err" id="signinNote"></div>
   </section>
 <div id="app" hidden>
-<div class="grid">
-<section><div class="between"><h2>Messages</h2><button class="link" id="refresh">Refresh</button></div>
-<div class="bulk" id="bulk" hidden><span id="bulkCount"></span><button class="link" id="bulkClear">Clear</button><button class="btn danger" id="bulkRemove">Remove selected</button></div>
-<div id="live"><div class="empty">Loading…</div></div>
-<details><summary>This device</summary><p class="sub">Connected with a token saved in this browser.</p><button class="ghost" id="signout">Forget the token on this device</button></details></section>
-<section><div class="between"><h2>New message</h2><div class="seg" id="kind"><button data-k="normal" class="on">Normal</button><button data-k="critical">Critical</button></div></div>
-<div class="hint" id="kindNote">A row on Home that users can dismiss. No notification.</div>
-<label for="title">Title</label><input id="title" maxlength="80" placeholder="Google Drive is slow today">
-<label for="text">Text</label><textarea id="text" maxlength="400" placeholder="Uploads may take longer until tonight. Nothing is lost; syncs carry on."></textarea>
-<label>How long it shows</label><div class="chips" id="dur"><button data-h="1">1 hour</button><button data-h="6">6 hours</button><button data-h="24">1 day</button><button data-h="72">3 days</button><button data-h="168">1 week</button><button data-h="0" class="on">Until removed</button></div>
-<div class="row"><div><label for="starts">Starts</label><input id="starts" type="datetime-local"></div><div><label for="ends">Ends</label><input id="ends" type="datetime-local"></div></div>
-<div class="hint">Your time zone. Empty Starts means now; empty Ends means until you remove it.</div>
-<div class="row"><div><label for="linkKind">Link</label><select id="linkKind"><option value="">None</option><option value="play">Play Store</option><option value="url">A web page</option></select></div><div><label for="minV">From version</label><input id="minV" inputmode="numeric" placeholder="Any"></div><div><label for="maxV">Up to version</label><input id="maxV" inputmode="numeric" placeholder="Any"></div></div>
-<input id="link" aria-label="Web page address" placeholder="https://…" style="margin-top:8px" hidden>
-<div class="hint">The version is the number in brackets on Settings' Report a problem: "0.1.116 (118)" is 118.</div>
-<div id="queue"></div>
-<div class="row" style="margin-top:22px"><button class="ghost" id="addq" disabled>Add to batch</button><button class="post" id="post" disabled>Post message</button></div>
-<div class="note" id="postNote" role="status"></div><div class="steps" id="steps" hidden></div></section>
-<section class="stage" id="stage"><div class="rings"><i></i><i></i><i></i></div><div class="seg" id="tabs"><button data-v="lock">Notification</button><button data-v="home" class="on">Home</button><button data-v="opened">Opened</button></div>
-<div class="phone" id="phone" aria-hidden="true"><div class="scr"><div class="cam"></div>
-<div class="v lock" id="lock"><div class="clock" id="clock"></div><div id="date"></div><div id="nn"></div></div>
-<div class="v on" id="home"><div style="font:700 22px Bricolage;margin:8px 2px">Syncerely</div><div class="pc"><b>Everything is synced</b><div class="bar"></div></div><div id="homeMsgs"></div><div class="pc"><b>Camera</b><div class="bar"></div></div><div class="pc"><b>Screenshots</b><div class="bar" style="width:40%"></div></div></div>
-<div class="v" id="opened" style="background:#0009"><div class="sheet" id="sheet"><div class="mr"><span class="ic"></span><div style="font:650 17px/1.25 Bricolage" class="ti"></div></div><p class="tx sub" style="margin:12px 0 0"></p><div class="row" id="sb"></div></div></div>
-<div class="v" id="all" style="background:#0009"><div class="sheet"><div style="font:650 17px Bricolage">Messages</div><div id="allMsgs" class="rows"></div></div></div>
-</div></div><div class="sub" id="cap" style="text-align:center;max-width:340px"></div></section></div>
-<div class="tl"><div><div class="between"><h2>Next 7 days</h2><span class="sub">The dashed bar is the message you're writing</span></div><div class="days" id="days"></div><div class="track" id="track"></div></div></div>
-<div class="rel">
-<section><h2>Release notes</h2><div id="force" hidden></div><div id="rels"><div class="empty">Loading…</div></div></section>
-<section><div class="between"><h2 id="relHead">New release</h2><button class="link" id="relCancel" hidden>Cancel</button></div>
-<div class="row"><div><label for="relCode">Version code</label><input id="relCode" inputmode="numeric" placeholder="152"></div><div><label for="relName">Version name</label><input id="relName" maxlength="20" placeholder="0.1.150"></div></div>
+<section id="list">
+<div class="seg" id="tabs"><button data-t="msgs">Messages</button><button data-t="rels">Releases</button></div>
+<div id="msgs" class="cards" style="align-content:start">
+<div class="between" id="msgBar"><div class="seg small phone" id="look"><button data-w="" class="on">List</button><button data-w="week">Week</button></div><b id="count"></b><button class="link" id="select">Select</button></div>
+<div id="week"><h3>Next 7 days</h3><div class="days" id="days"></div><div class="track" id="track"></div><div class="hint">Tap a bar to open its message. Dashed isn't posted yet.</div></div>
+<div id="live" class="cards"></div></div>
+<div id="rels" class="cards" style="align-content:start"><div id="force" hidden></div><div id="relList" class="cards"></div></div>
+<details id="device"><summary>This device</summary><p class="sub">Connected with a token saved in this browser.</p><button class="ghost" id="signout">Forget the token</button></details>
+<div id="foot"><button class="primary" id="new"></button><button class="ghost red" id="bulk" hidden></button></div>
+</section>
+<section id="edit">
+<div id="msgForm"><div class="between"><h2 id="msgHead">New message</h2><button class="link" id="msgCancel">Cancel</button></div>
+<div class="seg" id="kind"><button data-k="normal">Normal</button><button data-k="critical">Critical</button></div>
+<div class="hint" id="kindNote"></div>
+<label class="field"><span>Title</span><input id="title" maxlength="80" placeholder="Google Drive is slow today"></label>
+<label class="field"><span>Text</span><textarea id="text" maxlength="400" placeholder="Uploads may take longer until tonight. Nothing is lost; syncs carry on."></textarea></label>
+<label class="field"><span>Shows for</span><select id="dur"><option value="0">Until removed</option><option value="1">1 hour</option><option value="6">6 hours</option><option value="24">1 day</option><option value="48">2 days</option><option value="72">3 days</option><option value="168">1 week</option><option value="end">Until a set time</option></select></label>
+<label class="field" id="endBox" hidden><span>Ends, in your time zone</span><input id="ends" type="datetime-local"></label>
+<details id="extra"><summary>More options<small>Start time, link, app versions</small></summary>
+<label class="field"><span>Starts, in your time zone (empty means now)</span><input id="starts" type="datetime-local"></label>
+<label class="field"><span>Link</span><select id="linkKind"><option value="">None</option><option value="play">Play Store</option><option value="url">A web page</option></select></label>
+<label class="field" id="linkBox" hidden><span>Web page</span><input id="link" inputmode="url" placeholder="https://…"></label>
+<div class="two"><label class="field"><span>From version</span><input id="minV" inputmode="numeric" placeholder="Any"></label><label class="field"><span>Up to version</span><input id="maxV" inputmode="numeric" placeholder="Any"></label></div>
+<div class="hint">Use the number in brackets: 0.1.149 (151) is 151.</div></details>
+<div class="pv" id="pv"><div class="between"><h3>Preview</h3></div><div class="seg small" id="views" style="margin-top:8px"><button data-v="lock">Notification</button><button data-v="home">Home</button><button data-v="opened">Opened</button></div><div id="pvBody"></div><div class="hint" id="cap"></div></div>
+<div id="queue"></div><div class="note err" id="postNote" role="status"></div>
+<div class="go"><button class="ghost" id="addq">Add to batch</button><button class="primary" id="post">Post message</button></div></div>
+<div id="relForm"><div class="between"><h2 id="relHead">New release</h2><button class="link" id="relCancel">Cancel</button></div>
+<div class="two"><label class="field"><span>Version code</span><input id="relCode" inputmode="numeric" placeholder="152"></label><label class="field"><span>Version name</span><input id="relName" maxlength="20" placeholder="0.1.150"></label></div>
 <div class="hint">For 0.1.149 (151), the code is 151. It must match the bundle on Play.</div>
-<label for="relNotes">Notes, one per line</label><textarea id="relNotes" maxlength="800" placeholder="Smoother animations"></textarea>
+<label class="field"><span>Notes, one per line</span><textarea id="relNotes" maxlength="800" style="min-height:120px" placeholder="Smoother animations"></textarea></label>
 <div class="hint">The update card shows the first three. What's new shows them all.</div>
-<button class="post" id="relSave" style="width:100%;margin-top:22px" disabled>Save release notes</button>
-<div class="note" id="relNote" role="status"></div></section>
-<section><h2>Update card on Home</h2><div id="relCard" aria-hidden="true"></div></section>
-</div>
+<div class="pv"><h3>Update card on Home</h3><div id="relCard" aria-hidden="true"></div></div>
+<div class="note err" id="relNote" role="status"></div><div class="go"><button class="primary" id="relSave">Save release</button></div></div>
+</section>
 </div></main>
+<div id="menu" hidden></div><div id="toast" role="status" hidden></div>
 <script>
 const REPO="abdo-1998/syncerely-site", FILE="messages.json", API=`https://api.github.com/repos/${REPO}/contents/${FILE}`;
 const PLAY="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syncerely";
 const PUBLIC="https://syncerely.app/messages.json";
-const $=id=>document.getElementById(id);
-let selected=new Set(), queue=[];
-let siteRels=null, siteForce=null, editing=null;
-let token=null, kind="normal", current={messages:[]}, sha=null, site=null, siteAt=0, watching=null;
-const SPIN='<span class="spin"></span>';
-const busy=(btn,label)=>{btn.dataset.label=btn.dataset.label||btn.innerHTML;btn.disabled=true;btn.innerHTML=SPIN+label};
-const idle=btn=>{if(btn.dataset.label){btn.innerHTML=btn.dataset.label;delete btn.dataset.label}btn.disabled=false};
-try{token=localStorage.getItem("ghToken")}catch(e){}
-
+const $=id=>document.getElementById(id), all=(q,f)=>document.querySelectorAll(q).forEach(f);
+const SPIN='<span class="spin"></span>', HOUR=3600000;
+const DOTS='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ICON={normal:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16z"/></svg>',critical:'<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>'};
-function status(m){
-  const now=Date.now(), today=new Date().toISOString().slice(0,10);
-  if((m.endsAt&&m.endsAt<=now)||(m.expires&&m.expires<today))return ["Ended","b-end","Phones no longer show it. Remove it to tidy up."];
-  if(site&&!site.some(x=>x.id===m.id))return ["Publishing","b-pub","Saved; the site updates in about a minute."];
-  if(m.startsAt&&m.startsAt>now)return ["Scheduled","b-sched",""];
-  return site?["Live","b-live",""]:["","",""];
-}
-function card(m,removable,gone){
-  const crit=m.severity==="critical";
-  const [st,cls,why]=removable&&!gone?status(m):gone?["Removing","b-pub","Removed; still on the site for about a minute."]:["","",""];
-  const btn=crit&&m.link?`<div><span class="pill">${m.link.includes("play.google.com")?"Update":"Read more"}</span></div>`:"";
-  const when=t=>new Date(t).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
-  const meta=[m.startsAt&&m.startsAt>Date.now()?`from ${when(m.startsAt)}`:"",m.endsAt?`until ${when(m.endsAt)}`:"",m.expires?`until ${m.expires}`:"",m.minVersion!=null||m.maxVersion!=null?`versions ${m.minVersion??"any"}–${m.maxVersion??"any"}`:"",removable?`id ${m.id}`:""].filter(Boolean).join(" · ");
-  const badge=st?`<span class="badge ${cls}" title="${esc(why)}">${st}</span>`:"";
-  const pick=removable&&!gone?`<input type="checkbox" class="pick" data-id="${esc(m.id)}" ${selected.has(m.id)?"checked":""} aria-label="Select">`:"";
-  return `<div class="msg ${crit?"crit":""} ${gone?"gone":""}">${pick}${ICON[crit?"critical":"normal"]}<div style="flex:1;min-width:0"><b>${esc(m.title||"Title")}</b>${badge}<p>${esc(m.text||"Text")}</p>${btn}${meta?`<div class="meta">${esc(meta)}</div>`:""}${why&&st!=="Live"?`<div class="meta">${esc(why)}</div>`:""}</div>${removable&&!gone?`<button class="rm" data-id="${esc(m.id)}">Remove</button>`:""}</div>`;
-}
+let token=null;try{token=localStorage.getItem("ghToken")}catch(e){}
+// What GitHub has (current) and what the public site serves (site). They differ for about a minute after a save.
+let current=null, site=null, siteFailed=false, siteAt=0, saving="", loadError="", watching=null, watchFrom=0, late=false;
+let tab="msgs", selecting=false, selected=new Set(), queue=[], kind="normal", view="home", editingMsg=null, editingRel=null;
+
+/* GitHub and the site */
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-const b64e=s=>{const b=new TextEncoder().encode(s);let x="";b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+const b64e=s=>{let x="";new TextEncoder().encode(s).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+const tidy=f=>({...f,messages:f.messages||[],releases:f.releases||[]});
 async function gh(method,body){
   const r=await fetch(API+(method==="GET"?`?t=${Date.now()}`:""),{method,headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
-  if(!r.ok){const e=new Error(r.status===401?"The token isn't valid any more. Forget it and connect again.":r.status===404||r.status===403?"The token can't change syncerely-site. Check it has Contents: Read and write on that repo.":r.status===409?"Someone changed the messages meanwhile. Try again.":`GitHub said ${r.status}.`);e.status=r.status;throw e}
+  if(!r.ok)throw new Error(r.status===401?"The token isn't valid any more. Forget it and connect again.":r.status===404||r.status===403?"The token can't change syncerely-site. Check it has Contents: Read and write on that repo.":r.status===409?"Someone changed this meanwhile. Try again.":`GitHub said ${r.status}.`);
   return r.json();
 }
 async function readSite(){
-  try{const r=await fetch(PUBLIC+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();site=j.messages||[];siteRels=j.releases||[];siteForce=j.forceUpdateBelow??null;siteAt=Date.now()}catch(e){site=null;siteRels=null}
+  try{site=tidy(await (await fetch(PUBLIC+"?t="+Date.now(),{cache:"no-store"})).json());siteAt=Date.now();siteFailed=false}catch(e){siteFailed=true}
 }
 async function load(){
-  const [f]=await Promise.all([gh("GET"),readSite()]);sha=f.sha;
-  try{current=JSON.parse(b64d(f.content));}catch(e){current={messages:[]}}
-  current.messages=current.messages||[];current.releases=current.releases||[];render();
+  const [f]=await Promise.all([gh("GET"),readSite()]);
+  // A broken file must stop here: saving over it would lose what's in it.
+  try{current=tidy(JSON.parse(b64d(f.content)))}catch(e){throw new Error("messages.json isn't valid JSON. Fix it on GitHub first.")}
+  loadError="";render();
 }
-function render(){
-  const gone=site?site.filter(x=>!current.messages.some(m=>m.id===x.id)):[];
-  const html=current.messages.map(m=>card(m,true,false)).concat(gone.map(m=>card(m,true,true))).join("");
-  $("live").innerHTML=html||'<div class="empty">No messages. Users see nothing extra on Home.</div>';
-  document.querySelectorAll(".rm").forEach(b=>b.onclick=()=>remove(b.dataset.id,b));
-  // Tick several, then remove them in one go (one commit).
-  [...selected].forEach(id=>{if(!current.messages.some(m=>m.id===id))selected.delete(id)});
-  document.querySelectorAll(".pick").forEach(c=>c.onchange=()=>{c.checked?selected.add(c.dataset.id):selected.delete(c.dataset.id);bulkBar()});
-  bulkBar();phone();timeline();renderRels();
-  const pending=current.messages.some(m=>status(m)[0]==="Publishing")||gone.length>0||relsPending();
-  $("siteState").innerHTML=site===null?"Couldn't read the public site just now.":pending?SPIN+"The site is updating. This list follows it.":`Site checked ${new Date(siteAt).toLocaleTimeString(undefined,{timeStyle:"short"})}. Open apps pick changes up within about a minute after the site updates.`;
-  if(pending&&!watching)watch();
+// Changes are made to the file as it is on GitHub now, so a page left open can't undo what was saved meanwhile.
+async function save(change,what){
+  const f=await gh("GET");let file;
+  try{file=tidy(JSON.parse(b64d(f.content)))}catch(e){throw new Error("messages.json isn't valid JSON. Fix it on GitHub first.")}
+  const next={...file,...change(file)};
+  await gh("PUT",{message:what,content:b64e(JSON.stringify(next,null,2)+"\n"),sha:f.sha});
+  // Shown from here on, even if reading it back fails.
+  current=tidy(JSON.parse(JSON.stringify(next)));watchFrom=Date.now();late=false;
 }
-// While something is publishing, re-read the public site every 5 s (up to 3 minutes).
+async function act(label,change,what){
+  if(saving)return false;
+  saving=label;render();
+  try{await save(change,what);return true}catch(e){alert(e.message);return false}finally{saving="";render()}
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const force=()=>current?.forceUpdateBelow??null;
+const onSite=(list,key,x)=>site[list].some(y=>y[key]===x[key]&&same(x,y));
+const leftovers=(list,key)=>site?site[list].filter(x=>!current[list].some(y=>y[key]===x[key])):[];
+const pending=()=>!!(current&&site)&&(force()!==(site.forceUpdateBelow??null)||[["messages","id"],["releases","code"]].some(([l,k])=>current[l].some(x=>!onSite(l,k,x))||leftovers(l,k).length>0));
+// While the site updates, read it every 5 s, for up to 3 minutes.
 function watch(){
-  const start=Date.now();
+  if(watching||late||!pending())return;
+  if(!watchFrom)watchFrom=Date.now();
   watching=setInterval(async()=>{
-    await readSite();render();
-    const pending=current.messages.some(m=>status(m)[0]==="Publishing")||(site||[]).some(x=>!current.messages.some(m=>m.id===x.id))||relsPending();
-    if(!pending||Date.now()-start>180000){clearInterval(watching);watching=null;render()}
+    await readSite();
+    const done=!pending();
+    if(done||Date.now()-watchFrom>180000){clearInterval(watching);watching=null;watchFrom=0;late=!done;if(done)toast("Live. Open apps show it within about a minute.")}
+    render();
   },5000);
 }
-function bulkBar(){
-  $("bulk").hidden=selected.size===0;
-  $("bulkCount").textContent=`${selected.size} selected`;
-  $("bulkRemove").textContent=selected.size===1?"Remove 1":`Remove ${selected.size}`;
+let toastTimer;
+function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,5000)}
+
+/* The list */
+const ended=m=>(m.endsAt&&m.endsAt<=Date.now())||(m.expires&&m.expires<new Date().toISOString().slice(0,10));
+const when=t=>new Date(t).toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const versions=m=>m.minVersion==null?`up to version ${m.maxVersion}`:m.maxVersion==null?`from version ${m.minVersion}`:`versions ${m.minVersion} to ${m.maxVersion}`;
+const until=m=>m.startsAt>Date.now()&&new Date(m.startsAt).toDateString()===new Date(m.endsAt).toDateString()?new Date(m.endsAt).toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"}):when(m.endsAt);
+function msgState(m){
+  const [t,c]=ended(m)?["Ended",""]:site&&!onSite("messages","id",m)?["Publishing","b-pub"]:m.startsAt>Date.now()?["Scheduled","b-sched"]:site?["Live","b-live"]:["Saved",""];
+  const extra=[m.startsAt>Date.now()?when(m.startsAt):"",m.endsAt?`until ${until(m)}`:m.expires?`until ${m.expires}`:"until removed",m.minVersion!=null||m.maxVersion!=null?versions(m):""];
+  return [`<b class="${c}">${t}</b>`,m.severity==="critical"?'<b class="b-crit">Critical</b>':"",...(ended(m)?["phones no longer show it"]:extra)].filter(Boolean).join(" · ");
 }
-// Only the list being changed is replaced; the other is kept as it is on GitHub now, so a page left
-// open can't undo release notes (or messages) saved meanwhile.
-async function save(change,what){
-  const f=await gh("GET"),next={...JSON.parse(b64d(f.content)),...change};
-  const body={message:what,content:b64e(JSON.stringify(next,null,2)+"\n"),sha:f.sha};
-  await gh("PUT",body);await load();
+const more=(id,name)=>`<button class="more" data-menu="${esc(id)}" aria-label="Options for ${esc(name)}">${DOTS}</button>`;
+const gone=t=>`<div class="card gone"><div><h3>${esc(t)}</h3><div class="st">Removed; still on the site for about a minute</div></div></div>`;
+const relTitle=x=>`${x.name} (${x.code})`;
+const relName=c=>{const x=current.releases.find(y=>y.code===c);return x?relTitle(x):`version code ${c}`};
+function render(){
+  all("#tabs button",b=>{b.className=b.dataset.t===tab?"on":"";b.setAttribute("aria-pressed",b.dataset.t===tab)});
+  const m=tab==="msgs";
+  $("msgs").hidden=$("msgForm").hidden=!m;$("rels").hidden=$("relForm").hidden=m;
+  const wait=loadError?`<div class="empty err">${esc(loadError)}</div>`:`<div class="empty">${SPIN}Loading…</div>`;
+  if(!current){$("live").innerHTML=$("relList").innerHTML=wait}else{
+    [...selected].forEach(id=>{if(!current.messages.some(x=>x.id===id))selected.delete(id)});
+    const row=x=>`<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><div class="st">${msgState(x)}</div></div>`;
+    $("live").innerHTML=current.messages.map(x=>selecting?`<label class="card"><input type="checkbox" data-pick="${esc(x.id)}" ${selected.has(x.id)?"checked":""}>${row(x)}</label>`:`<div class="card">${row(x)}${more(x.id,x.title)}</div>`).join("")+leftovers("messages","id").map(x=>gone(x.title)).join("")||'<div class="empty">No messages. Users see nothing extra on Home.</div>';
+    $("relList").innerHTML=[...current.releases].sort((a,b)=>b.code-a.code).map(x=>`<div class="card"><div><h3>${esc(relTitle(x))}</h3><ul>${(x.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="st">${!site?"Saved":onSite("releases","code",x)?'<b class="b-live">Live</b>':'<b class="b-pub">Publishing</b>'}</div></div>${more(x.code,relTitle(x))}</div>`).join("")+leftovers("releases","code").map(x=>gone(relTitle(x))).join("")||'<div class="empty">No release notes yet.</div>';
+    const f=force();$("force").hidden=f===null;
+    if(f!==null){$("force").innerHTML=`<h3>Forcing ${esc(relName(f))}</h3><p class="sub">Everyone on an older version has to update before they can use the app.${site&&site.forceUpdateBelow!==f?" Publishing…":""}</p><button class="link red">Stop forcing</button>`;$("force").querySelector("button").onclick=()=>setForce(null)}
+  }
+  $("look").hidden=selecting;$("count").hidden=!selecting;$("count").textContent=`${selected.size} selected`;
+  $("select").textContent=selecting?"Done":"Select";$("select").hidden=!selecting&&!current?.messages.length;
+  $("foot").className=selecting&&m?"sel":"";$("bulk").hidden=!(selecting&&m);$("new").hidden=selecting&&m;
+  $("bulk").textContent=`Remove ${selected.size||""}`;$("bulk").disabled=!selected.size||!!saving;
+  $("new").textContent=m?queue.length?`New message · ${queue.length} in batch`:"New message":"New release";
+  $("state").innerHTML=loadError?'<span class="err">Not connected</span>':saving?SPIN+esc(saving):!current?SPIN+"Loading":siteFailed?'<span class="err">Can\'t read the site</span>':late?'<span class="err">Not live yet. Check again</span>':pending()?SPIN+"Updating":`<span class="dot"></span>Live`;
+  $("state").title=siteAt?`Site read at ${new Date(siteAt).toLocaleTimeString(undefined,{timeStyle:"short"})}. Tap to check again.`:"Tap to check again";
+  ["post","relSave"].forEach(id=>{if(saving)$(id).disabled=true});
+  week();if(!saving){msgUpdate();relUpdate()}
+  watch();
 }
-async function remove(id,btn){
-  const m=current.messages.find(x=>x.id===id);
-  if(!confirm(`Remove "${m?m.title:id}"? Open apps drop it within about 2 minutes.`))return;
-  if(btn)busy(btn,"Removing");
-  try{await save({messages:current.messages.filter(x=>x.id!==id)},`Remove message ${id}`)}catch(e){if(btn)idle(btn);alert(e.message)}
+all("#tabs button",b=>b.onclick=()=>{tab=b.dataset.t;selecting=false;selected.clear();closeMenu();render()});
+all("#look button",b=>b.onclick=()=>{$("msgs").classList.toggle("week",!!b.dataset.w);all("#look button",x=>x.className=x===b?"on":"")});
+$("select").onclick=()=>{selecting=!selecting;selected.clear();if(selecting)document.querySelector('#look [data-w=""]').click();render()};
+$("live").onchange=e=>{const id=e.target.dataset.pick;if(!id)return;e.target.checked?selected.add(id):selected.delete(id);$("count").textContent=`${selected.size} selected`;$("bulk").textContent=`Remove ${selected.size||""}`;$("bulk").disabled=!selected.size};
+$("state").onclick=async()=>{if(saving)return;late=false;saving="Checking";render();try{await load()}catch(e){if(current)alert(e.message);else loadError=e.message}finally{saving="";render()}};
+
+/* The ••• menu */
+let menuBtn=null;
+function closeMenu(){$("menu").hidden=true;menuBtn?.setAttribute("aria-expanded","false");menuBtn=null}
+function openMenu(btn,items){
+  const was=menuBtn;closeMenu();if(was===btn)return;
+  menuBtn=btn;btn.setAttribute("aria-expanded","true");
+  const el=$("menu");el.innerHTML="";
+  items.forEach(([t,c,f])=>{const b=document.createElement("button");b.textContent=t;if(c)b.style.color=`var(--${c})`;b.onclick=()=>{closeMenu();f()};el.append(b)});
+  el.hidden=false;
+  const r=btn.getBoundingClientRect(),h=el.offsetHeight,up=r.bottom+h+90>innerHeight&&r.top>h;
+  el.style.left=r.right-el.offsetWidth+scrollX+"px";el.style.top=(up?r.top-h:r.bottom)+scrollY+"px";
+  el.firstChild.focus({preventScroll:true});
 }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-menu]");
+  if(!b){if(!e.target.closest("#menu"))closeMenu();return}
+  const id=b.dataset.menu;
+  if(tab==="msgs")openMenu(b,[["Edit","",()=>editMsg(id)],["Remove","red",()=>removeMsgs([id])]]);
+  else{const c=+id;openMenu(b,[["Edit notes","",()=>editRel(c)],force()===c?["Stop forcing","red",()=>setForce(null)]:["Force this update","amber",()=>setForce(c)],["Remove","red",()=>removeRel(c)]])}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menuBtn){const b=menuBtn;closeMenu();b.focus()}});
+
+/* On a phone the form is its own page, and Back closes it. */
+const small=matchMedia("(max-width:900px)");
+function openForm(){if(small.matches&&!history.state?.ed)history.pushState({ed:1},"");document.body.classList.add("ed");if(small.matches)scrollTo(0,0)}
+function closeForm(){if(history.state?.ed)history.back();else document.body.classList.remove("ed")}
+onpopstate=()=>{document.body.classList.toggle("ed",!!history.state?.ed);if(!history.state?.ed)scrollTo(0,0);render()};
+if(history.state?.ed)history.replaceState(null,"");
+$("new").onclick=()=>{if(tab==="msgs"?editingMsg!==null:editingRel!==null)tab==="msgs"?msgClear():relClear();openForm()};
+
+/* Messages */
+const local=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+const time=id=>$(id).value?new Date($(id).value).getTime():null;
+const filled=()=>!!($("title").value.trim()||$("text").value.trim());
+const FORM=["title","text","severity","link","startsAt","endsAt","minVersion","maxVersion"];
 function draft(){
   const m={title:$("title").value.trim(),text:$("text").value.trim().replace(/\s+/g," ")};
   if(kind==="critical")m.severity="critical";
-  const lk=$("linkKind").value;
+  const lk=$("linkKind").value,st=time("starts"),d=$("dur").value;
   if(lk==="play")m.link=PLAY;else if(lk==="url"&&$("link").value.trim())m.link=$("link").value.trim();
-  const st=$("starts").value?new Date($("starts").value).getTime():null, en=$("ends").value?new Date($("ends").value).getTime():null;
   if(st&&st>Date.now())m.startsAt=st;
-  if(en)m.endsAt=en;
-  const a=parseInt($("minV").value,10),z=parseInt($("maxV").value,10);
-  if(!isNaN(a))m.minVersion=a;if(!isNaN(z))m.maxVersion=z;
+  if(d==="end"){if(time("ends"))m.endsAt=time("ends")}else if(+d)m.endsAt=Math.max(st||0,Date.now())+d*HOUR;
+  ["minV","maxV"].forEach((id,i)=>{const v=$(id).value.trim();if(v)m[i?"maxVersion":"minVersion"]=/^\d+$/.test(v)?+v:NaN});
   return m;
 }
 function problem(m){
   if(!m.title||!m.text)return "Add a title and a text.";
-  if(m.link&&!m.link.startsWith("https://"))return "The web page must start with https://";
+  if($("linkKind").value==="url"&&!/^https:\/\/\S+\.\S+$/.test(m.link||""))return "The web page must start with https://";
+  if(Number.isNaN(m.minVersion)||Number.isNaN(m.maxVersion))return "App versions are whole numbers, like 151.";
   if(m.minVersion!=null&&m.maxVersion!=null&&m.minVersion>m.maxVersion)return "From version is above Up to version.";
-  if(m.endsAt&&m.endsAt<=Date.now())return "Ends is in the past.";
-  if(m.endsAt&&m.startsAt&&m.endsAt<=m.startsAt)return "Ends is before Starts.";
+  if($("dur").value==="end"&&!m.endsAt)return "Pick when it ends.";
+  if(m.endsAt&&m.endsAt<=Date.now())return "The end time is in the past.";
+  if(m.endsAt&&m.startsAt&&m.endsAt<=m.startsAt)return "It ends before it starts.";
   return null;
 }
-function update(){
-  const m=draft();phone();timeline();
-  const p=problem(m),filled=m.title||m.text;
-  $("addq").disabled=!!p;
-  $("post").disabled=filled?!!p:queue.length===0;
-  const n=queue.length+(filled&&!p?1:0);
-  $("post").textContent=n>1?`Post ${n} messages`:"Post message";
-  note("postNote",filled?(p||""):"",false);
+function msgUpdate(){
+  const f=filled(),p=f?problem(draft()):null,edit=editingMsg!==null,n=queue.length+(f&&!p?1:0);
+  $("msgHead").textContent=edit?"Edit message":"New message";
+  $("msgCancel").hidden=!small.matches&&!edit&&!f;
+  $("addq").hidden=edit;$("addq").disabled=!f||!!p;
+  $("post").disabled=!!saving||!current||(edit?!f||!!p:f?!!p:!queue.length);
+  $("post").textContent=edit?"Save changes":n>1?`Post ${n}`:"Post message";
+  $("postNote").textContent=p||"";
+  $("endBox").hidden=$("dur").value!=="end";$("linkBox").hidden=$("linkKind").value!=="url";
+  all("#kind button",b=>{b.className=b.dataset.k===kind?"on":"";b.setAttribute("aria-pressed",b.dataset.k===kind)});
+  $("kindNote").textContent=(kind==="critical"?"Warning colour and one notification. Users can't dismiss it, so set when it ends or an Up to version.":"A row on Home that users can dismiss. No notification.")+(edit?" It stays closed for anyone who closed it, and nobody is notified again.":"");
+  $("queue").innerHTML=queue.length&&!edit?`<div class="batch"><h3>Batch · ${queue.length} waiting</h3>${queue.map((m,i)=>`<div class="between"><span>${esc(m.title)}</span><button class="link red" data-q="${i}" aria-label="Take ${esc(m.title)} out of the batch">Remove</button></div>`).join("")}</div>`:"";
+  preview();week();
 }
-function note(id,t,ok){const n=$(id);n.textContent=t;n.className="note "+(ok?"ok":"err")}
-document.querySelectorAll("#kind button").forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll("#kind button").forEach(x=>x.className=x===b?("on"+(kind==="critical"?" crit":"")):"");posted=tapped=null;view=kind==="critical"?"lock":"home";$("kindNote").textContent=kind==="critical"?"Warning colour and one notification. Users can't dismiss it, so set an end time or Up to version.":"A row on Home that users can dismiss. No notification.";update()});
-["title","text","link","minV","maxV"].forEach(id=>$(id).oninput=update);
-const local=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
-function pick(h){document.querySelectorAll("#dur button").forEach(b=>b.className=b.dataset.h==String(h)?"on":"");
-  if(h===null)return;const base=$("starts").value?new Date($("starts").value).getTime():Date.now();$("ends").value=h?local(base+h*3600000):"";update()}
-document.querySelectorAll("#dur button").forEach(b=>b.onclick=()=>pick(+b.dataset.h));
-["starts","ends"].forEach(id=>$(id).oninput=()=>{if(id==="ends")pick(null);else{const on=document.querySelector("#dur button.on");if(on&&+on.dataset.h)pick(+on.dataset.h)}update()});
-$("linkKind").onchange=()=>{$("link").hidden=$("linkKind").value!=="url";update()};
+$("queue").onclick=e=>{const i=e.target.dataset.q;if(i!==undefined){queue.splice(+i,1);render()}};
+all("#kind button",b=>b.onclick=()=>{kind=b.dataset.k;view=kind==="critical"?"lock":"home";msgUpdate()});
+["title","text","link","minV","maxV","starts","ends","dur","linkKind"].forEach(id=>$(id).oninput=msgUpdate);
+function msgClear(){
+  ["title","text","link","starts","ends","minV","maxV","linkKind"].forEach(id=>$(id).value="");
+  $("dur").value="0";$("extra").open=false;kind="normal";view="home";editingMsg=null;msgUpdate();
+}
+$("msgCancel").onclick=()=>{msgClear();closeForm()};
+function editMsg(id){
+  const m=current.messages.find(x=>x.id===id);if(!m)return;
+  if(editingMsg===null&&filled()&&!confirm("Discard the message you're writing?"))return;
+  msgClear();editingMsg=id;kind=m.severity==="critical"?"critical":"normal";
+  $("title").value=m.title;$("text").value=m.text;
+  if(m.startsAt>Date.now())$("starts").value=local(m.startsAt);
+  // Older messages have a last day instead of an end time.
+  const end=m.endsAt||(m.expires?+new Date(m.expires+"T23:59:59Z"):0);
+  if(end){$("dur").value="end";$("ends").value=local(end)}
+  if(m.link){$("linkKind").value=m.link===PLAY?"play":"url";if(m.link!==PLAY)$("link").value=m.link}
+  $("minV").value=m.minVersion??"";$("maxV").value=m.maxVersion??"";
+  $("extra").open=!!($("starts").value||m.link||m.minVersion!=null||m.maxVersion!=null);
+  msgUpdate();openForm();if(!small.matches)$("title").focus();
+}
+async function removeMsgs(ids){
+  const one=ids.length===1,m=current.messages.find(x=>x.id===ids[0]);
+  if(!confirm(`Remove ${one?`"${m.title}"`:ids.length+" messages"}? Open apps drop ${one?"it":"them"} within about 2 minutes.`))return;
+  const ok=await act("Removing",f=>({messages:f.messages.filter(x=>!ids.includes(x.id))}),one?`Remove message ${ids[0]}`:`Remove ${ids.length} messages`);
+  if(!ok)return;
+  if(ids.includes(editingMsg))msgClear();
+  selecting=false;selected.clear();render();
+}
+$("bulk").onclick=()=>removeMsgs([...selected]);
 function withId(m){
   const slug=m.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
   return {id:`${new Date().toISOString().slice(0,10)}-${slug}-${Math.random().toString(36).slice(2,6)}`,...m};
 }
-function clearForm(){["title","text","link","starts","ends","minV","maxV"].forEach(id=>$(id).value="");pick(0);$("linkKind").value="";$("link").hidden=true;update()}
-function renderQueue(){
-  $("queue").innerHTML=queue.length?`<label style="margin-top:14px">Ready to post (${queue.length})</label>`+queue.map((m,i)=>`<div class="q"><span>${m.severity==="critical"?"⚠ ":""}${esc(m.title)}</span><button data-i="${i}" aria-label="Take out">×</button></div>`).join(""):"";
-  document.querySelectorAll("#queue button").forEach(b=>b.onclick=()=>{queue.splice(+b.dataset.i,1);renderQueue();update()});
-}
 // Keep this one and write the next; Post sends them all as one change.
-$("addq").onclick=()=>{const m=draft(),p=problem(m);if(p)return note("postNote",p,false);queue.push(withId(m));clearForm();renderQueue();note("postNote",`Added. Write the next one, or Post to send ${queue.length===1?"it":"all "+queue.length}.`,true)};
-$("bulkClear").onclick=()=>{selected.clear();render()};
-$("bulkRemove").onclick=async()=>{
-  const ids=[...selected];if(!ids.length)return;
-  if(!confirm(`Remove ${ids.length===1?"this message":ids.length+" messages"}? Open apps drop ${ids.length===1?"it":"them"} within about 2 minutes.`))return;
-  busy($("bulkRemove"),"Removing");
-  try{await save({messages:current.messages.filter(x=>!selected.has(x.id))},`Remove ${ids.length} message${ids.length===1?"":"s"}`);selected.clear();render()}
-  catch(e){alert(e.message)}finally{idle($("bulkRemove"));bulkBar()}
-};
+$("addq").onclick=()=>{const m=draft();if(problem(m))return;queue.push(withId(m));msgClear();toast("Added to the batch. Write the next one, or post.");if(small.matches)scrollTo(0,0);else $("title").focus()};
 $("post").onclick=async()=>{
-  const m=draft(),filled=m.title||m.text;
-  if(filled){const p=problem(m);if(p)return note("postNote",p,false)}
-  const batch=[...queue,...(filled?[withId(m)]:[])];if(!batch.length)return;
-  const ordered=batch[batch.length-1];
-  busy($("post"),"Posting");note("postNote","",true);
-  const t0=Date.now(),steps=$("steps");steps.hidden=false;
-  const show=(a,b,c)=>steps.innerHTML=`<div class="${a}">${a==="now"?SPIN:"✓ "}Saved to GitHub</div><div class="${b}">${b==="now"?SPIN:b==="done"?"✓ ":"○ "}Live on the site${b==="done"?` (after ${Math.round((Date.now()-t0)/1000)} s)`:""}</div><div class="${c}">${c==="done"?"✓ ":"○ "}Phones: open apps within about a minute, others when opened</div>`;
-  show("now","","");
-  try{await save({messages:[...current.messages,...batch]},batch.length===1?`Post message: ${batch[0].title}`:`Post ${batch.length} messages`);
-    queue=[];renderQueue();idle($("post"));clearForm();
-    show("done","now","");
-    const until=Date.now()+180000;
-    while(Date.now()<until){await new Promise(r=>setTimeout(r,4000));await readSite();render();if(site&&site.some(x=>x.id===ordered.id)){show("done","done","done");celebrate(ordered);return}}
-    steps.innerHTML+='<div class="err">The site hasn\'t updated after 3 minutes. GitHub may be slow; Refresh later.</div>';
-  }catch(e){idle($("post"));steps.hidden=true;note("postNote",e.message,false)}
+  const m=draft(),f=filled();if(f&&problem(m))return msgUpdate();
+  let ok;
+  if(editingMsg!==null){
+    const id=editingMsg;
+    ok=await act("Saving",file=>{
+      if(!file.messages.some(x=>x.id===id))throw new Error("This message was removed meanwhile.");
+      return {messages:file.messages.map(x=>{
+        if(x.id!==id)return x;
+        // Fields this form doesn't have are kept.
+        const rest=Object.fromEntries(Object.entries(x).filter(([k])=>!FORM.includes(k)&&k!=="expires"&&k!=="id"));
+        return {id,...m,...rest};
+      })};
+    },`Edit message: ${m.title}`);
+  }else{
+    const batch=[...queue,...(f?[withId(m)]:[])];if(!batch.length)return;
+    ok=await act("Posting",file=>({messages:[...file.messages,...batch]}),batch.length===1?`Post message: ${batch[0].title}`:`Post ${batch.length} messages`);
+    if(ok)queue=[];
+  }
+  if(ok){msgClear();closeForm();render();toast("Saved. The site updates in about a minute.")}
 };
-$("connect").onclick=async()=>{
-  token=$("token").value.trim();if(!token)return;
-  busy($("connect"),"Checking");note("signinNote","",true);
-  try{await load();try{localStorage.setItem("ghToken",token)}catch(e){}show(true)}catch(e){token=null;note("signinNote",e.message,false)}finally{idle($("connect"))}
-};
-$("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token=null;show(false)};
-// The phone shows what's being written; once a message goes live, that one until the next is written.
-// Release notes: the update card and What's new read them by version code.
-const relKey=x=>JSON.stringify([x.code,x.name,x.notes||[]]);
-const relLive=x=>siteRels&&siteRels.some(y=>relKey(y)===relKey(x));
-const forced=()=>current.forceUpdateBelow??null;
-const relsPending=()=>!!siteRels&&(forced()!==siteForce||(current.releases||[]).some(x=>!relLive(x))||siteRels.some(y=>!(current.releases||[]).some(x=>x.code===y.code)));
+
+/* The preview: what Home shows, in the app's order. Critical first, then as posted. */
+const label=m=>m.link?m.button||(m.link.includes("play.google.com")?"Update":"Read more"):"";
+const row=(m,wrap)=>{const c=m.severity==="critical";return `<div class="row ${c?"crit":"norm"} ${wrap?"wrap":""}"><span class="ic">${c?"!":"i"}</span><div><b>${esc(m.title||"Title")}</b><p>${esc(m.text||"Text")}</p></div>${wrap?"":c&&m.link?`<span class="pill">${esc(label(m))}</span>`:'<span class="sub">›</span>'}</div>`};
+function preview(){
+  const d={...draft(),mine:true},crit=kind==="critical",now=Date.now();
+  const list=[...(current?.messages||[]).filter(m=>m.id!==editingMsg&&!(m.startsAt>now)&&!ended(m)),...(editingMsg===null?queue:[]),d].sort((a,b)=>(b.severity==="critical")-(a.severity==="critical"));
+  all("#views button",b=>{b.className=b.dataset.v===view?"on":"";b.setAttribute("aria-pressed",b.dataset.v===view)});
+  $("pv").classList.toggle("crit",crit);
+  let html="",cap="";
+  if(view==="lock"){
+    if(crit){html=`<div class="pvbox"><div class="row wrap crit"><span class="ic">S</span><div><b>${esc(d.title||"Title")}</b><p>${esc(d.text||"Text")}</p></div></div></div>`;cap="One notification on each phone."}
+    else cap="Normal messages don't send a notification. Choose Critical to send one.";
+  }else if(view==="home"){
+    const vis=list.slice(0,2),rest=list.length-vis.length;
+    html=`<div class="pvbox">${vis.map(m=>row(m)).join("")}${rest?`<div class="rest">+ ${rest} more</div>`:""}</div>`;
+    cap=vis.some(m=>m.mine)?"":`Home shows two messages. Yours is under + ${rest} more.`;
+  }else{
+    const l=label(d);html=`<div class="pvbox">${row(d,true)}${!crit||l?`<div class="btns">${crit?"":"<span>Dismiss</span>"}${l?`<span class="yes">${esc(l)}</span>`:""}</div>`:""}</div>`;cap="After tapping the message on Home.";
+  }
+  $("pvBody").innerHTML=html;$("cap").textContent=cap;
+}
+all("#views button",b=>b.onclick=()=>{view=b.dataset.v;preview()});
+
+/* The next 7 days */
+function week(){
+  const day=i=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d};
+  const a=+day(0),z=+day(7),now=Date.now(),pct=t=>(t-a)/(z-a)*100,MIN=7;
+  $("days").innerHTML=[0,1,2,3,4,5,6].map(i=>`<span><i>${day(i).toLocaleDateString(undefined,{weekday:"short"})}</i> ${day(i).getDate()}</span>`).join("");
+  const lanes=[];let out="";
+  const add=(m,attr)=>{
+    const s=Math.max(m.startsAt||0,now),e=Math.min(m.endsAt||(m.expires?+new Date(m.expires+"T23:59:59Z"):z),z);if(e<=s||s>=z)return;
+    // Short ones are drawn wide enough to tap.
+    const w=Math.max(pct(e)-pct(s),MIN),l=Math.min(pct(s),100-w);
+    let n=lanes.findIndex(x=>x<=l);if(n<0)n=lanes.length;lanes[n]=l+w;
+    out+=`<button class="bar ${attr?"":"d"}" ${attr||'data-new="1"'} title="${esc(m.title||"New message")}" style="--c:var(--${m.severity==="critical"?"amber":"blue"});left:${l}%;width:${w}%;top:${n*36+2}px">${esc(m.title||"New message")}</button>`;
+  };
+  (current?.messages||[]).forEach(m=>add(m,`data-bar="${esc(m.id)}"`));
+  queue.forEach(m=>add(m,""));
+  if(filled()&&editingMsg===null)add(draft(),"");
+  $("track").style.height=Math.max(lanes.length,1)*36+"px";
+  $("track").innerHTML=`<div class="now" style="left:${pct(now)}%"></div>`+out;
+}
+$("track").onclick=e=>{const b=e.target.closest(".bar");if(!b)return;b.dataset.bar?editMsg(b.dataset.bar):openForm()};
+
+/* Releases: the update card and What's new read them by version code. */
 function relDraft(){const c=$("relCode").value.trim();return {code:/^\d+$/.test(c)?+c:null,name:$("relName").value.trim(),notes:$("relNotes").value.split("\n").map(x=>x.trim().replace(/^[-•]\s*/,"")).filter(Boolean)}}
-function relProblem(x){
+function relProblem(x,list,old){
   if(!x.code)return "The version code is a whole number, like 152.";
   if(!x.name)return "Add the version name, like 0.1.150.";
   if(!x.notes.length)return "Add at least one note.";
-  if(x.code!==editing&&current.releases.some(y=>y.code===x.code))return `${x.code} already has notes. Edit those instead.`;
+  if(x.code!==old&&list.some(y=>y.code===x.code))return `${x.code} already has notes. Edit those instead.`;
   return null;
 }
 function relUpdate(){
-  const x=relDraft(),p=relProblem(x),filled=$("relCode").value||x.name||x.notes.length;
-  $("relSave").disabled=!!p;note("relNote",filled?p||"":"",false);
-  $("relHead").textContent=editing===null?"New release":`Edit ${editing}`;$("relCancel").hidden=editing===null;
-  $("relCard").innerHTML=`<div class="upd"><div><b>Syncerely ${esc(x.name||"0.1.150")} is ready</b><div class="sub" style="font-size:12px">From Google Play</div><ul>${(x.notes.length?x.notes.slice(0,3):["Your notes"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="two"><span>Not now</span><span class="go">Update</span></div></div></div>`;
+  const x=relDraft(),any=$("relCode").value||x.name||x.notes.length,p=relProblem(x,current?.releases||[],editingRel);
+  $("relSave").disabled=!!p||!!saving||!current;$("relNote").textContent=any&&p?p:"";
+  $("relHead").textContent=editingRel===null?"New release":`Edit ${editingRel}`;
+  $("relCancel").hidden=!small.matches&&editingRel===null&&!any;
+  $("relCard").innerHTML=`<div class="upd"><div><h3>Syncerely ${esc(x.name||"0.1.150")} is ready</h3><div class="sub">From Google Play</div><ul>${(x.notes.length?x.notes.slice(0,3):["Your notes"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="btns" style="margin-bottom:0"><span>Not now</span><span class="yes">Update</span></div></div></div>`;
 }
-function relClear(){editing=null;["relCode","relName","relNotes"].forEach(id=>$(id).value="");relUpdate()}
+function relClear(){editingRel=null;["relCode","relName","relNotes"].forEach(id=>$(id).value="");relUpdate()}
+["relCode","relName","relNotes"].forEach(id=>$(id).oninput=relUpdate);
+$("relCancel").onclick=()=>{relClear();closeForm()};
+function editRel(code){
+  const x=current.releases.find(y=>y.code===code);if(!x)return;
+  if(editingRel===null&&$("relNotes").value.trim()&&!confirm("Discard the release you're writing?"))return;
+  editingRel=code;$("relCode").value=x.code;$("relName").value=x.name;$("relNotes").value=(x.notes||[]).join("\n");
+  relUpdate();openForm();if(!small.matches)$("relNotes").focus();
+}
+async function removeRel(code){
+  if(!confirm(`Remove the notes for ${relName(code)}?`))return;
+  if(await act("Removing",f=>({releases:f.releases.filter(x=>x.code!==code)}),`Remove release notes for ${code}`)&&editingRel===code)relClear();
+}
+$("relSave").onclick=async()=>{
+  const x=relDraft(),old=editingRel;
+  const ok=await act("Saving",f=>{
+    const p=relProblem(x,f.releases,old);if(p)throw new Error(p);
+    return {releases:[...f.releases.filter(y=>y.code!==old),{...f.releases.find(y=>y.code===old),...x}].sort((a,b)=>b.code-a.code)};
+  },`Release notes for ${x.name} (${x.code})`);
+  if(ok){relClear();closeForm();render();toast("Saved. The site updates in about a minute.")}
+};
 // "forceUpdateBelow": everyone on an older version gets the full-screen update. One at a time.
-function relName(code){const x=(current.releases||[]).find(y=>y.code===code);return x?`${x.name} (${code})`:`version code ${code}`}
-async function force(code,btn){
+async function setForce(code){
   if(code!==null){
-    const top=Math.max(0,...(current.releases||[]).map(x=>x.code));
+    const top=Math.max(...current.releases.map(x=>x.code));
     if(!confirm(`Force everyone on a version before ${relName(code)} to update?\n\nThey get a full-screen update they can't close, and can't use the app until they update. Their background syncs carry on.\n\nRelease ${relName(code)} to everyone on Play first. Use this only for a serious fix.${code<top?`\n\n${relName(top)} is newer: Play gives them the newest version it has for them.`:""}`))return;
   }else if(!confirm("Stop forcing the update? Nobody has to update any more."))return;
-  busy(btn,"Saving");
   // Undefined leaves the key out of the file.
-  try{await save({forceUpdateBelow:code??undefined},code===null?"Stop forcing the update":`Force the update below ${code}`)}catch(e){idle(btn);alert(e.message)}
+  await act("Saving",()=>({forceUpdateBelow:code??undefined}),code===null?"Stop forcing the update":`Force the update below ${code}`);
 }
-function renderForce(){
-  const code=forced(),box=$("force");box.hidden=code===null;if(code===null)return;
-  box.innerHTML=`<b>Forcing an update to ${esc(relName(code))}</b> ${siteForce===code?'<span class="badge b-live">Live</span>':'<span class="badge b-pub">Publishing</span>'}<div class="sub">Everyone on an older version has to update before they can use the app.</div><button class="link red" id="unforce">Stop forcing</button>`;
-  $("unforce").onclick=()=>force(null,$("unforce"));
-}
-function renderRels(){
-  renderForce();
-  const list=[...current.releases].sort((a,b)=>b.code-a.code);
-  $("rels").innerHTML=list.map(x=>`<div class="msg"><div style="flex:1;min-width:0"><b>${esc(x.name)} (${esc(x.code)})</b>${siteRels?relLive(x)?'<span class="badge b-live">Live</span>':'<span class="badge b-pub">Publishing</span>':""}<ul>${(x.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div><div class="acts"><button class="link" data-edit="${esc(x.code)}">Edit</button>${forced()===x.code?"":`<button class="link" data-force="${esc(x.code)}">Force</button>`}<button class="link red" data-del="${esc(x.code)}">Remove</button></div></div>`).join("")||'<div class="empty">No release notes yet.</div>';
-  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=current.releases.find(y=>y.code===+b.dataset.edit);editing=x.code;$("relCode").value=x.code;$("relName").value=x.name;$("relNotes").value=(x.notes||[]).join("\n");relUpdate();$("relNotes").focus()});
-  document.querySelectorAll("[data-force]").forEach(b=>b.onclick=()=>force(+b.dataset.force,b));
-  document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
-    const code=+b.dataset.del;if(!confirm(`Remove the notes for ${code}?`))return;
-    busy(b,"Removing");try{await saveRels(l=>l.filter(x=>x.code!==code),`Remove release notes for ${code}`);if(editing===code)relClear()}catch(e){idle(b);alert(e.message)}
-  });
-}
-async function saveRels(change,what){await load();await save({releases:change(current.releases).sort((a,b)=>b.code-a.code)},what)}
-["relCode","relName","relNotes"].forEach(id=>$(id).oninput=relUpdate);
-$("relCancel").onclick=relClear;
-$("relSave").onclick=async()=>{
-  const x=relDraft(),old=editing;busy($("relSave"),"Saving");
-  try{
-    await saveRels(l=>{const p=relProblem(x);if(p)throw new Error(p);return [...l.filter(y=>y.code!==old),x]},`Release notes for ${x.name} (${x.code})`);
-    idle($("relSave"));relClear();note("relNote","Saved. The list shows Live once the site has updated.",true);
-  }catch(e){idle($("relSave"));note("relNote",e.message,false)}
+
+/* Sign-in */
+$("connect").onclick=async()=>{
+  token=$("token").value.trim();if(!token)return;
+  $("connect").disabled=true;$("signinNote").textContent="";
+  try{await load();try{localStorage.setItem("ghToken",token)}catch(e){}$("token").value="";show(true)}catch(e){token=null;$("signinNote").textContent=e.message}finally{$("connect").disabled=false}
 };
-let view="home",posted=null;
-let tapped=null;
-// What Home shows now, in the app's order: critical first, then as posted. Plus the batch and the one being written.
-function onHome(){
-  const now=Date.now(),today=new Date().toISOString().slice(0,10),d=draft();
-  const live=current.messages.filter(m=>!(m.startsAt>now)&&!(m.endsAt<=now)&&!(m.expires<today));
-  return [...live,...queue,...(d.title||d.text?[{...d,mine:true}]:[])].sort((a,b)=>(b.severity==="critical")-(a.severity==="critical"));
-}
-const label=m=>m.link?m.button||(m.link.includes("play.google.com")?"Update":"Read more"):"";
-const phoneRow=(m,i)=>{const c=m.severity==="critical";return `<div class="mr ${m.mine?"mine":""}" data-i="${i}" style="--a:var(--${c?"amber":"blue"})"><span class="ic">${c?"!":"?"}</span><div><b>${esc(m.title||"Title")}</b><p>${esc(m.text||"Text")}</p></div>${c&&m.link?`<span class="pill">${esc(label(m))}</span>`:"<span>›</span>"}</div>`};
-function phone(){
-  const list=onHome(),vis=list.slice(0,2),more=list.length-vis.length;
-  $("homeMsgs").innerHTML=list.length?`<div class="sub" style="margin:14px 2px 0;font-size:11px">MESSAGES · ${list.length}</div><div class="pc rows">${vis.map(phoneRow).join("")}${more>0?`<div class="more">+ ${more} more</div>`:""}</div>`:"";
-  $("allMsgs").innerHTML=list.map(phoneRow).join("");
-  document.querySelectorAll("#phone .mr[data-i]").forEach(r=>r.onclick=()=>{tapped=list[+r.dataset.i];view="opened";phone()});
-  const me=document.querySelector("#homeMsgs .more");if(me)me.onclick=()=>{view="all";phone()};
-  const d=draft(),filled=d.title||d.text;if(filled)posted=null;
-  const m=filled?d:posted||d,crit=m.severity==="critical",t=m.title||"Title",x=m.text||"Text";
-  document.body.classList.toggle("crit",crit);
-  document.querySelectorAll(".v").forEach(e=>e.classList.toggle("on",e.id===view));
-  document.querySelectorAll("#tabs button").forEach(b=>b.className=b.dataset.v===(view==="all"?"home":view)?"on":"");
-  const s=(tapped&&list.find(y=>tapped.mine?y.mine:y.id===tapped.id))||(filled?d:posted||list[0]||d),sc=s.severity==="critical",sl=label(s);
-  $("sheet").style.setProperty("--a",`var(--${sc?"amber":"blue"})`);
-  document.querySelector("#sheet .ti").textContent=s.title||"Title";document.querySelector("#sheet .tx").textContent=s.text||"Text";document.querySelector("#sheet .ic").textContent=sc?"!":"?";
-  // Rebuilt only when it changes, so it doesn't drop in again on its own.
-  const n=crit?`<div class="n"><span class="ic">S</span><div><b>${esc(t)}</b><p>${esc(x)}</p></div></div>`:"";
-  if(crit&&$("nn").firstChild){$("nn").querySelector("b").textContent=t;$("nn").querySelector("p").textContent=x}else $("nn").innerHTML=n;
-  $("sb").innerHTML=(sc?"":"<span>Dismiss</span>")+(sl?`<span class="go">${esc(sl)}</span>`:"");
-  $("cap").textContent={lock:crit?"The notification on the lock screen.":"Normal messages don't send a notification. Choose Critical to send one.",all:"Every message, after tapping + more. Tap one to open it.",home:!list.length?"No active messages, so Home shows nothing extra.":list.some(y=>y.mine)&&!vis.some(y=>y.mine)?`Home shows two messages. Yours is under + ${more} more.`:"What Home shows. Tap a message to open it.",opened:"After tapping the message on Home."}[view];
-  const now=new Date();$("clock").textContent=now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
-  $("date").textContent=now.toLocaleDateString("en",{weekday:"long",month:"long",day:"numeric"});
-}
-function timeline(){
-  const day=i=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d};
-  const a=+day(0),z=+day(8),now=Date.now(),pct=t=>(t-a)/(z-a)*100;
-  $("days").innerHTML=[...Array(8)].map((_,i)=>`<span>${i?day(i).toLocaleDateString(undefined,{weekday:"short",day:"numeric"}):"Today"}</span>`).join("");
-  const until=m=>Math.min(m.endsAt||Infinity,m.expires?+new Date(m.expires+"T23:59:59Z"):Infinity);
-  const lanes=[];let out="";
-  const add=(m,mine)=>{
-    const s=Math.max(m.startsAt||0,now),e=Math.min(until(m),z);if(e<=s||s>=z)return;
-    const l=pct(s),w=Math.max(pct(e)-l,1);
-    let n=mine?lanes.length:lanes.findIndex(x=>x<=l);if(n<0)n=lanes.length;lanes[n]=l+w;
-    const c=m.severity==="critical"?"var(--amber)":"var(--blue)";
-    out+=`<div class="b ${mine?"d":""}" title="${esc(m.title||"New message")}" style="${mine?"":`--c:${c};`}left:${l}%;width:${w}%;top:${n*32}px">${esc(m.title||"New message")}</div>`;
-  };
-  current.messages.forEach(m=>add(m,false));
-  const d=draft();if(d.title||d.text)add(d,true);
-  $("track").style.height=Math.max(lanes.length,2)*32+8+"px";
-  $("track").innerHTML=`<div class="now" style="left:${pct(now)}%"></div>`+out;
-}
-function celebrate(m){
-  const s=$("stage");if(!(draft().title||draft().text)){posted=m;view=m.severity==="critical"?"lock":"home"}
-  phone();s.classList.remove("send");void s.offsetWidth;s.classList.add("send");
-}
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{view=b.dataset.v;tapped=null;phone()});
-$("stage").onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=$("stage").getBoundingClientRect(),p=$("phone").style;p.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*22+"deg");p.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*14+"deg")};
-$("stage").onpointerleave=()=>{$("phone").style.removeProperty("--ry");$("phone").style.removeProperty("--rx")};
-setInterval(()=>{if(token){phone();timeline()}},30000);
-function show(on){$("siteState").hidden=!on;$("signin").hidden=on;$("app").hidden=!on;if(on){update();relUpdate()}}
-$("refresh").onclick=async()=>{busy($("refresh"),"Refreshing");try{await load()}catch(e){$("live").innerHTML=`<div class="empty err">${esc(e.message)}</div>`}finally{idle($("refresh"))}};
-if(token){show(true);$("live").innerHTML=`<div class="empty">${SPIN}Loading…</div>`;load().catch(e=>{$("live").innerHTML=`<div class="empty err">${esc(e.message)}</div>`})}else show(false);
+$("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token=current=null;clearInterval(watching);watching=null;show(false)};
+function show(on){$("state").hidden=!on;$("signin").hidden=on;$("app").hidden=!on;if(on)render()}
+small.onchange=()=>render();
+// Keeps the week line and "Ended" right on a page left open.
+setInterval(()=>{if(token&&current&&!menuBtn&&!saving)render()},30000);
+if(token){show(true);load().catch(e=>{loadError=e.message;render()})}else show(false);
 </script>
 </body>
 </html>

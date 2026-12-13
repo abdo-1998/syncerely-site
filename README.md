@@ -16,10 +16,15 @@ daily read.
 
 Open https://abdo-1998.github.io/syncerely-site/admin.html
 
-- **Live now** lists what users see, each with **Remove**.
-- **New message**: Normal or Critical, a title and text, an optional link (the Play Store makes the
-  button say Update), a last day, and which app versions. The preview shows the card as Home will.
-  **Post message** and it's live in about a minute.
+It has two tabs, **Messages** and **Releases**. On a phone, writing one opens its own page.
+
+- The list shows each message with a **•••** menu to edit or remove it. **Select** removes several at once.
+- **New message**: Normal or Critical, a title and text, and how long it shows. **More options** has the
+  start time, a link (the Play Store makes the button say Update) and which app versions. The preview
+  shows it as Home will. **Post message** and it's live in about a minute.
+- **Add to batch** keeps a message and lets you write the next; Post sends them all together.
+- **Next 7 days** (on a phone, **Week**) shows when each message runs. Tap a bar to open its message.
+- An edited message stays closed for anyone who closed it, and nobody is notified again.
 
 The first time on a device it asks for a GitHub token, kept only in that browser:
 GitHub, Settings, Developer settings, Fine-grained tokens, Generate new token. Repository access:
@@ -92,8 +97,8 @@ applies, so set `maxVersion` to the last affected version.
 
 ### Forcing an update
 
-On the admin page, under **Release notes**, click **Force** on a release. Everyone on an older version
-then gets a full-screen update they can't close, until they update. **Stop forcing** turns it off.
+On the admin page, under **Releases**, open the release's **•••** menu and tap **Force this update**.
+Everyone on an older version then gets a full-screen update they can't close, until they update. **Stop forcing** turns it off.
 
 - Release that version to everyone on Play first: the app only forces what Play offers that phone.
 - It only works for installs from Play. Open apps pick it up within about a minute.
