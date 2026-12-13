@@ -74,6 +74,7 @@ details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
 @media(max-width:800px){header{padding:12px 16px}.tl{padding:18px 16px 26px}input,textarea,select{font-size:16px}}
 .v.on{pointer-events:auto}.rows{padding:0 12px}.rows .mr{padding:12px 0;cursor:pointer}.rows .mr+.mr,.more{border-top:1px solid var(--line)}.rows .mr.mine{position:relative}.rows .mr.mine::after{content:"";position:absolute;inset:4px -7px;border:1px dashed var(--a);border-radius:12px;pointer-events:none}.more{text-align:center;color:var(--blue);font-weight:600;padding:11px 0;cursor:pointer}#allMsgs{max-height:380px;overflow-y:auto;margin-top:6px}
 /* release notes */
+#force{border:1px solid var(--red);border-radius:14px;padding:12px 14px;margin:12px 0 4px;font-size:13.5px}#force .sub{margin-top:4px}#force .link{margin-top:6px;padding-left:0}
 .rel{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(270px,1fr) minmax(400px,1.5fr) minmax(400px,1.5fr)}.rel>section{padding:24px 28px;min-width:0}.rel>section+section{border-left:1px solid var(--line)}
 .rel .msg ul,.upd ul{margin:4px 0 0;padding-left:18px;color:var(--sub);font-size:13px}.msg .acts{display:flex;flex-direction:column;align-items:flex-end}.link.red{color:var(--red)}
 .upd{--text:#EEF2F8;--sub:#A9B6CC;color:var(--text);max-width:340px;margin:10px auto 0;border-radius:20px;padding:1.5px;background:linear-gradient(90deg,#8FB6FF,#FFB27A);overflow-wrap:anywhere}.upd>div{background:#141E32;border-radius:18.5px;padding:14px 16px}
@@ -130,7 +131,7 @@ details{margin-top:20px}summary{cursor:pointer;color:var(--sub);font-size:13px}
 </div></div><div class="sub" id="cap" style="text-align:center;max-width:340px"></div></section></div>
 <div class="tl"><div><div class="between"><h2>Next 7 days</h2><span class="sub">The dashed bar is the message you're writing</span></div><div class="days" id="days"></div><div class="track" id="track"></div></div></div>
 <div class="rel">
-<section><h2>Release notes</h2><div id="rels"><div class="empty">Loading…</div></div></section>
+<section><h2>Release notes</h2><div id="force" hidden></div><div id="rels"><div class="empty">Loading…</div></div></section>
 <section><div class="between"><h2 id="relHead">New release</h2><button class="link" id="relCancel" hidden>Cancel</button></div>
 <div class="row"><div><label for="relCode">Version code</label><input id="relCode" inputmode="numeric" placeholder="152"></div><div><label for="relName">Version name</label><input id="relName" maxlength="20" placeholder="0.1.150"></div></div>
 <div class="hint">For 0.1.149 (151), the code is 151. It must match the bundle on Play.</div>
@@ -147,7 +148,7 @@ const PLAY="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syn
 const PUBLIC="https://syncerely.app/messages.json";
 const $=id=>document.getElementById(id);
 let selected=new Set(), queue=[];
-let siteRels=null, editing=null;
+let siteRels=null, siteForce=null, editing=null;
 let token=null, kind="normal", current={messages:[]}, sha=null, site=null, siteAt=0, watching=null;
 const SPIN='<span class="spin"></span>';
 const busy=(btn,label)=>{btn.dataset.label=btn.dataset.label||btn.innerHTML;btn.disabled=true;btn.innerHTML=SPIN+label};
@@ -181,7 +182,7 @@ async function gh(method,body){
   return r.json();
 }
 async function readSite(){
-  try{const r=await fetch(PUBLIC+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();site=j.messages||[];siteRels=j.releases||[];siteAt=Date.now()}catch(e){site=null;siteRels=null}
+  try{const r=await fetch(PUBLIC+"?t="+Date.now(),{cache:"no-store"});const j=await r.json();site=j.messages||[];siteRels=j.releases||[];siteForce=j.forceUpdateBelow??null;siteAt=Date.now()}catch(e){site=null;siteRels=null}
 }
 async function load(){
   const [f]=await Promise.all([gh("GET"),readSite()]);sha=f.sha;
@@ -312,7 +313,8 @@ $("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token
 // Release notes: the update card and What's new read them by version code.
 const relKey=x=>JSON.stringify([x.code,x.name,x.notes||[]]);
 const relLive=x=>siteRels&&siteRels.some(y=>relKey(y)===relKey(x));
-const relsPending=()=>!!siteRels&&((current.releases||[]).some(x=>!relLive(x))||siteRels.some(y=>!(current.releases||[]).some(x=>x.code===y.code)));
+const forced=()=>current.forceUpdateBelow??null;
+const relsPending=()=>!!siteRels&&(forced()!==siteForce||(current.releases||[]).some(x=>!relLive(x))||siteRels.some(y=>!(current.releases||[]).some(x=>x.code===y.code)));
 function relDraft(){const c=$("relCode").value.trim();return {code:/^\d+$/.test(c)?+c:null,name:$("relName").value.trim(),notes:$("relNotes").value.split("\n").map(x=>x.trim().replace(/^[-•]\s*/,"")).filter(Boolean)}}
 function relProblem(x){
   if(!x.code)return "The version code is a whole number, like 152.";
@@ -328,10 +330,28 @@ function relUpdate(){
   $("relCard").innerHTML=`<div class="upd"><div><b>Syncerely ${esc(x.name||"0.1.150")} is ready</b><div class="sub" style="font-size:12px">From Google Play</div><ul>${(x.notes.length?x.notes.slice(0,3):["Your notes"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="two"><span>Not now</span><span class="go">Update</span></div></div></div>`;
 }
 function relClear(){editing=null;["relCode","relName","relNotes"].forEach(id=>$(id).value="");relUpdate()}
+// "forceUpdateBelow": everyone on an older version gets the full-screen update. One at a time.
+function relName(code){const x=(current.releases||[]).find(y=>y.code===code);return x?`${x.name} (${code})`:`version code ${code}`}
+async function force(code,btn){
+  if(code!==null){
+    const top=Math.max(0,...(current.releases||[]).map(x=>x.code));
+    if(!confirm(`Force everyone on a version before ${relName(code)} to update?\n\nThey get a full-screen update they can't close, and can't use the app until they update. Their background syncs carry on.\n\nRelease ${relName(code)} to everyone on Play first. Use this only for a serious fix.${code<top?`\n\n${relName(top)} is newer: Play gives them the newest version it has for them.`:""}`))return;
+  }else if(!confirm("Stop forcing the update? Nobody has to update any more."))return;
+  busy(btn,"Saving");
+  // Undefined leaves the key out of the file.
+  try{await save({forceUpdateBelow:code??undefined},code===null?"Stop forcing the update":`Force the update below ${code}`)}catch(e){idle(btn);alert(e.message)}
+}
+function renderForce(){
+  const code=forced(),box=$("force");box.hidden=code===null;if(code===null)return;
+  box.innerHTML=`<b>Forcing an update to ${esc(relName(code))}</b> ${siteForce===code?'<span class="badge b-live">Live</span>':'<span class="badge b-pub">Publishing</span>'}<div class="sub">Everyone on an older version has to update before they can use the app.</div><button class="link red" id="unforce">Stop forcing</button>`;
+  $("unforce").onclick=()=>force(null,$("unforce"));
+}
 function renderRels(){
+  renderForce();
   const list=[...current.releases].sort((a,b)=>b.code-a.code);
-  $("rels").innerHTML=list.map(x=>`<div class="msg"><div style="flex:1;min-width:0"><b>${esc(x.name)} (${esc(x.code)})</b>${siteRels?relLive(x)?'<span class="badge b-live">Live</span>':'<span class="badge b-pub">Publishing</span>':""}<ul>${(x.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div><div class="acts"><button class="link" data-edit="${esc(x.code)}">Edit</button><button class="link red" data-del="${esc(x.code)}">Remove</button></div></div>`).join("")||'<div class="empty">No release notes yet.</div>';
+  $("rels").innerHTML=list.map(x=>`<div class="msg"><div style="flex:1;min-width:0"><b>${esc(x.name)} (${esc(x.code)})</b>${siteRels?relLive(x)?'<span class="badge b-live">Live</span>':'<span class="badge b-pub">Publishing</span>':""}<ul>${(x.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div><div class="acts"><button class="link" data-edit="${esc(x.code)}">Edit</button>${forced()===x.code?"":`<button class="link" data-force="${esc(x.code)}">Force</button>`}<button class="link red" data-del="${esc(x.code)}">Remove</button></div></div>`).join("")||'<div class="empty">No release notes yet.</div>';
   document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const x=current.releases.find(y=>y.code===+b.dataset.edit);editing=x.code;$("relCode").value=x.code;$("relName").value=x.name;$("relNotes").value=(x.notes||[]).join("\n");relUpdate();$("relNotes").focus()});
+  document.querySelectorAll("[data-force]").forEach(b=>b.onclick=()=>force(+b.dataset.force,b));
   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
     const code=+b.dataset.del;if(!confirm(`Remove the notes for ${code}?`))return;
     busy(b,"Removing");try{await saveRels(l=>l.filter(x=>x.code!==code),`Remove release notes for ${code}`);if(editing===code)relClear()}catch(e){idle(b);alert(e.message)}

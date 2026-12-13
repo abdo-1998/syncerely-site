@@ -92,8 +92,14 @@ applies, so set `maxVersion` to the last affected version.
 
 ### Forcing an update
 
-Add `"forceUpdateBelow": 25` next to `"messages"` and every install older than version code 25 gets
-Play's full-screen update (only for installs from Play). Use it only for a fix that matters.
+On the admin page, under **Release notes**, click **Force** on a release. Everyone on an older version
+then gets a full-screen update they can't close, until they update. **Stop forcing** turns it off.
+
+- Release that version to everyone on Play first: the app only forces what Play offers that phone.
+- It only works for installs from Play. Open apps pick it up within about a minute.
+- Use it only for a fix that matters.
+
+By hand, it's `"forceUpdateBelow"` next to `"messages"`: everyone below that version code has to update.
 
 ```json
 {
