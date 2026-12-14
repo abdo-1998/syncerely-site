@@ -9,6 +9,15 @@
   ],
   "releases": [
     {
+      "code": 157,
+      "name": "0.1.157",
+      "notes": [
+        "Pop-up panels no longer fill the screen, and their buttons stay in view",
+        "Scrolling a panel no longer closes it by accident",
+        "If a bug or a cloud outage affects syncing, we can pause it and tell you why"
+      ]
+    },
+    {
       "code": 156,
       "name": "0.1.156",
       "notes": [
