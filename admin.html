@@ -55,6 +55,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:38px!important;back
 #edit .seg{margin-top:14px}details{margin-top:14px}summary{cursor:pointer;color:var(--blue);font-weight:600;padding:6px 0}summary small{display:block;font-weight:400;font-size:13px;color:var(--sub)}details[open]>summary small{display:none}details .field:first-of-type{margin-top:6px}
 .batch{background:var(--card);border-radius:16px;padding:12px 16px;margin-top:16px}.batch .between{font-size:14px;color:var(--sub)}.batch .link{font-size:14px}
 .go{display:flex;gap:10px;margin-top:18px}.go>*{flex:1;padding-left:8px;padding-right:8px}.note{font-size:13.5px;margin-top:10px}.note:empty{display:none}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:pointer}.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--blue)}.check small{display:block;color:var(--sub);font-size:13px}
 /* preview */
 .pv{margin-top:18px;--a:var(--blue)}.pv.crit{--a:var(--amber)}.pvbox{margin-top:10px;background:var(--card);border-radius:16px;padding:4px 14px}.pvbox.mine,.row.mine b{color:inherit}
 .row{display:flex;gap:11px;align-items:center;padding:11px 0}.row+.row,.rest{border-top:1px solid var(--line)}.row>div{flex:1;min-width:0}.row b,.row p{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row p{color:var(--sub);font-size:13.5px}.row.wrap b,.row.wrap p{white-space:normal}
@@ -101,12 +102,13 @@ body.ed #list,body.ed header{display:none}body.ed #edit{display:block;padding-to
   </section>
 <div id="app" hidden>
 <section id="list">
-<div class="seg" id="tabs"><button data-t="msgs">Messages</button><button data-t="rels">Releases</button></div>
+<div class="seg" id="tabs"><button data-t="msgs">Messages</button><button data-t="rels">Releases</button><button data-t="pauses">Pauses</button></div>
 <div id="msgs" class="cards" style="align-content:start">
 <div class="between" id="msgBar"><div class="seg small phone" id="look"><button data-w="" class="on">List</button><button data-w="week">Week</button></div><b id="count"></b><button class="link" id="select">Select</button></div>
 <div id="week"><h3>Next 7 days</h3><div class="days" id="days"></div><div class="track" id="track"></div><div class="hint">Tap a bar to open its message. Dashed isn't posted yet.</div></div>
 <div id="live" class="cards"></div></div>
 <div id="rels" class="cards" style="align-content:start"><div id="force" hidden></div><div id="relList" class="cards"></div></div>
+<div id="pauses" class="cards" style="align-content:start"><p class="sub">Stops syncing on phones with 0.1.157 or newer. The app still opens, and no file is touched.</p><div id="pauseList" class="cards"></div></div>
 <details id="device"><summary>This device</summary><p class="sub">Connected with a token saved in this browser.</p><button class="ghost" id="signout">Forget the token</button></details>
 <div id="foot"><button class="primary" id="new"></button><button class="ghost red" id="bulk" hidden></button></div>
 </section>
@@ -134,6 +136,16 @@ body.ed #list,body.ed header{display:none}body.ed #edit{display:block;padding-to
 <div class="hint">The update card shows the first three, then a Show more button. What's new shows them all.</div>
 <div class="pv"><h3>Update card on Home</h3><div id="relCard" aria-hidden="true"></div></div>
 <div class="note err" id="relNote" role="status"></div><div class="go"><button class="primary" id="relSave">Save release</button></div></div>
+<div id="pauseForm"><div class="between"><h2 id="pauseHead">New pause</h2><button class="link" id="pauseCancel">Cancel</button></div>
+<label class="field"><span>What to pause</span><select id="pCloud"><option value="">All syncing</option><option value="dropbox">Dropbox</option><option value="googledrive">Google Drive</option><option value="onedrive">OneDrive</option></select></label>
+<label class="field"><span>Only versions below (empty means every version)</span><input id="pBelow" inputmode="numeric" placeholder="158"></label>
+<div class="hint">For a bug fixed in 0.1.158, use 158. Home then shows an Update button.</div>
+<label class="field"><span>Reason, in plain words</span><textarea id="pReason" maxlength="160" placeholder="They're having problems. It starts again when they're fixed."></textarea></label>
+<label class="field"><span>Ends by itself after</span><select id="pDur"><option value="1">1 hour</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="24">1 day</option><option value="72">3 days</option><option value="168">1 week</option><option value="end">Until a time…</option></select></label>
+<label class="field" id="pEndBox" hidden><span>Ends, in your time zone</span><input id="pEnd" type="datetime-local"></label>
+<label class="check"><input type="checkbox" id="pNotify"><span>Send a notification<small>For a serious bug. For a short outage, Home is enough.</small></span></label>
+<div class="pv crit"><h3>Preview</h3><div id="pauseCard" aria-hidden="true"></div></div>
+<div class="note err" id="pauseNote" role="status"></div><div class="go"><button class="primary" id="pauseSave">Pause syncing</button></div></div>
 </section>
 </div></main>
 <div id="menu" hidden></div><div id="toast" role="status" hidden></div>
@@ -153,7 +165,7 @@ let tab="msgs", selecting=false, selected=new Set(), queue=[], kind="normal", vi
 /* GitHub and the site */
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
 const b64e=s=>{let x="";new TextEncoder().encode(s).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
-const tidy=f=>({...f,messages:f.messages||[],releases:f.releases||[]});
+const tidy=f=>({...f,messages:f.messages||[],releases:f.releases||[],pauses:f.pauses||[]});
 async function gh(method,body){
   const r=await fetch(API+(method==="GET"?`?t=${Date.now()}`:""),{method,headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
   if(!r.ok)throw new Error(r.status===401?"The token isn't valid any more. Forget it and connect again.":r.status===404||r.status===403?"The token can't change syncerely-site. Check it has Contents: Read and write on that repo.":r.status===409?"Someone changed this meanwhile. Try again.":`GitHub said ${r.status}.`);
@@ -186,7 +198,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const force=()=>current?.forceUpdateBelow??null;
 const onSite=(list,key,x)=>site[list].some(y=>y[key]===x[key]&&same(x,y));
 const leftovers=(list,key)=>site?site[list].filter(x=>!current[list].some(y=>y[key]===x[key])):[];
-const pending=()=>!!(current&&site)&&(force()!==(site.forceUpdateBelow??null)||[["messages","id"],["releases","code"]].some(([l,k])=>current[l].some(x=>!onSite(l,k,x))||leftovers(l,k).length>0));
+const pending=()=>!!(current&&site)&&(force()!==(site.forceUpdateBelow??null)||[["messages","id"],["releases","code"],["pauses","id"]].some(([l,k])=>current[l].some(x=>!onSite(l,k,x))||leftovers(l,k).length>0));
 // While the site updates, read it every 5 s, for up to 3 minutes.
 function watch(){
   if(watching||late||!pending())return;
@@ -217,14 +229,15 @@ const relTitle=x=>`${x.name} (${x.code})`;
 const relName=c=>{const x=current.releases.find(y=>y.code===c);return x?relTitle(x):`version code ${c}`};
 function render(){
   all("#tabs button",b=>{b.className=b.dataset.t===tab?"on":"";b.setAttribute("aria-pressed",b.dataset.t===tab)});
-  const m=tab==="msgs";
-  $("msgs").hidden=$("msgForm").hidden=!m;$("rels").hidden=$("relForm").hidden=m;
+  const m=tab==="msgs",p=tab==="pauses";
+  $("msgs").hidden=$("msgForm").hidden=!m;$("rels").hidden=$("relForm").hidden=tab!=="rels";$("pauses").hidden=$("pauseForm").hidden=!p;
   const wait=loadError?`<div class="empty err">${esc(loadError)}</div>`:`<div class="empty">${SPIN}Loading…</div>`;
-  if(!current){$("live").innerHTML=$("relList").innerHTML=wait}else{
+  if(!current){$("live").innerHTML=$("relList").innerHTML=$("pauseList").innerHTML=wait}else{
     [...selected].forEach(id=>{if(!current.messages.some(x=>x.id===id))selected.delete(id)});
     const row=x=>`<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><div class="st">${msgState(x)}</div></div>`;
     $("live").innerHTML=current.messages.map(x=>selecting?`<label class="card"><input type="checkbox" data-pick="${esc(x.id)}" ${selected.has(x.id)?"checked":""}>${row(x)}</label>`:`<div class="card">${row(x)}${more(x.id,x.title)}</div>`).join("")+leftovers("messages","id").map(x=>gone(x.title)).join("")||'<div class="empty">No messages. Users see nothing extra on Home.</div>';
     $("relList").innerHTML=[...current.releases].sort((a,b)=>b.code-a.code).map(x=>`<div class="card"><div><h3>${esc(relTitle(x))}</h3><ul>${(x.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="st">${!site?"Saved":onSite("releases","code",x)?'<b class="b-live">Live</b>':'<b class="b-pub">Publishing</b>'}</div></div>${more(x.code,relTitle(x))}</div>`).join("")+leftovers("releases","code").map(x=>gone(relTitle(x))).join("")||'<div class="empty">No release notes yet.</div>';
+    $("pauseList").innerHTML=current.pauses.map(x=>`<div class="card"><div><h3>${esc(pauseTitle(x))}</h3><p>${esc(x.reason||"No reason given")}</p><div class="st">${pauseState(x)}</div></div>${more(x.id,pauseTitle(x))}</div>`).join("")+leftovers("pauses","id").map(x=>gone(pauseTitle(x))).join("")||'<div class="empty">Nothing is paused. Everyone is syncing.</div>';
     const f=force();$("force").hidden=f===null;
     if(f!==null){$("force").innerHTML=`<h3>Forcing ${esc(relName(f))}</h3><p class="sub">Everyone on an older version has to update before they can use the app.${site&&site.forceUpdateBelow!==f?" Publishing…":""}</p><button class="link red">Stop forcing</button>`;$("force").querySelector("button").onclick=()=>setForce(null)}
   }
@@ -232,11 +245,11 @@ function render(){
   $("select").textContent=selecting?"Done":"Select";$("select").hidden=!selecting&&!current?.messages.length;
   $("foot").className=selecting&&m?"sel":"";$("bulk").hidden=!(selecting&&m);$("new").hidden=selecting&&m;
   $("bulk").textContent=`Remove ${selected.size||""}`;$("bulk").disabled=!selected.size||!!saving;
-  $("new").textContent=m?queue.length?`New message · ${queue.length} in batch`:"New message":"New release";
+  $("new").textContent=m?queue.length?`New message · ${queue.length} in batch`:"New message":p?"New pause":"New release";
   $("state").innerHTML=loadError?'<span class="err">Not connected</span>':saving?SPIN+esc(saving):!current?SPIN+"Loading":siteFailed?'<span class="err">Can\'t read the site</span>':late?'<span class="err">Not live yet. Check again</span>':pending()?SPIN+"Updating":`<span class="dot"></span>Live`;
   $("state").title=siteAt?`Site read at ${new Date(siteAt).toLocaleTimeString(undefined,{timeStyle:"short"})}. Tap to check again.`:"Tap to check again";
-  ["post","relSave"].forEach(id=>{if(saving)$(id).disabled=true});
-  week();if(!saving){msgUpdate();relUpdate()}
+  ["post","relSave","pauseSave"].forEach(id=>{if(saving)$(id).disabled=true});
+  week();if(!saving){msgUpdate();relUpdate();pauseUpdate()}
   watch();
 }
 all("#tabs button",b=>b.onclick=()=>{tab=b.dataset.t;selecting=false;selected.clear();closeMenu();render()});
@@ -263,6 +276,7 @@ document.addEventListener("click",e=>{
   if(!b){if(!e.target.closest("#menu"))closeMenu();return}
   const id=b.dataset.menu;
   if(tab==="msgs")openMenu(b,[["Edit","",()=>editMsg(id)],["Remove","red",()=>removeMsgs([id])]]);
+  else if(tab==="pauses")openMenu(b,[["Change or extend","",()=>editPause(id)],["End now","red",()=>endPause(id)]]);
   else{const c=+id;openMenu(b,[["Edit notes","",()=>editRel(c)],force()===c?["Stop forcing","red",()=>setForce(null)]:["Force this update","amber",()=>setForce(c)],["Remove","red",()=>removeRel(c)]])}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menuBtn){const b=menuBtn;closeMenu();b.focus()}});
@@ -273,7 +287,7 @@ function openForm(){if(small.matches&&!history.state?.ed)history.pushState({ed:1
 function closeForm(){if(history.state?.ed)history.back();else document.body.classList.remove("ed")}
 onpopstate=()=>{document.body.classList.toggle("ed",!!history.state?.ed);if(!history.state?.ed)scrollTo(0,0);render()};
 if(history.state?.ed)history.replaceState(null,"");
-$("new").onclick=()=>{if(tab==="msgs"?editingMsg!==null:editingRel!==null)tab==="msgs"?msgClear():relClear();openForm()};
+$("new").onclick=()=>{if(tab==="pauses"){if(editingPause!==null)pauseClear()}else if(tab==="msgs"?editingMsg!==null:editingRel!==null)tab==="msgs"?msgClear():relClear();openForm()};
 
 /* Messages */
 const local=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
@@ -465,6 +479,70 @@ async function setForce(code){
   // Undefined leaves the key out of the file.
   await act("Saving",()=>({forceUpdateBelow:code??undefined}),code===null?"Stop forcing the update":`Force the update below ${code}`);
 }
+
+/* Pauses: the app stops syncing while one applies. Each has an end, at most 30 days away, or the app ignores it. */
+const CLOUDS={dropbox:"Dropbox",googledrive:"Google Drive",onedrive:"OneDrive"};
+let editingPause=null;
+const pauseTitle=x=>x.clouds?.length?`Syncing with ${x.clouds.map(c=>CLOUDS[c]||c).join(" and ")} is paused`:"Syncing is paused";
+function pauseState(x){
+  const over=x.endsAt<=Date.now(),[t,c]=over?["Ended",""]:site&&!onSite("pauses","id",x)?["Publishing","b-pub"]:site?["On","b-crit"]:["Saved",""];
+  return [`<b class="${c}">${t}</b>`,...(over?["phones sync again"]:[`until ${when(x.endsAt)}`,x.below!=null?`versions below ${x.below}`:"every version",x.notify?"notification":""])].filter(Boolean).join(" · ");
+}
+function pauseDraft(){
+  const c=$("pCloud").value,b=$("pBelow").value.trim(),d=$("pDur").value,x={reason:$("pReason").value.trim().replace(/\s+/g," "),clouds:c?c.split(","):[]};
+  if(b)x.below=/^\d+$/.test(b)?+b:NaN;
+  x.endsAt=d==="end"?time("pEnd"):Date.now()+d*HOUR;
+  if($("pNotify").checked)x.notify=true;
+  return x;
+}
+function pauseProblem(x){
+  if(Number.isNaN(x.below))return "The version is a whole number, like 158.";
+  if(!x.reason)return "Add a reason. Users see it on Home.";
+  if(!x.endsAt)return "Pick when it ends.";
+  if(x.endsAt<=Date.now())return "The end time is in the past.";
+  if(x.endsAt-Date.now()>30*24*HOUR)return "A pause can last 30 days at most. You can extend it later.";
+  return null;
+}
+function pauseUpdate(){
+  const x=pauseDraft(),edit=editingPause!==null,p=pauseProblem(x),any=edit||x.reason||$("pBelow").value||$("pDur").value==="end";
+  $("pauseHead").textContent=edit?"Change pause":"New pause";$("pauseCancel").hidden=!small.matches&&!any;
+  $("pEndBox").hidden=$("pDur").value!=="end";
+  $("pauseSave").textContent=edit?"Save changes":"Pause syncing";$("pauseSave").disabled=!!p||!!saving||!current;$("pauseNote").textContent=any&&p?p:"";
+  const t=pauseTitle(x),why=x.reason||"Your reason";
+  $("pauseCard").innerHTML=`<div class="pvbox"><div class="row wrap crit"><span class="ic">II</span><div>${x.clouds.length?`<p style="color:inherit">${esc(t)}. ${esc(why)}</p>`:`<b>${esc(t)}</b><p>${esc(why)}</p>`}</div>${x.below?'<span class="pill">Update</span>':""}</div></div><div class="hint">On Home.</div>`
+    +(x.notify?`<div class="pvbox"><div class="row wrap crit"><span class="ic">S</span><div><b>${esc(t)}</b><p>${esc(why)} Your photos stay where they are.</p></div></div></div><div class="hint">One notification, under Updates and news, for people with a folder it stops.${edit?" Nobody is notified twice.":""}</div>`:"");
+}
+function pauseClear(){editingPause=null;["pCloud","pBelow","pReason","pEnd"].forEach(id=>$(id).value="");$("pDur").value="1";$("pNotify").checked=false;pauseUpdate()}
+["pCloud","pBelow","pReason","pEnd","pDur","pNotify"].forEach(id=>$(id).oninput=pauseUpdate);
+$("pauseCancel").onclick=()=>{pauseClear();closeForm()};
+function editPause(id){
+  const x=current.pauses.find(y=>y.id===id);if(!x)return;
+  if(editingPause===null&&$("pReason").value.trim()&&!confirm("Discard the pause you're writing?"))return;
+  pauseClear();editingPause=id;
+  const c=(x.clouds||[]).join(",");
+  // One written by hand can have several clouds: kept as it is.
+  if(c&&![...$("pCloud").options].some(o=>o.value===c))$("pCloud").add(new Option((x.clouds).map(k=>CLOUDS[k]||k).join(" and "),c));
+  $("pCloud").value=c;$("pBelow").value=x.below??"";$("pReason").value=x.reason||"";$("pNotify").checked=!!x.notify;
+  $("pDur").value="end";$("pEnd").value=local(x.endsAt||Date.now());
+  pauseUpdate();openForm();
+}
+async function endPause(id){
+  const x=current.pauses.find(y=>y.id===id);if(!x)return;
+  if(!confirm("End this pause? Syncing starts again by itself: within minutes where the app is open, within about an hour elsewhere."))return;
+  if(await act("Ending",f=>({pauses:f.pauses.filter(y=>y.id!==id)}),`End pause ${id}`)&&editingPause===id)pauseClear();
+}
+$("pauseSave").onclick=async()=>{
+  const x=pauseDraft(),id=editingPause;if(pauseProblem(x))return pauseUpdate();
+  const who=x.below?`everyone on a version below ${x.below}`:"everyone";
+  if(id===null&&!confirm(`Pause ${x.clouds.length?"syncing with "+x.clouds.map(c=>CLOUDS[c]||c).join(" and "):"all syncing"} for ${who}?\n\nUntil ${when(x.endsAt)}. Their photos stay where they are, and new ones wait on the phone.${x.notify?"\n\nThey get a notification.":""}`))return;
+  const slug=x.clouds.join("-")||"all";
+  const ok=await act(id===null?"Pausing":"Saving",f=>{
+    if(id===null)return {pauses:[...f.pauses,{id:`${new Date().toISOString().slice(0,10)}-${slug}-${Math.random().toString(36).slice(2,6)}`,...x}]};
+    if(!f.pauses.some(y=>y.id===id))throw new Error("This pause was ended meanwhile.");
+    return {pauses:f.pauses.map(y=>y.id===id?{...(y.startsAt?{startsAt:y.startsAt}:{}),id,...x}:y)};
+  },id===null?`Pause syncing: ${slug}`:`Change pause ${id}`);
+  if(ok){pauseClear();closeForm();render();toast("Saved. The site updates in about a minute.")}
+};
 
 /* Sign-in */
 $("connect").onclick=async()=>{

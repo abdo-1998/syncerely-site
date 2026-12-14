@@ -114,6 +114,30 @@ By hand, it's `"forceUpdateBelow"` next to `"messages"`: everyone below that ver
 }
 ```
 
+### Pausing syncing
+
+On the admin page, under **Pauses**, tap **New pause**. Use it for a bug that could harm photos (set
+"Only versions below" to the version with the fix) or while one cloud misbehaves.
+
+- It stops automatic syncs, Sync now, Free up space and bringing files back. The app still opens and no file is touched.
+- Every pause ends by itself, 30 days away at most. Extend it or end it early from its **•••** menu.
+- It works on 0.1.157 and newer. A sync reads this file before it starts and every few minutes while it runs.
+- If this site can't be reached, the last copy the phone read counts.
+
+By hand, it's `"pauses"` next to `"messages"`. Without `endsAt` (milliseconds since 1970) it does nothing.
+
+```json
+{
+  "pauses": [
+    { "id": "2026-12-dropbox", "reason": "They're having problems.", "clouds": ["dropbox"], "endsAt": 1797336000000 }
+  ],
+  "messages": []
+}
+```
+
+`clouds` takes `dropbox`, `googledrive` and `onedrive`; empty means all. `below` limits it to versions
+under that code, and `notify: true` also sends one notification.
+
 ### Check before you save
 
 The whole file must stay valid JSON: commas between messages, none after the last, double quotes. If
