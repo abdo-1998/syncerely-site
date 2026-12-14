@@ -8,6 +8,15 @@
   ],
   "releases": [
     {
+      "code": 154,
+      "name": "0.1.152",
+      "notes": [
+        "Tapping a notification opens what it's about",
+        "All notifications start on; turn off any you don't want in Settings",
+        "Messages no longer cut off their text"
+      ]
+    },
+    {
       "code": 153,
       "name": "0.1.151",
       "notes": [
