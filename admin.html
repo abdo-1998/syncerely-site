@@ -140,7 +140,8 @@ body.ed #list,body.ed header{display:none}body.ed #edit{display:block;padding-to
 <label class="field"><span>What to pause</span><select id="pCloud"><option value="">All syncing</option><option value="dropbox">Dropbox</option><option value="googledrive">Google Drive</option><option value="onedrive">OneDrive</option></select></label>
 <label class="field"><span>Only versions below (empty means every version)</span><input id="pBelow" inputmode="numeric" placeholder="158"></label>
 <div class="hint">For a bug fixed in 0.1.158, use 158. Home then shows an Update button.</div>
-<label class="field"><span>Reason, in plain words</span><textarea id="pReason" maxlength="160" placeholder="They're having problems. It starts again when they're fixed."></textarea></label>
+<label class="field"><span>Reason, one or two short sentences</span><textarea id="pReason" maxlength="160" placeholder="Dropbox is having problems right now."></textarea></label>
+<div class="hint">For a bug: "We found a problem in this version and are fixing it." The app adds that syncing will resume automatically.</div>
 <label class="field"><span>Ends by itself after</span><select id="pDur"><option value="1">1 hour</option><option value="3">3 hours</option><option value="6">6 hours</option><option value="24">1 day</option><option value="72">3 days</option><option value="168">1 week</option><option value="end">Until a time…</option></select></label>
 <label class="field" id="pEndBox" hidden><span>Ends, in your time zone</span><input id="pEnd" type="datetime-local"></label>
 <label class="check"><input type="checkbox" id="pNotify"><span>Send a notification<small>For a serious bug. For a short outage, Home is enough.</small></span></label>
@@ -509,8 +510,8 @@ function pauseUpdate(){
   $("pEndBox").hidden=$("pDur").value!=="end";
   $("pauseSave").textContent=edit?"Save changes":"Pause syncing";$("pauseSave").disabled=!!p||!!saving||!current;$("pauseNote").textContent=any&&p?p:"";
   const t=pauseTitle(x),why=x.reason||"Your reason";
-  $("pauseCard").innerHTML=`<div class="pvbox"><div class="row wrap crit"><span class="ic">II</span><div>${x.clouds.length?`<p style="color:inherit">${esc(t)}. ${esc(why)}</p>`:`<b>${esc(t)}</b><p>${esc(why)}</p>`}</div>${x.below?'<span class="pill">Update</span>':""}</div></div><div class="hint">On Home.</div>`
-    +(x.notify?`<div class="pvbox"><div class="row wrap crit"><span class="ic">S</span><div><b>${esc(t)}</b><p>${esc(why)} Your photos stay where they are.</p></div></div></div><div class="hint">One notification, under Updates and news, for people with a folder it stops.${edit?" Nobody is notified twice.":""}</div>`:"");
+  $("pauseCard").innerHTML=`<div class="pvbox"><div class="row wrap crit"><span class="ic">II</span><div>${x.clouds.length?`<p style="color:inherit">${esc(t)}. ${esc(why)} Syncing will resume automatically.</p>`:`<b>${esc(t)}</b><p>${esc(why)}</p>`}</div>${x.below?'<span class="pill">Update</span>':""}</div></div><div class="hint">On Home.</div>`
+    +(x.notify?`<div class="pvbox"><div class="row wrap crit"><span class="ic">S</span><div><b>${esc(t)}</b><p>${esc(why)} Your photos are safe, and syncing will resume automatically.</p></div></div></div><div class="hint">One notification, under Updates and news, for people with a folder it stops.${edit?" Nobody is notified twice.":""}</div>`:"");
 }
 function pauseClear(){editingPause=null;["pCloud","pBelow","pReason","pEnd"].forEach(id=>$(id).value="");$("pDur").value="1";$("pNotify").checked=false;pauseUpdate()}
 ["pCloud","pBelow","pReason","pEnd","pDur","pNotify"].forEach(id=>$(id).oninput=pauseUpdate);
@@ -528,7 +529,7 @@ function editPause(id){
 }
 async function endPause(id){
   const x=current.pauses.find(y=>y.id===id);if(!x)return;
-  if(!confirm("End this pause? Syncing starts again by itself: within minutes where the app is open, within about an hour elsewhere."))return;
+  if(!confirm("End this pause? Syncing resumes automatically: within minutes where the app is open, within about an hour elsewhere."))return;
   if(await act("Ending",f=>({pauses:f.pauses.filter(y=>y.id!==id)}),`End pause ${id}`)&&editingPause===id)pauseClear();
 }
 $("pauseSave").onclick=async()=>{

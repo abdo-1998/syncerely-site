@@ -129,7 +129,7 @@ By hand, it's `"pauses"` next to `"messages"`. Without `endsAt` (milliseconds si
 ```json
 {
   "pauses": [
-    { "id": "2026-12-dropbox", "reason": "They're having problems.", "clouds": ["dropbox"], "endsAt": 1797336000000 }
+    { "id": "2026-12-dropbox", "reason": "Dropbox is having problems right now.", "clouds": ["dropbox"], "endsAt": 1797336000000 }
   ],
   "messages": []
 }
