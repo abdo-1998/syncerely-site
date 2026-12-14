@@ -72,14 +72,5 @@
       ]
     }
   ],
-  "pauses": [
-    {
-      "id": "2026-12-14-dropbox-lwvn",
-      "reason": "Test dropbox global pause.",
-      "clouds": [
-        "dropbox"
-      ],
-      "endsAt": 1797273392763
-    }
-  ]
+  "pauses": []
 }
