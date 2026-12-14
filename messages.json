@@ -71,5 +71,14 @@
         "Smoother pull to refresh and animations"
       ]
     }
+  ],
+  "pauses": [
+    {
+      "id": "2026-12-14-all-4yya",
+      "reason": "Test global pause",
+      "clouds": [],
+      "endsAt": 1797272296633,
+      "notify": true
+    }
   ]
 }
