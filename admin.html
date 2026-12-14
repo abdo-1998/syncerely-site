@@ -123,13 +123,13 @@ body.ed #list,body.ed header{display:none}body.ed #edit{display:block;padding-to
 <label class="field"><span>Link</span><select id="linkKind"><option value="">None</option><option value="play">Play Store</option><option value="url">A web page</option></select></label>
 <label class="field" id="linkBox" hidden><span>Web page</span><input id="link" inputmode="url" placeholder="https://…"></label>
 <div class="two"><label class="field"><span>From version</span><input id="minV" inputmode="numeric" placeholder="Any"></label><label class="field"><span>Up to version</span><input id="maxV" inputmode="numeric" placeholder="Any"></label></div>
-<div class="hint">Use the number in brackets: 0.1.149 (151) is 151.</div></details>
+<div class="hint">Use the last number of the version: 0.1.155 is 155.</div></details>
 <div class="pv" id="pv"><div class="between"><h3>Preview</h3></div><div class="seg small" id="views" style="margin-top:8px"><button data-v="lock">Notification</button><button data-v="home">Home</button><button data-v="opened">Opened</button></div><div id="pvBody"></div><div class="hint" id="cap"></div></div>
 <div id="queue"></div><div class="note err" id="postNote" role="status"></div>
 <div class="go"><button class="ghost" id="addq">Add to batch</button><button class="primary" id="post">Post message</button></div></div>
 <div id="relForm"><div class="between"><h2 id="relHead">New release</h2><button class="link" id="relCancel">Cancel</button></div>
-<div class="two"><label class="field"><span>Version code</span><input id="relCode" inputmode="numeric" placeholder="152"></label><label class="field"><span>Version name</span><input id="relName" maxlength="20" placeholder="0.1.150"></label></div>
-<div class="hint">For 0.1.149 (151), the code is 151. It must match the bundle on Play.</div>
+<div class="two"><label class="field"><span>Version code</span><input id="relCode" inputmode="numeric" placeholder="155"></label><label class="field"><span>Version name</span><input id="relName" maxlength="20" placeholder="0.1.155"></label></div>
+<div class="hint">For 0.1.155, the code is 155. It must match the bundle on Play.</div>
 <label class="field"><span>Notes, one per line</span><textarea id="relNotes" maxlength="800" style="min-height:120px" placeholder="Smoother animations"></textarea></label>
 <div class="hint">The update card shows the first three, then a Show more button. What's new shows them all.</div>
 <div class="pv"><h3>Update card on Home</h3><div id="relCard" aria-hidden="true"></div></div>
@@ -421,7 +421,7 @@ $("track").onclick=e=>{const b=e.target.closest(".bar");if(!b)return;b.dataset.b
 function relDraft(){const c=$("relCode").value.trim();return {code:/^\d+$/.test(c)?+c:null,name:$("relName").value.trim(),notes:$("relNotes").value.split("\n").map(x=>x.trim().replace(/^[-•]\s*/,"")).filter(Boolean)}}
 function relProblem(x,list,old){
   if(!x.code)return "The version code is a whole number, like 152.";
-  if(!x.name)return "Add the version name, like 0.1.150.";
+  if(!x.name)return "Add the version name, like 0.1.155.";
   if(!x.notes.length)return "Add at least one note.";
   if(x.code!==old&&list.some(y=>y.code===x.code))return `${x.code} already has notes. Edit those instead.`;
   return null;
@@ -431,9 +431,9 @@ function relUpdate(){
   $("relSave").disabled=!!p||!!saving||!current;$("relNote").textContent=any&&p?p:"";
   $("relHead").textContent=editingRel===null?"New release":`Edit ${editingRel}`;
   $("relCancel").hidden=!small.matches&&editingRel===null&&!any;
-  // As Home's card in 0.1.153 and later: three notes, then Show more; a fourth on its own just shows.
+  // As Home's card in 0.1.155 and later: three notes, then Show more; a fourth on its own just shows.
   const few=x.notes.length<=4?4:3;
-  $("relCard").innerHTML=`<div class="upd"><div><h3>Syncerely ${esc(x.name||"0.1.150")} is ready</h3><div class="sub">From Google Play</div><ul>${(x.notes.length?x.notes.slice(0,few):["Your notes"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>${x.notes.length>few?`<div class="more">Show more</div>`:""}<div class="btns" style="margin-bottom:0"><span>Not now</span><span class="yes">Update</span></div></div></div>`;
+  $("relCard").innerHTML=`<div class="upd"><div><h3>Syncerely ${esc(x.name||"0.1.155")} is ready</h3><div class="sub">From Google Play</div><ul>${(x.notes.length?x.notes.slice(0,few):["Your notes"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>${x.notes.length>few?`<div class="more">Show more</div>`:""}<div class="btns" style="margin-bottom:0"><span>Not now</span><span class="yes">Update</span></div></div></div>`;
 }
 function relClear(){editingRel=null;["relCode","relName","relNotes"].forEach(id=>$(id).value="");relUpdate()}
 ["relCode","relName","relNotes"].forEach(id=>$(id).oninput=relUpdate);

@@ -8,6 +8,14 @@
   ],
   "releases": [
     {
+      "code": 155,
+      "name": "0.1.155",
+      "notes": [
+        "See everything new in an update: tap Show more on Home's update card",
+        "Home's update card and messages open and close more smoothly"
+      ]
+    },
+    {
       "code": 154,
       "name": "0.1.152",
       "notes": [
