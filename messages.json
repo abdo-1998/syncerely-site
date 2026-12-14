@@ -8,6 +8,16 @@
   ],
   "releases": [
     {
+      "code": 156,
+      "name": "0.1.156",
+      "notes": [
+        "Settings: Manage plan and View Pro benefits now have their own pages",
+        "Switch between monthly and yearly, with the price and when it starts",
+        "Restore purchases shows what it found",
+        "The plans page is easier to read in light mode and with large text"
+      ]
+    },
+    {
       "code": 155,
       "name": "0.1.155",
       "notes": [
