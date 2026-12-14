@@ -9,6 +9,17 @@
   ],
   "releases": [
     {
+      "code": 158,
+      "name": "0.1.158",
+      "notes": [
+        "On Free, New pair helps you choose your free pair first",
+        "If we pause syncing, your pairs and buttons now show it",
+        "News about a pause reaches you even when the app is closed",
+        "Cloud accounts in Settings is tidier",
+        "Pages open faster after an update"
+      ]
+    },
+    {
       "code": 157,
       "name": "0.1.157",
       "notes": [
