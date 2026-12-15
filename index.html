@@ -289,10 +289,12 @@ g.addEventListener('scroll',upd,{passive:true});upd()})();
 </script>
 <script>
 (function(){var r=document.querySelector('.shots');if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var dir=1,pause=0,last=0;function hold(){pause=performance.now()+4000}
+var dir=1,pause=0,last=0,pos=-1;function hold(){pause=performance.now()+4000}
 ['pointerdown','wheel','touchstart'].forEach(function(e){r.addEventListener(e,hold,{passive:true})});
-function step(t){var dt=last?t-last:16;last=t;var max=r.scrollWidth-r.clientWidth;
-if(max>0&&t>pause){r.scrollLeft+=dir*dt*0.03;if(r.scrollLeft>=max-1){dir=-1;pause=t+1500}else if(r.scrollLeft<=0){dir=1;pause=t+1500}}
+// Its own exact position: on a 120 Hz screen a frame's step is under a pixel, and the browser rounds scrollLeft back down.
+function step(t){var dt=last?Math.min(t-last,50):16;last=t;var max=r.scrollWidth-r.clientWidth;
+if(max>0&&t>pause){if(pos<0||Math.abs(r.scrollLeft-pos)>2)pos=r.scrollLeft;pos=Math.max(0,Math.min(max,pos+dir*dt*0.03));r.scrollLeft=pos;
+if(pos>=max-1){dir=-1;pause=t+1500}else if(pos<=0){dir=1;pause=t+1500}}
 requestAnimationFrame(step)}requestAnimationFrame(step)})();
 </script>
 <script>
