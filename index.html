@@ -289,7 +289,7 @@ g.addEventListener('scroll',upd,{passive:true});upd()})();
 </script>
 <script>
 (function(){var r=document.querySelector('.shots');if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var dir=1,pause=0,last=0,pos=-1;function hold(){pause=performance.now()+4000}
+var dir=1,pause=0,last=0,pos=-1;function hold(){pause=performance.now()+1000}
 ['pointerdown','wheel','touchstart'].forEach(function(e){r.addEventListener(e,hold,{passive:true})});
 // Its own exact position: on a 120 Hz screen a frame's step is under a pixel, and the browser rounds scrollLeft back down.
 function step(t){var dt=last?Math.min(t-last,50):16;last=t;var max=r.scrollWidth-r.clientWidth;
