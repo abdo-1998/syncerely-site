@@ -9,6 +9,14 @@
   ],
   "releases": [
     {
+      "code": 160,
+      "name": "0.1.160",
+      "notes": [
+        "The app opens on your current plan, even when you bought Pro on another phone",
+        "On Pairs, opening a folder under one signed-out cloud no longer opens it under the others"
+      ]
+    },
+    {
       "code": 159,
       "name": "0.1.159",
       "notes": [
