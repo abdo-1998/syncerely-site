@@ -9,6 +9,19 @@
   ],
   "releases": [
     {
+      "code": 159,
+      "name": "0.1.159",
+      "notes": [
+        "Your plan, renewal date and trial end are now checked with Google, so they show exactly",
+        "Linking a folder again no longer brings back photos you deleted on this phone",
+        "Syncs now run one at a time, so the progress card always shows the right pair",
+        "Today's numbers update as each file finishes",
+        "On Free, choosing your free pair shows Free and Pro side by side",
+        "Sign in buttons go straight to the cloud's sign-in",
+        "Smoother cards on Pairs, and tidier sync settings"
+      ]
+    },
+    {
       "code": 158,
       "name": "0.1.158",
       "notes": [
