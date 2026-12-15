@@ -9,6 +9,18 @@
   ],
   "releases": [
     {
+      "code": 161,
+      "name": "0.1.161",
+      "notes": [
+        "Buying Lifetime while subscribed cancels your plan, and Google refunds the time you haven't used",
+        "If a plan change is still waiting, Lifetime stops the old plan's payments instead",
+        "If the old plan can't be cancelled, the app tells you once, in Activity and a notification",
+        "Changing plans now says Switching to your new plan",
+        "Offline, Pairs greys out Sync, Preview sync, Free up space and Bring back",
+        "Free up space and Follow and sync buttons match your theme"
+      ]
+    },
+    {
       "code": 160,
       "name": "0.1.160",
       "notes": [
