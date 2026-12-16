@@ -9,6 +9,18 @@
   ],
   "releases": [
     {
+      "code": 162,
+      "name": "0.1.162",
+      "notes": [
+        "Saved setup improvements",
+        "Improvements in Offline mode",
+        "Manage plan shows even more details",
+        "Fixed a folder emptied by Free up space being taken as renamed",
+        "UI/Quality of life improvements",
+        "Theme consistency improvements"
+      ]
+    },
+    {
       "code": 161,
       "name": "0.1.161",
       "notes": [
