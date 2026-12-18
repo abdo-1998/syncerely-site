@@ -9,6 +9,18 @@
   ],
   "releases": [
     {
+      "code": 163,
+      "name": "0.1.163",
+      "notes": [
+        "Sign in to each of your clouds on Welcome back, before restoring",
+        "Bring back shows your photos, even after reinstalling the app",
+        "Free up space, Bring back and applying a review show a progress bar, one per cloud",
+        "Notices stay while you hold them",
+        "No tips after restoring your setup",
+        "One warning per folder instead of several"
+      ]
+    },
+    {
       "code": 162,
       "name": "0.1.162",
       "notes": [
