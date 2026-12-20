@@ -344,7 +344,7 @@ var dragging=false,dx0=0,dy0=0;btn.addEventListener('touchstart',function(e){dra
 document.querySelectorAll('#faq details').forEach(function(d){var sm=d.querySelector('summary'),p=d.querySelector('p');var w=document.createElement('div');w.className='ans';p.parentNode.insertBefore(w,p);w.appendChild(p);
 var want=d.open,t=0;if(want)d.classList.add('opening');
 sm.addEventListener('click',function(e){e.preventDefault();if(still){d.open=!d.open;d.classList.toggle('opening',d.open);return}
-want=!want;clearTimeout(t);d.classList.toggle('opening',want);var from=w.getBoundingClientRect().height;
+want=!want;clearTimeout(t);d.classList.toggle('opening',want);var from=d.open?w.getBoundingClientRect().height:0;
 if(want){d.open=true;w.style.height=from+'px';w.style.opacity=getComputedStyle(w).opacity;requestAnimationFrame(function(){if(!want)return;w.style.height=w.scrollHeight+'px';w.style.opacity='1'});t=setTimeout(function(){if(want)w.style.height='auto'},330)}
 else{w.style.height=from+'px';requestAnimationFrame(function(){if(want)return;w.style.height='0px';w.style.opacity='0'});t=setTimeout(function(){if(!want){d.open=false;w.style.height='';w.style.opacity=''}},330)}})})})();
 </script>
