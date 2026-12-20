@@ -11,6 +11,9 @@
     {
       "code": 163,
       "name": "0.1.163",
+      "title": "Restore, smarter",
+      "summary": "Sign in to all your clouds before restoring, with clearer progress for every cloud.",
+      "guide": "Recover your setup",
       "notes": [
         "Sign in to each of your clouds on Welcome back, before restoring",
         "Bring back shows your photos, even after reinstalling the app",
