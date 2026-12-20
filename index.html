@@ -342,9 +342,11 @@ var dragging=false,dx0=0,dy0=0;btn.addEventListener('touchstart',function(e){dra
 <script>
 (function(){var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('#faq details').forEach(function(d){var sm=d.querySelector('summary'),p=d.querySelector('p');var w=document.createElement('div');w.className='ans';p.parentNode.insertBefore(w,p);w.appendChild(p);
-sm.addEventListener('click',function(e){e.preventDefault();if(still){d.open=!d.open;return}
-if(d.open){w.style.height=w.scrollHeight+'px';requestAnimationFrame(function(){d.classList.remove('opening');w.style.height='0px';w.style.opacity='0'});setTimeout(function(){d.open=false;w.style.height='';w.style.opacity=''},320)}
-else{d.open=true;w.style.height='0px';w.style.opacity='0';requestAnimationFrame(function(){d.classList.add('opening');w.style.height=w.scrollHeight+'px';w.style.opacity='1'});setTimeout(function(){w.style.height='auto'},330)}})})})();
+var want=d.open,t=0;if(want)d.classList.add('opening');
+sm.addEventListener('click',function(e){e.preventDefault();if(still){d.open=!d.open;d.classList.toggle('opening',d.open);return}
+want=!want;clearTimeout(t);d.classList.toggle('opening',want);var from=w.getBoundingClientRect().height;
+if(want){d.open=true;w.style.height=from+'px';w.style.opacity=getComputedStyle(w).opacity;requestAnimationFrame(function(){if(!want)return;w.style.height=w.scrollHeight+'px';w.style.opacity='1'});t=setTimeout(function(){if(want)w.style.height='auto'},330)}
+else{w.style.height=from+'px';requestAnimationFrame(function(){if(want)return;w.style.height='0px';w.style.opacity='0'});t=setTimeout(function(){if(!want){d.open=false;w.style.height='';w.style.opacity=''}},330)}})})})();
 </script>
 <script>(function(){var b=document.querySelector(".menu-btn"),n=document.querySelector(".nav");if(!b)return;function set(o){n.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){set(!n.classList.contains("menu-open"))});n.querySelectorAll(".links a").forEach(function(a){a.addEventListener("click",function(){set(false)})})})();</script>
 </body>
