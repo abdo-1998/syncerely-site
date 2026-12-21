@@ -15,16 +15,17 @@
       "summary": "Folder cards on Home, stats you can swipe, and a Settings page with search and room for your clouds.",
       "guide": "Cloud accounts",
       "notes": [
-        "Home: folder cards and swipeable stats",
-        "Navigation bar: hold and drag between tabs",
-        "Pairs: search, sorting and clearer cards",
-        "Settings: search, groups, Cloud accounts and Permissions pages",
-        "Syncing: Sync now for each cloud, and step-by-step notifications",
-        "Activity: smoother filters",
-        "Guides: search, and Try it opens the right page",
-        "Adding cloud folders: 3 clear steps",
-        "Look and feel: smoother sheets, menus and fades",
-        "Fixed: stuck update screen, app opening twice, pairs stuck on Waiting"
+        "Home: Improved folder cards and swipeable stats",
+        "Fresh new nav bar",
+        "Pairs: search, sorting, and clearer cards",
+        "New settings pages (What's new, Cloud accounts, & Permissions)",
+        "Improved search bars",
+        "Improved notifications",
+        "General UI smoothness and stability improvements",
+        "Adding cloud folders is now 3 clear steps",
+        "Look and feel: smoother sheets, menus, fades, and settings in Appearance",
+        "Fixes: stuck update screen, app opening twice, pairs stuck on Waiting",
+        "The app now stays in portrait"
       ]
     },
     {
