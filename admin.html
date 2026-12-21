@@ -62,6 +62,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:38px!important;back
 .row.crit{--a:var(--amber)}.row.norm{--a:var(--blue)}.ic{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--a);background:color-mix(in srgb,var(--a) 18%,transparent)}
 .pill{flex:none;background:#f6c177;color:#3a2a17;font-weight:600;font-size:12.5px;border-radius:99px;padding:5px 11px}.rest{color:var(--blue);font-weight:600;text-align:center;padding:10px 0}
 .btns{display:flex;gap:10px;margin:6px 0 10px}.btns span{flex:1;text-align:center;border-radius:99px;padding:9px;font-weight:600;font-size:13.5px;border:1px solid var(--line);color:var(--sub)}.btns .yes{background:var(--a);color:var(--bg);border-color:transparent}
+.wn{margin-top:10px;border-radius:16px;padding:14px 16px;background:rgba(143,182,255,.12);border:1px solid rgba(143,182,255,.45)}.wn h3{margin:10px 0 2px;font-size:20px}.wn ul{margin:8px 0 6px;padding-left:18px;color:var(--sub);font-size:14px}.wn .wnguide{color:var(--blue);font-weight:600;font-size:14px;margin-top:4px}.wnpill{display:inline-block;font-size:12px;font-weight:600;color:var(--blue);background:rgba(143,182,255,.18);border-radius:99px;padding:3px 10px}
 .upd{margin-top:10px;border-radius:17px;padding:1.5px;background:linear-gradient(90deg,#8FB6FF,#FFB27A)}.upd>div{background:var(--card);border-radius:16px;padding:14px 16px}.upd ul{margin:6px 0 10px;padding-left:18px;color:var(--sub);font-size:14px}.upd .more{color:var(--blue);font-weight:600;font-size:14px;margin:-2px 0 10px}.upd .yes{background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220}
 .spin{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
 /* sign-in */
@@ -134,7 +135,12 @@ body.ed #list,body.ed header{display:none}body.ed #edit{display:block;padding-to
 <div class="hint">For 0.1.155, the code is 155. It must match the bundle on Play.</div>
 <label class="field"><span>Notes, one per line</span><textarea id="relNotes" maxlength="800" style="min-height:120px" placeholder="Smoother animations"></textarea></label>
 <div class="hint">The update card shows the first three, then a Show more button. What's new shows them all.</div>
+<label class="field"><span>Headline for What's new (optional)</span><input id="relTitle" maxlength="40" placeholder="Restore, smarter"></label>
+<label class="field"><span>One line under it (optional)</span><input id="relSummary" maxlength="140" placeholder="Sign in to all your clouds before restoring."></label>
+<label class="field"><span>Guide to open (optional)</span><select id="relGuide"><option value="">No guide</option><option>Getting started</option><option>Cloud accounts</option><option>Adding a cloud folder</option><option>Sync directions</option><option>Syncing by hand</option><option>Preview sync</option><option>Background sync</option><option>Keep sync running</option><option>Changes in the cloud</option><option>Leaving things out or pausing</option><option>When files are deleted</option><option>Conflicts</option><option>Renamed and moved folders</option><option>Free up space</option><option>Recover your setup</option><option>Theme and colours</option><option>Free and Pro</option><option>If something looks wrong</option></select></label>
+<div class="hint">Shown at the top of What's new in Settings for this version. Leave them empty for a plain list of notes.</div>
 <div class="pv"><h3>Update card on Home</h3><div id="relCard" aria-hidden="true"></div></div>
+<div class="pv"><h3>What's new in Settings</h3><div id="relNew" aria-hidden="true"></div></div>
 <div class="note err" id="relNote" role="status"></div><div class="go"><button class="primary" id="relSave">Save release</button></div></div>
 <div id="pauseForm"><div class="between"><h2 id="pauseHead">New pause</h2><button class="link" id="pauseCancel">Cancel</button></div>
 <label class="field"><span>What to pause</span><select id="pCloud"><option value="">All syncing</option><option value="dropbox">Dropbox</option><option value="googledrive">Google Drive</option><option value="onedrive">OneDrive</option></select></label>
@@ -237,7 +243,7 @@ function render(){
     [...selected].forEach(id=>{if(!current.messages.some(x=>x.id===id))selected.delete(id)});
     const row=x=>`<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><div class="st">${msgState(x)}</div></div>`;
     $("live").innerHTML=current.messages.map(x=>selecting?`<label class="card"><input type="checkbox" data-pick="${esc(x.id)}" ${selected.has(x.id)?"checked":""}>${row(x)}</label>`:`<div class="card">${row(x)}${more(x.id,x.title)}</div>`).join("")+leftovers("messages","id").map(x=>gone(x.title)).join("")||'<div class="empty">No messages. Users see nothing extra on Home.</div>';
-    $("relList").innerHTML=[...current.releases].sort((a,b)=>b.code-a.code).map(x=>`<div class="card"><div><h3>${esc(relTitle(x))}</h3><ul>${(x.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="st">${!site?"Saved":onSite("releases","code",x)?'<b class="b-live">Live</b>':'<b class="b-pub">Publishing</b>'}</div></div>${more(x.code,relTitle(x))}</div>`).join("")+leftovers("releases","code").map(x=>gone(relTitle(x))).join("")||'<div class="empty">No release notes yet.</div>';
+    $("relList").innerHTML=[...current.releases].sort((a,b)=>b.code-a.code).map(x=>`<div class="card"><div><h3>${esc(relTitle(x))}${x.title?` · ${esc(x.title)}`:""}</h3><ul>${(x.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="st">${!site?"Saved":onSite("releases","code",x)?'<b class="b-live">Live</b>':'<b class="b-pub">Publishing</b>'}</div></div>${more(x.code,relTitle(x))}</div>`).join("")+leftovers("releases","code").map(x=>gone(relTitle(x))).join("")||'<div class="empty">No release notes yet.</div>';
     $("pauseList").innerHTML=current.pauses.map(x=>`<div class="card"><div><h3>${esc(pauseTitle(x))}</h3><p>${esc(x.reason||"No reason given")}</p><div class="st">${pauseState(x)}</div></div>${more(x.id,pauseTitle(x))}</div>`).join("")+leftovers("pauses","id").map(x=>gone(pauseTitle(x))).join("")||'<div class="empty">Nothing is paused. Everyone is syncing.</div>';
     const f=force();$("force").hidden=f===null;
     if(f!==null){$("force").innerHTML=`<h3>Forcing ${esc(relName(f))}</h3><p class="sub">Everyone on an older version has to update before they can use the app.${site&&site.forceUpdateBelow!==f?" Publishing…":""}</p><button class="link red">Stop forcing</button>`;$("force").querySelector("button").onclick=()=>setForce(null)}
@@ -433,7 +439,10 @@ function week(){
 $("track").onclick=e=>{const b=e.target.closest(".bar");if(!b)return;b.dataset.bar?editMsg(b.dataset.bar):openForm()};
 
 /* Releases: the update card and What's new read them by version code. */
-function relDraft(){const c=$("relCode").value.trim();return {code:/^\d+$/.test(c)?+c:null,name:$("relName").value.trim(),notes:$("relNotes").value.split("\n").map(x=>x.trim().replace(/^[-•]\s*/,"")).filter(Boolean)}}
+function relDraft(){const c=$("relCode").value.trim(),r={code:/^\d+$/.test(c)?+c:null,name:$("relName").value.trim(),notes:$("relNotes").value.split("\n").map(x=>x.trim().replace(/^[-•]\s*/,"")).filter(Boolean)};
+  // Optional, for What's new (app 0.1.163 and later); left out when empty, so older entries stay as they were.
+  const t=$("relTitle").value.trim(),m=$("relSummary").value.trim().replace(/\s+/g," "),g=$("relGuide").value;
+  if(t)r.title=t;if(m)r.summary=m;if(g)r.guide=g;return r}
 function relProblem(x,list,old){
   if(!x.code)return "The version code is a whole number, like 152.";
   if(!x.name)return "Add the version name, like 0.1.155.";
@@ -449,14 +458,15 @@ function relUpdate(){
   // As Home's card in 0.1.155 and later: three notes, then Show more; a fourth on its own just shows.
   const few=x.notes.length<=4?4:3;
   $("relCard").innerHTML=`<div class="upd"><div><h3>Syncerely ${esc(x.name||"0.1.155")} is ready</h3><div class="sub">From Google Play</div><ul>${(x.notes.length?x.notes.slice(0,few):["Your notes"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>${x.notes.length>few?`<div class="more">Show more</div>`:""}<div class="btns" style="margin-bottom:0"><span>Not now</span><span class="yes">Update</span></div></div></div>`;
+  $("relNew").innerHTML=`<div class="wn"><span class="wnpill">You have this · ${esc(x.name||"0.1.163")}</span>${x.title?`<h3>${esc(x.title)}</h3>`:""}${x.summary?`<p class="sub">${esc(x.summary)}</p>`:""}<ul>${(x.notes.length?x.notes:["Your notes"]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul>${x.guide?`<div class="wnguide">Open the guide: ${esc(x.guide)} ›</div>`:""}</div>`;
 }
-function relClear(){editingRel=null;["relCode","relName","relNotes"].forEach(id=>$(id).value="");relUpdate()}
-["relCode","relName","relNotes"].forEach(id=>$(id).oninput=relUpdate);
+function relClear(){editingRel=null;["relCode","relName","relNotes","relTitle","relSummary","relGuide"].forEach(id=>$(id).value="");relUpdate()}
+["relCode","relName","relNotes","relTitle","relSummary","relGuide"].forEach(id=>$(id).oninput=relUpdate);
 $("relCancel").onclick=()=>{relClear();closeForm()};
 function editRel(code){
   const x=current.releases.find(y=>y.code===code);if(!x)return;
   if(editingRel===null&&$("relNotes").value.trim()&&!confirm("Discard the release you're writing?"))return;
-  editingRel=code;$("relCode").value=x.code;$("relName").value=x.name;$("relNotes").value=(x.notes||[]).join("\n");
+  editingRel=code;$("relCode").value=x.code;$("relName").value=x.name;$("relNotes").value=(x.notes||[]).join("\n");$("relTitle").value=x.title||"";$("relSummary").value=x.summary||"";$("relGuide").value=x.guide||"";
   relUpdate();openForm();if(!small.matches)$("relNotes").focus();
 }
 async function removeRel(code){
