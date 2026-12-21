@@ -15,18 +15,16 @@
       "summary": "Folder cards on Home, stats you can swipe, and a Settings page with search and room for your clouds.",
       "guide": "Cloud accounts",
       "notes": [
-        "Home shows one card per folder, with a row for each cloud",
-        "Swipe the status card for more stats, from today to all time",
-        "Settings has search, groups, and its own Cloud accounts and Permissions pages",
-        "What's new now lives in Settings",
-        "A new navigation bar you can hold and drag, or keep it simple in Appearance",
-        "Sync just one cloud's folders from Cloud accounts",
-        "Search on Pairs and Guides, and more ways to sort your pairs",
-        "Tap a folder on Home to see it on Pairs, already filtered",
-        "One warning per folder, naming every cloud",
-        "The notification shows each step with a percentage",
-        "Fixed being stuck on the update screen, and the app opening twice after an update",
-        "Fixed pairs saying Waiting after a sync"
+        "Home: folder cards and swipeable stats",
+        "Navigation bar: hold and drag between tabs",
+        "Pairs: search, sorting and clearer cards",
+        "Settings: search, groups, Cloud accounts and Permissions pages",
+        "Syncing: Sync now for each cloud, and step-by-step notifications",
+        "Activity: smoother filters",
+        "Guides: search, and Try it opens the right page",
+        "Adding cloud folders: 3 clear steps",
+        "Look and feel: smoother sheets, menus and fades",
+        "Fixed: stuck update screen, app opening twice, pairs stuck on Waiting"
       ]
     },
     {
