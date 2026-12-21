@@ -9,6 +9,25 @@
   ],
   "releases": [
     {
+      "code": 164,
+      "name": "0.1.164",
+      "title": "A fresh look",
+      "summary": "Folder cards on Home, stats you can swipe, and a Settings page with search and room for your clouds.",
+      "guide": "Cloud accounts",
+      "notes": [
+        "Home shows one card per folder, with a row for each cloud",
+        "Swipe the status card for more stats, from today to all time",
+        "Settings has search, groups, and its own Cloud accounts and Permissions pages",
+        "What's new now lives in Settings",
+        "A new tab bar you can hold and drag",
+        "Search on Pairs and Guides, and more ways to sort your pairs",
+        "One warning per folder, naming every cloud",
+        "The notification shows each step with a percentage",
+        "Fixed being stuck on the update screen, and the app opening twice after an update",
+        "Fixed pairs saying Waiting after a sync"
+      ]
+    },
+    {
       "code": 163,
       "name": "0.1.163",
       "title": "Restore, smarter",
