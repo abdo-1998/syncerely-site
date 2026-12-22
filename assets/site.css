@@ -574,3 +574,24 @@ html.nav-over,html.nav-over *{cursor:default!important}
 /* The screenshot strip fades out at its sides instead of cutting off hard (2026-12-21). */
 .shots{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
 @media (max-width:600px){.shots{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}}
+/* The banner's colours drift like the app's status card during a sync (2026-12-22): two soft blobs, the
+   same paths (HeroCard in HomeScreen.kt), slower and a little stronger since the banner is far bigger than the card.
+   Plain gradients that only move, so nothing is blurred or repainted while scrolling. */
+.hero .glow{inset:0;width:auto;height:auto;border-radius:0;background:none;filter:none;opacity:1;will-change:translate,transform}
+.hero .glow::before{content:"";position:absolute;left:50%;top:50%;width:max(84vw,820px);aspect-ratio:1;translate:-50% -50%;border-radius:50%}
+.hero .g1::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--blue) 36%,transparent),color-mix(in srgb,var(--blue) 12%,transparent) 50%,transparent)}
+.hero .g2::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--orange) 30%,transparent),color-mix(in srgb,var(--orange) 10%,transparent) 50%,transparent)}
+.hero .g1{translate:-25% 0;transform:translateY(-20%);animation:g1x 8s cubic-bezier(.37,0,.63,1) -4s infinite alternate,g1y 4s cubic-bezier(.37,0,.63,1) infinite alternate}
+.hero .g2{translate:25% 0;transform:translateY(20%);animation:g2x 8s cubic-bezier(.37,0,.63,1) -4s infinite alternate,g2y 8s cubic-bezier(.37,0,.63,1) infinite alternate}
+@keyframes g1x{from{translate:-45% 0}to{translate:-5% 0}}
+@keyframes g1y{from{transform:translateY(5%)}to{transform:translateY(-45%)}}
+@keyframes g2x{from{translate:45% 0}to{translate:5% 0}}
+@keyframes g2y{from{transform:translateY(-5%)}to{transform:translateY(45%)}}
+.hero.away,.hero.away *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.hero .glow{animation:none}}
+/* On touch screens nothing on the banner blurs what's behind it: the phone moves under it all the time. */
+@media (hover:none){
+  .phone-wrap .float,.phone-wrap .ticker{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero .cc{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .device .shine{mix-blend-mode:normal}
+}

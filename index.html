@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Keep phone folders in sync with your own Dropbox, OneDrive and Google Drive, both ways. Built never to lose a photo.">
 <meta name="twitter:image" content="https://syncerely.app/assets/img/og.jpg">
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=55"><script src="assets/site.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=56"><script src="assets/site.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav top">
@@ -298,7 +298,8 @@ r.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')hold()},
 var tx=0,ty=0;r.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 r.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-tx)>Math.abs(e.touches[0].clientY-ty))hold()},{passive:true});
 // Its own exact position: on a 120 Hz screen a frame's step is under a pixel, and the browser rounds scrollLeft back down.
-function step(t){var dt=last?Math.min(t-last,50):16;last=t;var max=r.scrollWidth-r.clientWidth;
+var seen=true,moving=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen&&!moving){moving=true;last=0;requestAnimationFrame(step)}}).observe(r);
+function step(t){if(!seen){moving=false;return}var dt=last?Math.min(t-last,50):16;last=t;var max=r.scrollWidth-r.clientWidth;
 if(max>0&&t>pause){if(pos<0||Math.abs(r.scrollLeft-pos)>2)pos=r.scrollLeft;pos=Math.max(0,Math.min(max,pos+dir*dt*0.03));r.scrollLeft=pos;
 if(pos>=max-1){dir=-1;pause=t+1500}else if(pos<=0){dir=1;pause=t+1500}}
 requestAnimationFrame(step)}requestAnimationFrame(step)})();
@@ -312,26 +313,34 @@ r.addEventListener('pointermove',function(e){if(!down)return;moved=Math.abs(e.cl
 </script>
 <script>
 (function(){
-var art=document.getElementById('heroArt'),cv=document.getElementById('fx'),ph=art.querySelector('.tilt3d'),btn=document.getElementById('phoneBtn'),ver=document.getElementById('ver'),cards=[].slice.call(art.querySelectorAll('.cc'));
+var hero=document.querySelector('.hero'),tilting=false,art=document.getElementById('heroArt'),cv=document.getElementById('fx'),ph=art.querySelector('.tilt3d'),btn=document.getElementById('phoneBtn'),ver=document.getElementById('ver'),cards=[].slice.call(art.querySelectorAll('.cc'));
 var lines=[];var still=matchMedia('(prefers-reduced-motion: reduce)').matches,ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W,H,parts=[],count=128,cols=['#8FB6FF','#FFB27A','#F7E6DF'];
 function size(){var r=art.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-size();addEventListener('resize',size);
+var P0=null,T0=[];function measure(){size();P0=pt(btn);T0=cards.map(pt)}
 function pt(el){var a=art.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2,w:b.width,h:b.height}}
-function spawn(n,burst){var p=pt(ph);for(var k=0;k<n;k++){var c=Math.random()*3|0,t=pt(cards[c]);var L=lines[c];if(!L)continue;var rev=!burst&&Math.random()<.45;parts.push({sx:L.sx,sy:L.sy,tx:L.tx,ty:L.ty,c:c,t:0,sp:(burst?.012:.008)+Math.random()*.008,s:5+Math.random()*3,col:rev?'#8FB6FF':cols[Math.random()*3|0],L:L,d:burst?k*18:0,rev:rev})}}
+function spawn(n,burst){for(var k=0;k<n;k++){var c=Math.random()*3|0;var L=lines[c];if(!L)continue;var rev=!burst&&Math.random()<.45;parts.push({sx:L.sx,sy:L.sy,tx:L.tx,ty:L.ty,c:c,t:0,sp:(burst?.012:.008)+Math.random()*.008,s:5+Math.random()*3,col:rev?'#8FB6FF':cols[Math.random()*3|0],L:L,d:burst?k*18:0,rev:rev})}}
+// The dots' glow is drawn once per colour and stamped: a live shadow on every dot, every frame, made phones stutter (2026-12-22).
+var stamps={};function stamp(col){if(stamps[col])return stamps[col];var c=document.createElement('canvas');c.width=c.height=96;var x=c.getContext('2d');x.shadowBlur=32;x.shadowColor=x.fillStyle=col;x.beginPath();x.roundRect?x.roundRect(32,32,32,32,9.6):x.rect(32,32,32,32);x.fill();return stamps[col]=c}
+measure();if('ResizeObserver' in window){var ro=new ResizeObserver(measure);ro.observe(art);cards.forEach(function(c){ro.observe(c)})}else addEventListener('resize',measure);
 var hitAt=[0,0,0];function land(c){var em=cards[c].querySelector('em');var n=+em.dataset.n+1;em.dataset.n=n;em.textContent=n.toLocaleString('en-GB');var now=performance.now();if(now-hitAt[c]>700){hitAt[c]=now;cards[c].classList.remove('hit');void cards[c].offsetWidth;cards[c].classList.add('hit')}count++;ver.textContent=count}
-function frame(){ctx.clearRect(0,0,W,H);var P=pt(ph);for(var c=0;c<3;c++){var T=pt(cards[c]),narrow=innerWidth<=600,sx,sy,tx2,ty2,cx,cy;if(narrow){sx=P.x+(c-1)*P.w*.3;sy=P.y+P.h/2+2;tx2=T.x;ty2=T.y-T.h/2}else{sx=P.x+P.w/2+2;sy=P.y+(c-1)*22;tx2=T.x-T.w/2;ty2=T.y}var a1x,a1y,a2x,a2y;if(narrow){var dv=(ty2-sy)*.55;a1x=sx;a1y=sy+dv;a2x=tx2;a2y=ty2-dv}else{var dh=(tx2-sx)*.55;a1x=sx+dh;a1y=sy;a2x=tx2-dh;a2y=ty2}var g=narrow?ctx.createLinearGradient(0,sy,0,ty2):ctx.createLinearGradient(sx,0,tx2,0);g.addColorStop(0,'rgba(143,182,255,0)');g.addColorStop(.5,'rgba(143,182,255,.35)');g.addColorStop(1,'rgba(255,178,122,.5)');ctx.strokeStyle=g;ctx.lineWidth=1.2;ctx.shadowBlur=0;ctx.beginPath();ctx.moveTo(sx,sy);ctx.bezierCurveTo(a1x,a1y,a2x,a2y,tx2,ty2);ctx.stroke();lines[c]={sx:sx,sy:sy,a1x:a1x,a1y:a1y,a2x:a2x,a2y:a2y,tx:tx2,ty:ty2}}for(var i=parts.length-1;i>=0;i--){var q=parts[i];if(q.d>0){q.d--;continue}q.t+=q.sp;var t=q.t,u=1-t;if(t>=1){if(!q.rev)land(q.c);parts.splice(i,1);continue}if(q.rev){t=1-t;u=1-t}
-var L=q.L,x=u*u*u*L.sx+3*u*u*t*L.a1x+3*u*t*t*L.a2x+t*t*t*L.tx,y=u*u*u*L.sy+3*u*u*t*L.a1y+3*u*t*t*L.a2y+t*t*t*L.ty;ctx.globalAlpha=Math.min(1,t*4,(1-t)*5);ctx.shadowBlur=16;ctx.shadowColor=q.col;ctx.fillStyle=q.col;var s=q.s*(.6+t*.6);ctx.beginPath();ctx.roundRect?ctx.roundRect(x-s/2,y-s/2,s,s,s*.3):ctx.rect(x-s/2,y-s/2,s,s);ctx.fill()}
-ctx.globalAlpha=1;if(visible)requestAnimationFrame(frame);else running=false}var onScreen=true,visible=true,running=true;function look(){visible=onScreen&&!document.hidden;if(visible&&!running&&!still){running=true;requestAnimationFrame(frame)}}
-new IntersectionObserver(function(e){onScreen=e[e.length-1].isIntersecting;look()}).observe(art);document.addEventListener('visibilitychange',look);
+function frame(){ctx.clearRect(0,0,W,H);var P=P0;for(var c=0;c<3;c++){var T=T0[c],narrow=innerWidth<=600,sx,sy,tx2,ty2,cx,cy;if(narrow){sx=P.x+(c-1)*P.w*.3;sy=P.y+P.h/2+2;tx2=T.x;ty2=T.y-T.h/2}else{sx=P.x+P.w/2+2;sy=P.y+(c-1)*22;tx2=T.x-T.w/2;ty2=T.y}var a1x,a1y,a2x,a2y;if(narrow){var dv=(ty2-sy)*.55;a1x=sx;a1y=sy+dv;a2x=tx2;a2y=ty2-dv}else{var dh=(tx2-sx)*.55;a1x=sx+dh;a1y=sy;a2x=tx2-dh;a2y=ty2}var g=narrow?ctx.createLinearGradient(0,sy,0,ty2):ctx.createLinearGradient(sx,0,tx2,0);g.addColorStop(0,'rgba(143,182,255,0)');g.addColorStop(.5,'rgba(143,182,255,.35)');g.addColorStop(1,'rgba(255,178,122,.5)');ctx.strokeStyle=g;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(sx,sy);ctx.bezierCurveTo(a1x,a1y,a2x,a2y,tx2,ty2);ctx.stroke();lines[c]={sx:sx,sy:sy,a1x:a1x,a1y:a1y,a2x:a2x,a2y:a2y,tx:tx2,ty:ty2}}for(var i=parts.length-1;i>=0;i--){var q=parts[i];if(q.d>0){q.d--;continue}q.t+=q.sp;var t=q.t,u=1-t;if(t>=1){if(!q.rev)land(q.c);parts.splice(i,1);continue}if(q.rev){t=1-t;u=1-t}
+var L=q.L,x=u*u*u*L.sx+3*u*u*t*L.a1x+3*u*t*t*L.a2x+t*t*t*L.tx,y=u*u*u*L.sy+3*u*u*t*L.a1y+3*u*t*t*L.a2y+t*t*t*L.ty;ctx.globalAlpha=Math.min(1,t*4,(1-t)*5);var s=q.s*(.6+t*.6)*3;ctx.drawImage(stamp(q.col),x-s/2,y-s/2,s,s)}
+ctx.globalAlpha=1;if(visible)requestAnimationFrame(frame);else running=false}var onScreen=true,visible=true,running=true;function look(){visible=onScreen&&!document.hidden;hero.classList.toggle('away',!visible);if(visible&&!running&&!still){running=true;requestAnimationFrame(frame)}if(visible&&!tilting&&!still){tilting=true;requestAnimationFrame(tilt)}}
+new IntersectionObserver(function(e){onScreen=e[e.length-1].isIntersecting;look()}).observe(hero);document.addEventListener('visibilitychange',look);
 // No new dots while the banner is off screen: the drawing stops there, so they piled up and all set off at once on the way back.
 if(!still){requestAnimationFrame(frame);setInterval(function(){if(visible&&parts.length<140)spawn(1)},500)}
 
 btn.addEventListener('click',function(){if(ph.animate&&!still){if(btn._a)btn._a.cancel();btn._a=ph.animate([{scale:'1'},{scale:'.95',offset:.3},{scale:'1.015',offset:.7},{scale:'1'}],{duration:450,easing:'ease-out'})}if(still){count+=12;ver.textContent=count;return}if(parts.length<140)spawn(18,true);if(navigator.vibrate)navigator.vibrate(12)});
-var rx=4,ry=-10,tx=4,ty=-10,touch=matchMedia('(hover:none)').matches,t0=performance.now();function tilt(){rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;if(touch&&!dragging){var k=(performance.now()-t0)/1000;tx=4+Math.sin(k*.7)*3;ty=-10+Math.sin(k*.5)*6}ph.style.transform='perspective(1600px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ(1deg)';ph.style.setProperty('--gx',(50+ry*2.5)+'%');requestAnimationFrame(tilt)}
-if(!still){tilt();
+var rx=4,ry=-10,tx=4,ty=-10,touch=matchMedia('(hover:none)').matches,t0=performance.now();function tilt(){rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;if(touch&&!dragging){var k=(performance.now()-t0)/1000;tx=4+Math.sin(k*.7)*3;ty=-10+Math.sin(k*.5)*6}ph.style.transform='perspective(1600px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ(1deg)';if(!touch)ph.style.setProperty('--gx',(50+ry*2.5)+'%');if(visible)requestAnimationFrame(tilt);else tilting=false}
+if(!still){tilting=true;tilt();
 document.querySelector('.hero').addEventListener('pointermove',function(e){var r=art.getBoundingClientRect(),cl=function(v){return Math.max(-.5,Math.min(.5,v))},nx=cl((e.clientX-r.left)/r.width-.5),ny=cl((e.clientY-r.top)/r.height-.5);if(e.pointerType!=='mouse')return;ty=-8+nx*12;tx=3-ny*8;var h=document.querySelector('.hero');h.style.setProperty('--mx',e.clientX+'px');h.style.setProperty('--my',(e.clientY-h.getBoundingClientRect().top)+'px')});
 document.querySelector('.hero').addEventListener('pointerleave',function(){tx=4;ty=-10});
-var dragging=false,dx0=0,dy0=0;btn.addEventListener('touchstart',function(e){dragging=true;dx0=e.touches[0].clientX;dy0=e.touches[0].clientY},{passive:true});btn.addEventListener('touchmove',function(e){if(!dragging)return;ty=-10+Math.max(-16,Math.min(16,(e.touches[0].clientX-dx0)*.15));tx=4-Math.max(-10,Math.min(10,(e.touches[0].clientY-dy0)*.1))},{passive:true});btn.addEventListener('touchend',function(){dragging=false});
+// Only a sideways drag turns the phone; an up or down one is the page scrolling. The browser then takes
+// the touch over with touchcancel, not touchend, which left the phone stuck mid-tilt.
+var dragging=false,dx0=0,dy0=0;function letGo(){dragging=false}
+btn.addEventListener('touchstart',function(e){dx0=e.touches[0].clientX;dy0=e.touches[0].clientY},{passive:true});
+btn.addEventListener('touchmove',function(e){var dx=e.touches[0].clientX-dx0,dy=e.touches[0].clientY-dy0;if(!dragging&&Math.abs(dx)<=Math.abs(dy))return;dragging=true;ty=-10+Math.max(-16,Math.min(16,dx*.15));tx=4},{passive:true});
+btn.addEventListener('touchend',letGo);btn.addEventListener('touchcancel',letGo);
 }
 })();
 </script>
