@@ -1,13 +1,43 @@
 {
   "forceUpdateBelow": 163,
-  "messages": [
-    {
-      "id": "2026-12-05-thanks-for-testing-my-app-3-07bp",
-      "title": "Thanks for testing my app <3",
-      "text": "- Abdo the dev"
-    }
-  ],
+  "messages": [],
   "releases": [
+    {
+      "code": 165,
+      "name": "0.1.165",
+      "title": "Clearer and smoother",
+      "summary": "An easier to read light mode, a livelier nav bar, and quicker answers when you add or sign in to a cloud.",
+      "notes": [
+        "Light mode: clearer cards, text and notes",
+        "Nav bar: tab colors follow the bubble, with a glassier lens you can turn off",
+        "Pairs: a cloud you add shows right away, and new pairs and sign-ins no longer wait",
+        "Home: new files show their folders and clouds at once",
+        "Cloud accounts: smoother signing in and out",
+        "Bring back shows sooner after setting up a new phone",
+        "One message at a time, not a stack",
+        "Fixes: flickering behind the nav bar, extra placeholders in Settings, wrong permission count"
+      ]
+    },
+    {
+      "code": 164,
+      "name": "0.1.164",
+      "title": "A fresh look",
+      "summary": "Folder cards on Home, stats you can swipe, and a Settings page with search and room for your clouds.",
+      "guide": "Cloud accounts",
+      "notes": [
+        "Home: Improved folder cards and swipeable stats",
+        "Fresh new nav bar",
+        "Pairs: search, sorting, and clearer cards",
+        "New settings pages (What's new, Cloud accounts, & Permissions)",
+        "Improved search bars",
+        "Improved notifications",
+        "General UI smoothness and stability improvements",
+        "Adding cloud folders is now 3 clear steps",
+        "Look and feel: smoother sheets, menus, fades, and settings in Appearance",
+        "Fixes: stuck update screen, app opening twice, pairs stuck on Waiting",
+        "The app now stays in portrait"
+      ]
+    },
     {
       "code": 163,
       "name": "0.1.163",
