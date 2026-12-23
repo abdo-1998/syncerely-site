@@ -3,6 +3,20 @@
   "messages": [],
   "releases": [
     {
+      "code": 169,
+      "name": "1.0.169",
+      "title": "Clearer at every step",
+      "summary": "Deletions and conflicts tell you how they're going, and scrolling is smoother.",
+      "guide": "Conflicts",
+      "notes": [
+        "Reviewing deletions: see where files go, how many are done, and when it's finished",
+        "Resolving a conflict ends on a page that says when both sides are in sync",
+        "Signed out of a cloud? Sign in again right from Home",
+        "Smoother scrolling, and less work for your battery while nothing moves",
+        "Fixes: an emptied folder now says so, and messages no longer vanish when a sheet closes"
+      ]
+    },
+    {
       "code": 168,
       "name": "1.0.168",
       "title": "Smoother from the first tap",
