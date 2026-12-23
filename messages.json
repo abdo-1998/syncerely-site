@@ -3,6 +3,21 @@
   "messages": [],
   "releases": [
     {
+      "code": 168,
+      "name": "1.0.168",
+      "title": "Smoother from the first tap",
+      "summary": "A quicker opening, small tips that point at the right thing, and a clearer Welcome back.",
+      "guide": "Recover your setup",
+      "notes": [
+        "The app opens more smoothly, and faster on Pro",
+        "Tips are small bubbles that point at what they're about, one at a time",
+        "Welcome back: each cloud with its folders and its own Sign in",
+        "The folder picker opens with your photos already there",
+        "Updates show steady progress as they download",
+        "Fixes: messages no longer cover the buttons, and the search bar no longer jumps up when you type elsewhere"
+      ]
+    },
+    {
       "code": 167,
       "name": "0.1.167",
       "title": "Pairs, made easier",
