@@ -3,6 +3,24 @@
   "messages": [],
   "releases": [
     {
+      "code": 167,
+      "name": "0.1.167",
+      "title": "Pairs, made easier",
+      "summary": "Slimmer pair cards, a sheet for every cloud and folder, and one folder picker with photos.",
+      "guide": "Adding a cloud folder",
+      "notes": [
+        "Pairs: slimmer cards, and a sheet for each cloud or folder when you tap its line",
+        "Press and hold a card for Sync, Pause and more",
+        "Free up space right from a cloud's card",
+        "One folder picker for your phone and clouds, with photos",
+        "Add several cloud folders at once",
+        "Tap a Pro feature to see what it does first",
+        "Nav bar: a soft rainbow at the edge of the lens, on Android 13 and newer",
+        "Calmer buttons, and a shorter plan card in Settings",
+        "Fixes: a crash the first time you open the app, and cloud sizes that never loaded"
+      ]
+    },
+    {
       "code": 166,
       "name": "0.1.166",
       "title": "Simpler pairs, clearer settings",
