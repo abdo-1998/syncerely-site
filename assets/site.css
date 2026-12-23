@@ -570,9 +570,11 @@ html.nav-over,html.nav-over *{cursor:default!important}
 /* The question and its + button centred on each other, on one line or two (2026-12-12; the button sat 4px low). */
 #faq summary{align-items:center;line-height:1.35}
 #faq summary::after{margin-top:0}
-/* The screenshot strip fades out at its sides instead of cutting off hard (2026-12-21). */
-.shots{-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 64px),transparent)}
-@media (max-width:600px){.shots{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}}
+/* The screenshot strip fades out at its sides instead of cutting off hard (2026-12-21). The fade sits in the
+   page's margins, outside the column, so it never covers a screenshot at either end (2026-12-23). */
+.shots{--fade:20px;margin-inline:calc(-1*var(--fade));padding-inline:var(--fade);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent)}
+@media (max-width:600px){.shots{--fade:16px}}
+@media (min-width:1290px){.shots{--fade:64px}}
 /* The banner's colours drift like the app's status card during a sync (2026-12-22): two soft blobs, the
    same paths (HeroCard in HomeScreen.kt), slower and a little stronger since the banner is far bigger than the card.
    Plain gradients that only move, so nothing is blurred or repainted while scrolling. */
