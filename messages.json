@@ -3,6 +3,24 @@
   "messages": [],
   "releases": [
     {
+      "code": 166,
+      "name": "0.1.166",
+      "title": "Simpler pairs, clearer settings",
+      "summary": "Tidier pair cards, one warning per folder, and new pages for your plan, safety, privacy and clouds.",
+      "guide": "Cloud accounts",
+      "notes": [
+        "Pairs: simpler cards, with one line per cloud",
+        "One warning per folder, instead of several",
+        "Settings: new Cloud accounts, Safety, Privacy, Notifications and Manage plan",
+        "Conflicts: pick a version, then confirm",
+        "Welcome back: pick this phone or another one on one page",
+        "Add a cloud folder: see a folder's newest photos first",
+        "A lighter light mode, and buttons that float over the page",
+        "Smoother adding, pausing, unlinking and signing in",
+        "Fixes: a deleted phone folder no longer shows as missing in your clouds"
+      ]
+    },
+    {
       "code": 165,
       "name": "0.1.165",
       "title": "Clearer and smoother",
