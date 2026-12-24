@@ -3,6 +3,17 @@
   "messages": [],
   "releases": [
     {
+      "code": 172,
+      "name": "1.0.172",
+      "title": "Bring back just the files you want",
+      "summary": "Pick several files in Trash at once, then restore or delete them together.",
+      "notes": [
+        "Select several files in Trash, a whole day, or everything",
+        "Restore or delete them together",
+        "Hold a file to start picking"
+      ]
+    },
+    {
       "code": 171,
       "name": "1.0.171",
       "title": "Smoother, everywhere you tap",
