@@ -6,13 +6,11 @@
       "code": 171,
       "name": "1.0.171",
       "title": "Smoother, everywhere you tap",
-      "summary": "Cards open and close in one clean move, at one pace across the app.",
+      "summary": "Cards, pages and lists now move more smoothly, all across the app.",
       "notes": [
-        "Cards, warnings and notes open and close in one clean move",
-        "Small arrows turn together with what they open",
-        "Pages, buttons and progress bars all move at the same pace",
-        "Adding cloud folders: switch between clouds with no loading when you go back to one",
-        "Home stays where you scrolled when a check of your clouds ends",
+        "Smoother animations across the whole app",
+        "Adding folders from a cloud is quicker when you switch between clouds",
+        "Refreshing and scrolling on Home feel smoother",
         "Fix: files you bring back no longer show as new"
       ]
     },
