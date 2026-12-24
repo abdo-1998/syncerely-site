@@ -293,16 +293,20 @@ g.addEventListener('scroll',upd,{passive:true});upd()})();
 </script>
 <script>
 (function(){var r=document.querySelector('.shots');if(!r||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var dir=1,pause=0,last=0,pos=-1;function hold(){pause=performance.now()+1000}
+var dir=1,pause=0,last=0,pos=-1,held=false;function hold(){pause=performance.now()+1000}
+// Held down it stays put, however long; a second after letting go it moves again.
+function letGo(){if(held){held=false;hold()}}
 // Only a sideways scroll, swipe or drag pauses it: scrolling the page past it doesn't.
 r.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))hold()},{passive:true});
-r.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')hold()},{passive:true});
+r.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')held=true},{passive:true});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(t){r.addEventListener(t,function(e){if(e.pointerType==='mouse')letGo()})});
 var tx=0,ty=0;r.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-r.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-tx)>Math.abs(e.touches[0].clientY-ty))hold()},{passive:true});
+r.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-tx)>Math.abs(e.touches[0].clientY-ty))held=true},{passive:true});
+['touchend','touchcancel'].forEach(function(t){r.addEventListener(t,function(e){if(!e.touches.length)letGo()},{passive:true})});
 // Its own exact position: on a 120 Hz screen a frame's step is under a pixel, and the browser rounds scrollLeft back down.
 var seen=true,moving=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen&&!moving){moving=true;last=0;requestAnimationFrame(step)}}).observe(r);
 function step(t){if(!seen){moving=false;return}var dt=last?Math.min(t-last,50):16;last=t;var max=r.scrollWidth-r.clientWidth;
-if(max>0&&t>pause){if(pos<0||Math.abs(r.scrollLeft-pos)>2)pos=r.scrollLeft;pos=Math.max(0,Math.min(max,pos+dir*dt*0.03));r.scrollLeft=pos;
+if(max>0&&!held&&t>pause){if(pos<0||Math.abs(r.scrollLeft-pos)>2)pos=r.scrollLeft;pos=Math.max(0,Math.min(max,pos+dir*dt*0.03));r.scrollLeft=pos;
 if(pos>=max-1){dir=-1;pause=t+1500}else if(pos<=0){dir=1;pause=t+1500}}
 requestAnimationFrame(step)}requestAnimationFrame(step)})();
 </script>
