@@ -3,6 +3,22 @@
   "messages": [],
   "releases": [
     {
+      "code": 170,
+      "name": "1.0.170",
+      "title": "Guides that show you where to tap",
+      "summary": "Tap Try it on a guide and it walks you through the real screens.",
+      "guide": "Getting started",
+      "notes": [
+        "Try it on a guide points at each button in turn, on your own folders",
+        "Activity is easier to read: two short lines each, and a tap shows the details",
+        "Failed files say why, and what to do",
+        "Untick one cloud folder inside a ticked one, or tick another phone's whole Pictures",
+        "A clearer trash, and a livelier Pro card in Settings",
+        "A photo edited in the cloud comes down without All files access, when Syncerely saved it on the phone",
+        "Fixes: the keyboard closes with its sheet, unlinking is one smooth move, and searching on Free no longer asks you to choose a pair"
+      ]
+    },
+    {
       "code": 169,
       "name": "1.0.169",
       "title": "Clearer at every step",
