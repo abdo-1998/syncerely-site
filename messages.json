@@ -3,6 +3,18 @@
   "messages": [],
   "releases": [
     {
+      "code": 173,
+      "name": "1.0.173",
+      "title": "Swipe back, see where you're going",
+      "summary": "The page behind shows as you swipe back, and pages slide open the same way.",
+      "notes": [
+        "On Android 14 and newer, swiping back shows the page behind",
+        "Changes on your phone are orange and in your clouds blue, everywhere",
+        "A better fit on tablets and foldables",
+        "Easier setup and guides, and many small fixes"
+      ]
+    },
+    {
       "code": 172,
       "name": "1.0.172",
       "title": "Bring back just the files you want",
