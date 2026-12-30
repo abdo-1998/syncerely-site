@@ -620,12 +620,20 @@ html.nav-over,html.nav-over *{cursor:default!important}
 .tour .lede{margin-top:14px}.tour-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
 .tour-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600}
 .tour-links a span{color:var(--sub);font-weight:400;font-size:14px;display:block}.tour-links i{color:var(--sub);font-style:normal}
-.tour-art{display:flex;justify-content:center}.tour-shot{width:min(100%,300px);height:auto;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.tour-links a{position:relative;overflow:hidden;transition:border-color .35s,background .35s,box-shadow .35s}
+/* The tour that's playing: a blue to orange edge and a soft glow, with a line that fills as it plays. */
+.tour-links a.on{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(100deg,var(--btn1),var(--btn2)) border-box;box-shadow:0 10px 34px -14px var(--btn1),0 10px 34px -14px var(--btn2)}
+.tour-links a.on i{color:var(--text)}
+.tour-links a::after,.tour-now::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(100deg,var(--btn1),var(--btn2));transform:scaleX(var(--f,0));transform-origin:left;opacity:0;transition:opacity .35s}
+.tour-links a.on::after,.tour-now::after{opacity:1}
+.tour-now{display:none;position:relative;overflow:hidden;margin:0;padding:9px 18px;border-radius:99px;font-weight:600;font-size:15px;background:var(--card2);border:1px solid var(--line)}
+.tour-stack{display:grid;justify-items:center;width:100%}.tour-stack .tour-shot{grid-area:1/1;opacity:0;transition:opacity 0s .45s}.tour-stack .tour-shot.on{opacity:1;position:relative;z-index:1;transition:opacity .45s}
+.tour-art{display:flex;flex-direction:column;align-items:center;gap:14px}.tour-shot{width:min(100%,300px);height:auto;border-radius:28px;border:1px solid var(--line);box-shadow:var(--shadow)}
 .t-ban{display:flex;align-items:center;gap:22px;padding:22px 26px;margin:0 0 34px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(60% 140% at 0% 50%,color-mix(in srgb,var(--orange) 16%,transparent),transparent 70%),var(--card)}
 .t-ban h2{font-size:22px;margin:0 0 4px}.t-ban p{color:var(--sub);margin:0;max-width:60ch}.t-ban .btn{margin-left:auto;flex:none}
 .t-dot{width:58px;height:58px;border-radius:18px;flex:none;display:grid;place-items:center;border:3px solid var(--orange);box-shadow:0 0 0 5px color-mix(in srgb,var(--orange) 22%,transparent)}
 .t-dot svg{width:28px;height:28px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:900px){.tour-in{grid-template-columns:1fr;gap:40px}.t-ban{flex-wrap:wrap}.t-ban .btn{margin-left:0}}@media(max-width:600px){.tour{padding-block:80px 56px}.tour-links{grid-template-columns:1fr}}
+@media(max-width:900px){.tour-in{grid-template-columns:1fr;gap:40px}.tour-now{display:block}.t-ban{flex-wrap:wrap}.t-ban .btn{margin-left:0}}@media(max-width:600px){.tour{padding-block:80px 56px}.tour-links{grid-template-columns:1fr}}
 /* Safety's own card: fewer questions, for those who want none. */
 .calm{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:22px 26px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(60% 140% at 0% 50%,color-mix(in srgb,var(--green) 18%,transparent),transparent 70%),var(--card);color:var(--text);text-decoration:none}
 .calm:hover{border-color:color-mix(in srgb,var(--green) 45%,var(--line))}

@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="One beautiful app that keeps your phone's photos and folders in sync with your own Dropbox, OneDrive and Google Drive, both ways. Every copy checked.">
 <meta name="twitter:image" content="https://syncerely.app/assets/img/og.jpg?v=3">
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=66"><script src="assets/site.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=67"><script src="assets/site.js?v=1" defer></script>
 </head>
 <body>
 <header class="nav top">
@@ -190,9 +190,9 @@
 <section id="tours" class="wrap tour"><div class="tour-in"><div>
 <p class="kicker">Guided tours</p><h2>Let’s un-complicate things.</h2>
 <p class="lede">Some people read the manual. Others just start tapping. Our guides are made for both: tap Try it in the app and a bright ring leads the way on your own folders, or read them all right here.</p>
-<div class="tour-links"><a href="guides/getting-started.html"><div>Getting started<span>Your first folder, in a minute</span></div><i>&#8250;</i></a><a href="guides/sync-directions.html"><div>Sync directions<span>Two-way, to phone, or to cloud</span></div><i>&#8250;</i></a><a href="guides/when-files-are-deleted.html"><div>When files are deleted<span>The trash has your back</span></div><i>&#8250;</i></a><a href="guides/conflicts.html"><div>Conflicts<span>Both versions are kept</span></div><i>&#8250;</i></a></div>
+<div class="tour-links"><a href="guides/getting-started.html" data-tour="first-folder"><div>Getting started<span>Your first folder, in a minute</span></div><i>&#8250;</i></a><a href="guides/sync-directions.html" data-tour="sync-directions"><div>Sync directions<span>Two-way, to phone, or to cloud</span></div><i>&#8250;</i></a><a href="guides/when-files-are-deleted.html" data-tour="trash"><div>When files are deleted<span>The trash has your back</span></div><i>&#8250;</i></a><a href="guides/conflicts.html" data-tour="conflicts"><div>Conflicts<span>Both versions are kept</span></div><i>&#8250;</i></a></div>
 <a class="btn ghost" href="guides/">See all the guides</a></div>
-<div class="tour-art"><video class="tour-shot" id="tourClip" src="assets/video/guided-tour.mp4?v=1" poster="assets/video/guided-tour.jpg?v=1" width="720" height="1500" muted loop playsinline preload="none" aria-label="A guided tour on Pairs: a ring round the first folder, then its card opens and the ring moves to its direction"></video></div></div></section>
+<div class="tour-art"><p class="tour-now" aria-hidden="true"><span></span></p><div class="tour-stack"><video class="tour-shot on" data-tour="first-folder" src="assets/video/tour-first-folder.mp4?v=1" poster="assets/video/tour-first-folder.jpg?v=1" width="720" height="1500" muted playsinline preload="none" aria-label="A guided tour: New pair, a folder ticked, and Start syncing"></video><video class="tour-shot" data-tour="sync-directions" src="assets/video/tour-sync-directions.mp4?v=1" data-poster="assets/video/tour-sync-directions.jpg?v=1" width="720" height="1500" muted playsinline preload="none" aria-label="A guided tour: a folder's card opens and the ring moves to its direction"></video><video class="tour-shot" data-tour="trash" src="assets/video/tour-trash.mp4?v=1" data-poster="assets/video/tour-trash.jpg?v=1" width="720" height="1500" muted playsinline preload="none" aria-label="A guided tour: a deleted file in Trash, and the button that restores it"></video><video class="tour-shot" data-tour="conflicts" src="assets/video/tour-conflicts.mp4?v=1" data-poster="assets/video/tour-conflicts.jpg?v=1" width="720" height="1500" muted playsinline preload="none" aria-label="A guided tour: one of two versions picked and kept"></video></div></div></div></section>
 
 <section id="pro" class="sec pro-sec">
   <div class="wrap">
@@ -382,6 +382,37 @@ if(want){d.open=true;w.style.height=from+'px';w.style.opacity=getComputedStyle(w
 else{w.style.height=from+'px';requestAnimationFrame(function(){if(want)return;w.style.height='0px';w.style.opacity='0'});t=setTimeout(function(){if(!want){d.open=false;w.style.height='';w.style.opacity=''}},330)}})})})();
 </script>
 <script>(function(){var b=document.querySelector(".menu-btn"),n=document.querySelector(".nav");if(!b)return;function set(o){n.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(){set(!n.classList.contains("menu-open"))});n.querySelectorAll(".links a").forEach(function(a){a.addEventListener("click",function(){set(false)})})})();</script>
-<script>(function(){var v=document.getElementById('tourClip');if(!v||matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p)p.catch(function(){})}else v.pause()},{threshold:.35}).observe(v)})();</script>
+<script>
+/* The tours play one after another; the one playing is lit in the list, its line filling as it goes. */
+(function(){
+  var clips=[].slice.call(document.querySelectorAll('.tour-stack video')),links=[].slice.call(document.querySelectorAll('.tour-links a')),now=document.querySelector('.tour-now'),name=now&&now.firstChild;
+  if(!clips.length)return;
+  var at=0,seen=false,still=matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window),wait;
+  function go(){var p=clips[at].play();if(p)p.catch(function(){})}
+  function fill(){var v=clips[at],d=v.duration;var f=d?Math.min(1,v.currentTime/d):0;links[at].style.setProperty('--f',f);now.style.setProperty('--f',f);if(seen&&!v.paused)requestAnimationFrame(fill)}
+  function show(n){
+    var old=clips[at];at=n;
+    clips.forEach(function(v,i){v.classList.toggle('on',i===n)});
+    links.forEach(function(a,i){a.classList.toggle('on',i===n);a.style.setProperty('--f',0)});
+    name.textContent=links[n].querySelector('div').firstChild.textContent;now.style.setProperty('--f',0);
+    if(old!==clips[n])old.pause();
+    if(still)return;
+    if(clips[n].readyState)clips[n].currentTime=0;
+    if(seen)go();
+  }
+  clips.forEach(function(v,i){
+    v.addEventListener('ended',function(){if(i===at)show((at+1)%clips.length)});
+    v.addEventListener('playing',function(){if(i!==at)return;fill();clips[(at+1)%clips.length].preload='auto'});
+    /* One that won't load is passed over. */
+    v.addEventListener('error',function(){if(i===at&&seen)setTimeout(function(){if(i===at)show((at+1)%clips.length)},4000)});
+  });
+  if(matchMedia('(hover:hover)').matches)links.forEach(function(a,i){
+    a.addEventListener('mouseenter',function(){clearTimeout(wait);wait=setTimeout(function(){if(i!==at)show(i)},160)});
+    a.addEventListener('mouseleave',function(){clearTimeout(wait)});
+  });
+  show(0);
+  if(!still)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){clips.forEach(function(v){if(!v.poster)v.poster=v.getAttribute('data-poster')});go()}else clips[at].pause()},{threshold:.35}).observe(document.querySelector('.tour-stack'));
+})();
+</script>
 </body>
 </html>
