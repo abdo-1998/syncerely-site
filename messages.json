@@ -3,6 +3,19 @@
   "messages": [],
   "releases": [
     {
+      "code": 174,
+      "name": "1.0.174",
+      "title": "Every subfolder, its own way",
+      "summary": "Split a folder into separate pairs, and combine them again any time.",
+      "guide": "Split or combine folders",
+      "notes": [
+        "Split a folder so each subfolder syncs its own way, with Pro",
+        "Bring back carries on with the app closed",
+        "Folders you rename on your phone are followed again",
+        "A livelier Manage plan, smoother animations and many small fixes"
+      ]
+    },
+    {
       "code": 173,
       "name": "1.0.173",
       "title": "Swipe back, see where you're going",
