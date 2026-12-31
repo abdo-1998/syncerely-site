@@ -3,6 +3,19 @@
   "messages": [],
   "releases": [
     {
+      "code": 175,
+      "name": "1.0.175",
+      "title": "See your folders your way",
+      "summary": "See folders under the one they're in, and combine them from any card.",
+      "guide": "Split or combine folders",
+      "notes": [
+        "New By parent view: subfolders sit neatly under their main folder",
+        "Pause Bring back and pick up where you left off, with Pro",
+        "Speed and time left on Home while your files come back",
+        "Choose exactly which subfolders to combine, with Pro"
+      ]
+    },
+    {
       "code": 174,
       "name": "1.0.174",
       "title": "Every subfolder, its own way",
