@@ -4,10 +4,13 @@
     python3 blog/build.py            what goes live
     python3 blog/build.py --drafts   drafts too, to look at on this computer; never commit those pages
 
-Writes blog/index.html, one page per post, and blog/feed.xml. The menu, footer and styles come from the
+Writes blog/index.html, one page per post, blog/feed.xml, and blog/posts.json (which version of each post is up,
+for the admin page). The menu, footer and styles come from the
 site's own home page, so the blog always matches it. No packages needed.
 """
+import hashlib
 import html
+import json
 import re
 import sys
 from datetime import date, datetime, timezone
@@ -85,7 +88,8 @@ def body(markdown):
 
 def read(path):
     """One post: its lines between the two ---, then its text."""
-    m = re.match(r"---\n(.*?)\n---\n(.*)$", path.read_text(encoding="utf-8").replace("\r\n", "\n"), re.S)
+    raw = path.read_bytes()
+    m = re.match(r"---\n(.*?)\n---\n(.*)$", raw.decode("utf-8").replace("\r\n", "\n"), re.S)
     if not m:
         sys.exit(f"{path.name}: it has to start with ---, title, date and summary, and --- again (see posts/README.md).")
     top = dict((k.strip().lower(), v.strip()) for k, _, v in (l.partition(":") for l in m.group(1).splitlines() if l.strip()))
@@ -111,6 +115,8 @@ def read(path):
         "alt": top.get("image-alt", ""),
         "draft": top.get("draft", "").lower() in ("yes", "true"),
         "words": m.group(2),
+        # As git names it, and so GitHub's own "sha" of the file.
+        "sha": hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest(),
     }
 
 
@@ -255,6 +261,7 @@ def main():
     if posts:
         pages["index.html"] = index_page(parts, posts)
         pages["feed.xml"] = feed(posts)
+    pages["posts.json"] = json.dumps({p["slug"]: p["sha"] for p in posts}, indent=1) + "\n"
     # A post taken away, or made a draft again, loses its page.
     for old in [*BLOG.glob("*.html"), *BLOG.glob("feed.xml")]:
         if old.name not in pages:

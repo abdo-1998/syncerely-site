@@ -27,7 +27,7 @@ header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:
 #list{padding-right:28px;display:grid;gap:12px}#edit{border-left:1px solid var(--line);padding-left:28px;min-height:calc(100vh - 120px)}
 .seg{display:flex;background:var(--card);border-radius:14px;padding:4px}.seg button{flex:1;white-space:nowrap;border-radius:11px;padding:9px 12px;font-weight:600;color:var(--sub)}.seg .on{background:var(--on);color:var(--text)}
 #kind .on[data-k=critical]{color:var(--amber)}.seg.small{padding:3px}.seg.small button{padding:6px 14px;font-size:14px}
-#tabs{width:300px;max-width:100%}
+#tabs{width:380px;max-width:100%}
 .primary{border-radius:99px;padding:13px 18px;font-weight:700;background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220;width:100%}
 .ghost{border:1px solid var(--line);border-radius:99px;padding:12px 18px;font-weight:600;color:var(--text);width:100%}.ghost.red{border-color:var(--red);color:var(--red);background:var(--bg)}
 #select{margin-left:auto}
@@ -65,6 +65,12 @@ select{-webkit-appearance:none;appearance:none;padding-right:38px!important;back
 .wn{margin-top:10px;border-radius:16px;padding:14px 16px;background:rgba(143,182,255,.12);border:1px solid rgba(143,182,255,.45)}.wn h3{margin:10px 0 2px;font-size:20px}.wn ul{margin:8px 0 6px;padding-left:18px;color:var(--sub);font-size:14px}.wn .wnguide{color:var(--blue);font-weight:600;font-size:14px;margin-top:4px}.wnpill{display:inline-block;font-size:12px;font-weight:600;color:var(--blue);background:rgba(143,182,255,.18);border-radius:99px;padding:3px 10px}
 .upd{margin-top:10px;border-radius:17px;padding:1.5px;background:linear-gradient(90deg,#8FB6FF,#FFB27A)}.upd>div{background:var(--card);border-radius:16px;padding:14px 16px}.upd ul{margin:6px 0 10px;padding-left:18px;color:var(--sub);font-size:14px}.upd .more{color:var(--blue);font-weight:600;font-size:14px;margin:-2px 0 10px}.upd .yes{background:linear-gradient(90deg,#8FB6FF,#FFB27A);color:#0B1220}
 .spin{display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes sp{to{transform:rotate(360deg)}}
+/* blog */
+@media(min-width:901px){#app.blog{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}}
+#bText{min-height:46vh;line-height:1.6}#bTools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#bTools button{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:600;font-size:14px}#bTools button:hover{background:var(--on)}
+#bShow{display:block;width:100%;height:70vh;margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.cover{display:flex;align-items:center;gap:12px}.cover img{width:120px;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 /* sign-in */
 #signin{max-width:520px;margin:6vh auto;padding:26px;background:var(--card);border:1px solid var(--line);border-radius:20px}#signin label{display:block;margin:16px 0 6px;font-size:13.5px;color:var(--sub)}#signin .btn{margin-top:16px}
 #device{margin-top:4px}#device summary{color:var(--sub);font-weight:400;font-size:13.5px}#device .ghost{width:auto;margin-top:10px}
@@ -103,13 +109,14 @@ body.ed #list,body.ed header{display:none}body.ed #edit{display:block;padding-to
   </section>
 <div id="app" hidden>
 <section id="list">
-<div class="seg" id="tabs"><button data-t="msgs">Messages</button><button data-t="rels">Releases</button><button data-t="pauses">Pauses</button></div>
+<div class="seg" id="tabs"><button data-t="msgs">Messages</button><button data-t="rels">Releases</button><button data-t="pauses">Pauses</button><button data-t="blog">Blog</button></div>
 <div id="msgs" class="cards" style="align-content:start">
 <div class="between" id="msgBar"><div class="seg small phone" id="look"><button data-w="" class="on">List</button><button data-w="week">Week</button></div><b id="count"></b><button class="link" id="select">Select</button></div>
 <div id="week"><h3>Next 7 days</h3><div class="days" id="days"></div><div class="track" id="track"></div><div class="hint">Tap a bar to open its message. Dashed isn't posted yet.</div></div>
 <div id="live" class="cards"></div></div>
 <div id="rels" class="cards" style="align-content:start"><div id="force" hidden></div><div id="relList" class="cards"></div></div>
 <div id="pauses" class="cards" style="align-content:start"><p class="sub">Stops syncing on phones with 0.1.157 or newer. The app still opens, and no file is touched.</p><div id="pauseList" class="cards"></div></div>
+<div id="blog" class="cards" style="align-content:start"><div id="blogList" class="cards"></div></div>
 <details id="device"><summary>This device</summary><p class="sub">Connected with a token saved in this browser.</p><button class="ghost" id="signout">Forget the token</button></details>
 <div id="foot"><button class="primary" id="new"></button><button class="ghost red" id="bulk" hidden></button></div>
 </section>
@@ -153,11 +160,26 @@ body.ed #list,body.ed header{display:none}body.ed #edit{display:block;padding-to
 <label class="check"><input type="checkbox" id="pNotify"><span>Send a notification<small>For a serious bug. For a short outage, Home is enough.</small></span></label>
 <div class="pv crit"><h3>Preview</h3><div id="pauseCard" aria-hidden="true"></div></div>
 <div class="note err" id="pauseNote" role="status"></div><div class="go"><button class="primary" id="pauseSave">Pause syncing</button></div></div>
+<div id="blogForm"><div class="between"><h2 id="bHead">New post</h2><button class="link" id="bCancel">Cancel</button></div>
+<div class="seg small" id="bView"><button data-b="write" class="on">Write</button><button data-b="look">Preview</button></div>
+<div id="bWrite">
+<label class="field"><span>Title</span><input id="bTitle" maxlength="90" placeholder="Say hi to Syncerely"></label>
+<div class="hint" id="bAddress"></div>
+<label class="field"><span>Summary, one or two lines</span><textarea id="bSummary" maxlength="200" style="min-height:64px" placeholder="Shown on the blog page and when the post is shared."></textarea></label>
+<label class="field"><span>Date</span><input id="bDate" type="date"></label>
+<div class="field"><span>Cover picture</span><div class="cover"><img id="bCover" alt=""><button class="link" id="bPick">Change</button><button class="link red" id="bNoCover">Use the usual one</button></div></div>
+<div class="field"><span>Text</span><div id="bTools"><button data-md="h">Heading</button><button data-md="b"><b>Bold</b></button><button data-md="i"><i>Italic</i></button><button data-md="a">Link</button><button data-md="l">List</button><button data-md="q">Quote</button><button data-md="p">Picture</button></div>
+<textarea id="bText" aria-label="Text" placeholder="Leave an empty line between paragraphs."></textarea></div>
+</div>
+<iframe id="bShow" title="Preview of the post" sandbox="allow-same-origin" hidden></iframe>
+<input id="bFile" type="file" accept="image/*" hidden>
+<div class="note err" id="bNote" role="status"></div>
+<div class="go"><button class="ghost" id="bDraft">Save draft</button><button class="primary" id="bPublish">Publish</button></div></div>
 </section>
 </div></main>
 <div id="menu" hidden></div><div id="toast" role="status" hidden></div>
 <script>
-const REPO="abdo-1998/syncerely-site", FILE="messages.json", API=`https://api.github.com/repos/${REPO}/contents/${FILE}`;
+const REPO="abdo-1998/syncerely-site", FILE="messages.json";
 const PLAY="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syncerely";
 const PUBLIC="https://syncerely.app/messages.json";
 const $=id=>document.getElementById(id), all=(q,f)=>document.querySelectorAll(q).forEach(f);
@@ -173,12 +195,14 @@ let tab="msgs", selecting=false, selected=new Set(), queue=[], kind="normal", vi
 const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
 const b64e=s=>{let x="";new TextEncoder().encode(s).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
 const tidy=f=>({...f,messages:f.messages||[],releases:f.releases||[],pauses:f.pauses||[]});
-async function gh(method,body){
-  const r=await fetch(API+(method==="GET"?`?t=${Date.now()}`:""),{method,headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
-  if(!r.ok)throw new Error(r.status===401?"The token isn't valid any more. Forget it and connect again.":r.status===404||r.status===403?"The token can't change syncerely-site. Check it has Contents: Read and write on that repo.":r.status===409?"Someone changed this meanwhile. Try again.":`GitHub said ${r.status}.`);
+const gh=(method,body)=>ghAt(FILE,method,body);
+async function ghAt(path,method="GET",body){
+  const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`+(method==="GET"?`?t=${Date.now()}`:""),{method,headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
+  if(!r.ok)throw new Error(r.status===401?"The token isn't valid any more. Forget it and connect again.":r.status===404||r.status===403?"The token can't change syncerely-site. Check it has Contents: Read and write on that repo.":r.status===409||r.status===422?"This was changed somewhere else meanwhile. Load the page again to see it.":`GitHub said ${r.status}.`);
   return r.json();
 }
 async function readSite(){
+  await readUp();
   try{site=tidy(await (await fetch(PUBLIC+"?t="+Date.now(),{cache:"no-store"})).json());siteAt=Date.now();siteFailed=false}catch(e){siteFailed=true}
 }
 async function load(){
@@ -186,6 +210,8 @@ async function load(){
   // A broken file must stop here: saving over it would lose what's in it.
   try{current=tidy(JSON.parse(b64d(f.content)))}catch(e){throw new Error("messages.json isn't valid JSON. Fix it on GitHub first.")}
   loadError="";render();
+  // On its own: a problem with the blog leaves the rest working.
+  await loadPosts();writingAgain();render();
 }
 // Changes are made to the file as it is on GitHub now, so a page left open can't undo what was saved meanwhile.
 async function save(change,what){
@@ -205,7 +231,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const force=()=>current?.forceUpdateBelow??null;
 const onSite=(list,key,x)=>site[list].some(y=>y[key]===x[key]&&same(x,y));
 const leftovers=(list,key)=>site?site[list].filter(x=>!current[list].some(y=>y[key]===x[key])):[];
-const pending=()=>!!(current&&site)&&(force()!==(site.forceUpdateBelow??null)||[["messages","id"],["releases","code"],["pauses","id"]].some(([l,k])=>current[l].some(x=>!onSite(l,k,x))||leftovers(l,k).length>0));
+const pending=()=>postsPending()||!!(current&&site)&&(force()!==(site.forceUpdateBelow??null)||[["messages","id"],["releases","code"],["pauses","id"]].some(([l,k])=>current[l].some(x=>!onSite(l,k,x))||leftovers(l,k).length>0));
 // While the site updates, read it every 5 s, for up to 3 minutes.
 function watch(){
   if(watching||late||!pending())return;
@@ -213,7 +239,7 @@ function watch(){
   watching=setInterval(async()=>{
     await readSite();
     const done=!pending();
-    if(done||Date.now()-watchFrom>180000){clearInterval(watching);watching=null;watchFrom=0;late=!done;if(done)toast("Live. Open apps show it within about a minute.")}
+    if(done||Date.now()-watchFrom>180000){clearInterval(watching);watching=null;watchFrom=0;late=!done;if(done)toast(tab==="blog"?"The blog is up to date.":"Live. Open apps show it within about a minute.")}
     render();
   },5000);
 }
@@ -236,7 +262,8 @@ const relTitle=x=>`${x.name} (${x.code})`;
 const relName=c=>{const x=current.releases.find(y=>y.code===c);return x?relTitle(x):`version code ${c}`};
 function render(){
   all("#tabs button",b=>{b.className=b.dataset.t===tab?"on":"";b.setAttribute("aria-pressed",b.dataset.t===tab)});
-  const m=tab==="msgs",p=tab==="pauses";
+  const m=tab==="msgs",p=tab==="pauses",bl=tab==="blog";
+  $("blog").hidden=$("blogForm").hidden=!bl;$("app").classList.toggle("blog",bl);blogRender();
   $("msgs").hidden=$("msgForm").hidden=!m;$("rels").hidden=$("relForm").hidden=tab!=="rels";$("pauses").hidden=$("pauseForm").hidden=!p;
   const wait=loadError?`<div class="empty err">${esc(loadError)}</div>`:`<div class="empty">${SPIN}Loading…</div>`;
   if(!current){$("live").innerHTML=$("relList").innerHTML=$("pauseList").innerHTML=wait}else{
@@ -252,11 +279,11 @@ function render(){
   $("select").textContent=selecting?"Done":"Select";$("select").hidden=!selecting&&!current?.messages.length;
   $("foot").className=selecting&&m?"sel":"";$("bulk").hidden=!(selecting&&m);$("new").hidden=selecting&&m;
   $("bulk").textContent=`Remove ${selected.size||""}`;$("bulk").disabled=!selected.size||!!saving;
-  $("new").textContent=m?queue.length?`New message · ${queue.length} in batch`:"New message":p?"New pause":"New release";
+  $("new").textContent=m?queue.length?`New message · ${queue.length} in batch`:"New message":p?"New pause":bl?"New post":"New release";
   $("state").innerHTML=loadError?'<span class="err">Not connected</span>':saving?SPIN+esc(saving):!current?SPIN+"Loading":siteFailed?'<span class="err">Can\'t read the site</span>':late?'<span class="err">Not live yet. Check again</span>':pending()?SPIN+"Updating":`<span class="dot"></span>Live`;
   $("state").title=siteAt?`Site read at ${new Date(siteAt).toLocaleTimeString(undefined,{timeStyle:"short"})}. Tap to check again.`:"Tap to check again";
   ["post","relSave","pauseSave"].forEach(id=>{if(saving)$(id).disabled=true});
-  week();if(!saving){msgUpdate();relUpdate();pauseUpdate()}
+  week();if(saving)["bPublish","bDraft"].forEach(id=>$(id).disabled=true);else{msgUpdate();relUpdate();pauseUpdate();blogUpdate()}
   watch();
 }
 all("#tabs button",b=>b.onclick=()=>{tab=b.dataset.t;selecting=false;selected.clear();closeMenu();render()});
@@ -283,6 +310,7 @@ document.addEventListener("click",e=>{
   if(!b){if(!e.target.closest("#menu"))closeMenu();return}
   const id=b.dataset.menu;
   if(tab==="msgs")openMenu(b,[["Edit","",()=>editMsg(id)],["Remove","red",()=>removeMsgs([id])]]);
+  else if(tab==="blog")blogMenu(b,id);
   else if(tab==="pauses")openMenu(b,[["Change or extend","",()=>editPause(id)],["End now","red",()=>endPause(id)]]);
   else{const c=+id;openMenu(b,[["Edit notes","",()=>editRel(c)],force()===c?["Stop forcing","red",()=>setForce(null)]:["Force this update","amber",()=>setForce(c)],["Remove","red",()=>removeRel(c)]])}
 });
@@ -294,7 +322,7 @@ function openForm(){if(small.matches&&!history.state?.ed)history.pushState({ed:1
 function closeForm(){if(history.state?.ed)history.back();else document.body.classList.remove("ed")}
 onpopstate=()=>{document.body.classList.toggle("ed",!!history.state?.ed);if(!history.state?.ed)scrollTo(0,0);render()};
 if(history.state?.ed)history.replaceState(null,"");
-$("new").onclick=()=>{if(tab==="pauses"){if(editingPause!==null)pauseClear()}else if(tab==="msgs"?editingMsg!==null:editingRel!==null)tab==="msgs"?msgClear():relClear();openForm()};
+$("new").onclick=()=>{if(tab==="blog"){if(editingPost){if(!bLeave())return;setPost(null)}}else if(tab==="pauses"){if(editingPause!==null)pauseClear()}else if(tab==="msgs"?editingMsg!==null:editingRel!==null)tab==="msgs"?msgClear():relClear();openForm()};
 
 /* Messages */
 const local=t=>{const d=new Date(t);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
@@ -555,13 +583,213 @@ $("pauseSave").onclick=async()=>{
   if(ok){pauseClear();closeForm();render();toast("Saved. The site updates in about a minute.")}
 };
 
+/* Blog: each post is a file in blog/posts/. Saving one makes GitHub build its page (blog/build.py), a minute or two later. */
+const POSTS="blog/posts", USUAL="/assets/img/og.jpg";
+let posts=null, postsError="", up=null, editingPost=null, bBase=null, bCoverAt="", bCoverAlt="", bPicking="", bLooking=false, bBusy="";
+const pics={};  // Pictures added on this page, shown from here until the site has them.
+const slugOf=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60).replace(/-$/,"");
+function readPost(name,text,sha){
+  const m=/^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text.replace(/\r\n/g,"\n")),top={};
+  m?.[1].split("\n").forEach(l=>{const i=l.indexOf(":");if(i>0)top[l.slice(0,i).trim().toLowerCase()]=l.slice(i+1).trim()});
+  return {name,sha,slug:name.replace(/\.md$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),top,title:top.title||name,draft:/^(yes|true)$/i.test(top.draft||""),words:(m?m[2]:text).trim()};
+}
+function writePost(top,words){return "---\n"+Object.entries(top).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join("\n")+"\n---\n\n"+words.trim()+"\n"}
+async function loadPosts(){
+  try{
+    const files=(await ghAt(POSTS)).filter(f=>f.type==="file"&&f.name.endsWith(".md")&&f.name!=="README.md");
+    posts=(await Promise.all(files.map(async f=>{const x=await ghAt(`${POSTS}/${encodeURIComponent(f.name)}`);return readPost(f.name,b64d(x.content),x.sha)}))).sort((a,b)=>(b.top.date||"").localeCompare(a.top.date||"")||b.slug.localeCompare(a.slug));
+    postsError="";
+  }catch(e){postsError=e.message}
+}
+async function readUp(){try{const r=await fetch("/blog/posts.json?t="+Date.now(),{cache:"no-store"});up=r.ok?await r.json():{}}catch(e){}}
+const upNow=x=>x.draft?!(x.slug in up):up[x.slug]===x.sha;
+const goneUp=()=>posts&&up?Object.keys(up).filter(s=>!posts.some(x=>x.slug===s)):[];
+const postsPending=()=>!!(posts&&up)&&(posts.some(x=>!upNow(x))||goneUp().length>0);
+function postState(x){
+  const [t,c]=x.draft?up&&!upNow(x)?["Taking down","b-pub"]:["Draft","b-crit"]:!up?["Saved",""]:upNow(x)?["Live","b-live"]:["Publishing","b-pub"];
+  const d=new Date(x.top.date+"T12:00");
+  return `<b class="${c}">${t}</b> · ${esc(isNaN(d)?"no date":d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}))}`;
+}
+function blogRender(){
+  $("blogList").innerHTML=postsError&&!posts?`<div class="empty err">${esc(postsError)}</div>`:!posts?`<div class="empty">${SPIN}Loading…</div>`:
+    posts.map(x=>`<div class="card"><div><h3>${esc(x.title)}</h3><p>${esc(x.top.summary||"")}</p><div class="st">${postState(x)}</div></div>${more(x.name,x.title)}</div>`).join("")+goneUp().map(s=>gone(s)).join("")||'<div class="empty">No posts yet.</div>';
+}
+function blogMenu(btn,name){
+  const x=posts.find(y=>y.name===name);if(!x)return;
+  openMenu(btn,[["Edit","",()=>editPost(name)],...(x.draft?[["Publish","",()=>setDraft(x,false)]]:[["Open the page","",()=>open(`/blog/${x.slug}.html`,"_blank","noopener")],["Back to draft","amber",()=>setDraft(x,true)]]),["Remove","red",()=>removePost(x)]]);
+}
+
+/* The words, drawn as blog/build.py draws them (tools: blog/test_admin.mjs keeps the two the same). */
+/*<markdown>*/
+const mdEsc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),mdAttr=s=>mdEsc(s).replace(/"/g,"&quot;").replace(/'/g,"&#x27;");
+const mdLink=t=>/^(https?:\/\/|mailto:|\/|#)/.test(t)&&!t.startsWith("//")?mdAttr(t):null;
+function mdInline(text){
+  const kept=[],keep=m=>`\0${kept.push(m)-1}\0`;
+  text=text.replace(/\0/g,"").replace(/`([^`]+)`/g,(_,c)=>keep(`<code>${mdAttr(c)}</code>`));
+  text=text.replace(/(?<!!)\[([^\]]+)\]\(([^)\s]+)\)/g,(all,label,to)=>{const l=mdLink(to);return l?keep(`<a href="${l}">`)+label+keep("</a>"):all});
+  text=mdEsc(text).replace(/\*\*(\S(?:.*?\S)?)\*\*/g,"<strong>$1</strong>").replace(/(?<![\p{L}\p{N}_*])\*(\S(?:.*?\S)?)\*(?![\p{L}\p{N}_*])/gu,"<em>$1</em>");
+  return text.replace(/\0(\d+)\0/g,(_,i)=>kept[+i]);
+}
+function mdBody(markdown){
+  const out=[];
+  for(const block of markdown.trim().split(/\n\s*\n/)){
+    let lines=block.replace(/^\n+|\n+$/g,"").split("\n").map(l=>l.trimEnd());
+    const h=/^(#{2,3}) +(.+)$/.exec(lines[0]);
+    if(h){const n=h[1].length;out.push(`<h${n}>${mdInline(h[2])}</h${n}>`);lines=lines.slice(1);if(!lines.length)continue}
+    const pic=/^!\[([^\]]*)\]\(([^)\s]+)(?: "([^"]*)")?\)$/.exec(lines.join(" ").trim());
+    if(pic&&mdLink(pic[2]))out.push(`<figure><img src="${mdLink(pic[2])}" alt="${mdAttr(pic[1])}" loading="lazy">${pic[3]?`<figcaption>${mdInline(pic[3])}</figcaption>`:""}</figure>`);
+    else if(lines.length===1&&lines[0]==="---")out.push("<hr>");
+    else if(lines.every(l=>l.startsWith(">")))out.push(`<blockquote><p>${mdInline(lines.map(l=>l.replace(/^> ?/,"")).join(" "))}</p></blockquote>`);
+    else if(/^([-*]|\d+\.) /.test(lines[0])){
+      const items=[];
+      for(const l of lines){const m=/^(?:[-*]|\d+\.) +(.+)$/.exec(l);if(m)items.push(m[1]);else if(items.length)items[items.length-1]+=" "+l.trim()}
+      const tag="-*".includes(lines[0][0])?"ul":"ol";out.push(`<${tag}>${items.map(i=>`<li>${mdInline(i)}</li>`).join("")}</${tag}>`);
+    }else out.push(`<p>${mdInline(lines.map(l=>l.trim()).join(" "))}</p>`);
+  }
+  return out.join("\n");
+}
+/*</markdown>*/
+
+/* Writing one */
+const oneLine=s=>s.trim().replace(/\s+/g," "),today=()=>local(Date.now()).slice(0,10);
+const bNow=()=>({title:$("bTitle").value,summary:$("bSummary").value,date:$("bDate").value,cover:bCoverAt,alt:bCoverAlt,words:$("bText").value});
+const bChanged=()=>JSON.stringify(bNow())!==bBase;
+const bSlug=()=>editingPost?.slug||slugOf($("bTitle").value);
+function postProblem(ready){
+  const x=bNow();
+  if(!oneLine(x.title))return "Add a title.";
+  if(!bSlug()||bSlug()==="index"||bSlug()==="readme")return "Use some letters or numbers in the title.";
+  if(!editingPost&&posts?.some(y=>y.slug===bSlug()))return "There's a post with this title already.";
+  // The builder needs these, for a draft too.
+  if(!oneLine(x.summary))return "Add a summary.";
+  if(!x.date)return "Pick a date.";
+  if(ready&&x.date>today())return "The date is in the future. A post goes live as soon as you publish it.";
+  if(ready&&!x.words.trim())return "Write something first.";
+  return null;
+}
+function blogUpdate(){
+  const live=editingPost&&!editingPost.draft,any=bChanged(),p=postProblem(true),d=postProblem(false),busy=!!saving||!!bBusy||!posts;
+  $("bHead").textContent=editingPost?live?"Edit post":"Edit draft":"New post";
+  $("bCancel").hidden=!small.matches&&!editingPost&&!any;$("bCancel").textContent=any?"Discard":small.matches&&!editingPost?"Cancel":"Close";
+  $("bPublish").textContent=live?"Save changes":"Publish";$("bPublish").disabled=busy||!!p||(live&&!any);
+  $("bDraft").textContent=live?"Back to draft":"Save draft";$("bDraft").disabled=busy||!!d||(!live&&!any);
+  $("bNote").textContent=bBusy?bBusy:any&&(p||d)?d||p:"";$("bNote").classList.toggle("err",!bBusy);
+  $("bAddress").textContent=bSlug()?`syncerely.app/blog/${bSlug()}.html${editingPost?". The address stays when you change the title.":""}`:"";
+  $("bCover").src=pics[bCoverAt]||bCoverAt||USUAL;$("bNoCover").hidden=!bCoverAt;$("bPick").disabled=busy;
+  $("bWrite").hidden=bLooking;$("bShow").hidden=!bLooking;all("#bView button",b=>b.className=(b.dataset.b==="look")===bLooking?"on":"");
+  // What's being written survives a closed tab; not worth stopping for if the browser won't keep it.
+  if(!bKept)try{any?localStorage.setItem("blogText",JSON.stringify({name:editingPost?.name||null,sha:editingPost?.sha||null,...bNow()})):localStorage.removeItem("blogText")}catch(e){}
+}
+function look(){
+  const x=bNow(),d=new Date(x.date+"T12:00"),v=Date.now();
+  let words=mdBody(x.words);
+  Object.entries(pics).forEach(([at,data])=>words=words.replaceAll(`src="${at}"`,`src="${data}"`));
+  $("bShow").srcdoc=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><base target="_blank"><link rel="stylesheet" href="/assets/site.css?v=${v}"><link rel="stylesheet" href="/assets/blog.css?v=${v}"><style>.doc-hero{padding-top:28px}</style><main><section class="doc-hero"><div class="wrap b-narrow"><p class="kicker">Blog</p><h1 class="doc-title">${esc(x.title||"Your title")}</h1><p class="doc-meta">${isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</p></div></section><section class="wrap b-narrow b-post"><article>${words||"<p>Your text</p>"}</article></section></main>`;
+}
+all("#bView button",b=>b.onclick=()=>{bLooking=b.dataset.b==="look";if(bLooking)look();blogUpdate()});
+function fillPost(x,post){
+  editingPost=post;bLooking=false;
+  $("bTitle").value=x.title;$("bSummary").value=x.summary;$("bDate").value=x.date;bCoverAt=x.cover;bCoverAlt=x.alt||"";$("bText").value=x.words;
+}
+const asForm=x=>({title:x?.title||"",summary:x?.top.summary||"",date:x?.top.date||today(),cover:x?.top.image||"",alt:x?.top["image-alt"]||"",words:x?.words||""});
+function setPost(post){fillPost(asForm(post),post);bBase=JSON.stringify(bNow());blogUpdate()}
+const bLeave=()=>!bChanged()||confirm("Discard what you've written?");
+function editPost(name){
+  const x=posts.find(y=>y.name===name);if(!x)return;
+  if(editingPost?.name===name){openForm();return}
+  if(!bLeave())return;
+  setPost(x);openForm();$("bText").setSelectionRange(0,0);$("bText").scrollTop=0;scrollTo(0,0);
+}
+$("bCancel").onclick=()=>{if(!bLeave())return;setPost(null);closeForm()};
+["bTitle","bSummary","bDate","bText"].forEach(id=>$(id).oninput=blogUpdate);
+
+/* The buttons over the text: round what's selected, or in front of its lines. */
+function put(text,from,to,select){const t=$("bText");t.focus();t.setSelectionRange(from,to);if(!document.execCommand("insertText",false,text))t.setRangeText(text,from,to,"end");if(select)t.setSelectionRange(...select);blogUpdate()}
+function around(a,b,empty){const t=$("bText"),s=t.selectionStart,e=t.selectionEnd,x=t.value.slice(s,e)||empty;put(a+x+b,s,e,[s+a.length,s+a.length+x.length])}
+function lines(mark){const t=$("bText"),s=t.value.lastIndexOf("\n",t.selectionStart-1)+1,n=t.value.indexOf("\n",t.selectionEnd),e=n<0?t.value.length:n;put(t.value.slice(s,e).split("\n").map(l=>mark+l).join("\n"),s,e)}
+function block(text){const t=$("bText"),n=t.value.indexOf("\n",t.selectionEnd),at=n<0?t.value.length:n,before=t.value.slice(0,at),after=t.value.slice(at);put((!before||before.endsWith("\n\n")?"":before.endsWith("\n")?"\n":"\n\n")+text+(after.startsWith("\n\n")?"":after.startsWith("\n")?"\n":"\n\n"),at,at)}
+const TOOLS={b:()=>around("**","**","bold"),i:()=>around("*","*","italic"),h:()=>lines("## "),l:()=>lines("- "),q:()=>lines("> "),
+  a:()=>{const to=prompt("Where does the link go?","https://");if(!to||to==="https://")return;if(!mdLink(to.trim()))return alert("Start it with https://, or / for a page of this site.");around("[",`](${to.trim().replace(/[()\s]/g,encodeURIComponent).replace(/\(/g,"%28").replace(/\)/g,"%29")})`,"words")},
+  p:()=>{bPicking="text";$("bFile").click()}};
+all("#bTools button",b=>b.onclick=()=>TOOLS[b.dataset.md]());
+$("bPick").onclick=()=>{bPicking="cover";$("bFile").click()};$("bNoCover").onclick=()=>{bCoverAt=bCoverAlt="";blogUpdate()};
+
+/* A picture is made smaller, which also drops where it was taken, and saved with the site's others. */
+async function smaller(file){
+  const img=await createImageBitmap(file,{imageOrientation:"from-image"}),k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+  const g=c.getContext("2d");g.fillStyle="#0B1220";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",0.88);
+}
+$("bFile").onchange=async()=>{
+  const file=$("bFile").files[0],cover=bPicking==="cover";$("bFile").value="";if(!file||bBusy)return;
+  const alt=prompt(cover?"What does the picture show? For people who can't see it.":"What does the picture show? For people who can't see it, and in place of it while it loads.","");if(alt===null)return;
+  bBusy="Adding the picture…";blogUpdate();
+  try{
+    let data;try{data=await smaller(file)}catch(e){throw new Error("This browser can't open that picture. Try a JPG or PNG.")}
+    const at=`assets/img/blog/${slugOf(file.name.replace(/\.[^.]*$/,""))||"picture"}-${Math.random().toString(36).slice(2,6)}.jpg`;
+    await ghAt(at,"PUT",{message:`Blog picture ${at.split("/").pop()}`,content:data.split(",")[1]});
+    pics["/"+at]=data;bBusy="";
+    if(cover){bCoverAt="/"+at;bCoverAlt=oneLine(alt)}else block(`![${alt.replace(/[\[\]\n]/g," ").trim()}](/${at})`);
+  }catch(e){alert(e.message)}finally{bBusy="";blogUpdate()}
+};
+
+/* Saving */
+async function blogAct(label,work){
+  if(saving)return false;
+  saving=label;render();
+  try{await work();watchFrom=Date.now();late=false;return true}catch(e){alert(e.message);return false}finally{saving="";render()}
+}
+// [post]'s file with [top] and [words]. GitHub refuses it when the file changed since it was read here.
+async function putPost(name,sha,top,words,what){
+  const text=writePost(top,words),r=await ghAt(`${POSTS}/${encodeURIComponent(name)}`,"PUT",{message:what,content:b64e(text),...(sha?{sha}:{})});
+  const x=readPost(name,text,r.content.sha);
+  posts=[...posts.filter(y=>y.name!==name),x].sort((a,b)=>(b.top.date||"").localeCompare(a.top.date||"")||b.slug.localeCompare(a.slug));
+  return x;
+}
+async function savePost(draft){
+  if(postProblem(!draft))return blogUpdate();
+  const x=bNow(),old=editingPost,name=old?.name||`${bSlug()}.md`,title=oneLine(x.title);
+  if(draft&&old&&!old.draft&&!confirm("Take this post off the site? It stays here as a draft."))return;
+  const top={...old?.top,title,date:x.date,summary:oneLine(x.summary),image:x.cover,"image-alt":x.alt,draft:draft?"yes":""};
+  let saved;
+  if(!await blogAct(draft?"Saving":old&&!old.draft?"Saving":"Publishing",async()=>{saved=await putPost(name,old?.sha,top,x.words,`${draft?"Blog draft":"Blog"}: ${title}`)}))return;
+  if(draft){setPost(saved);toast(old&&!old.draft?"A draft again. It's off the site in a minute or two.":"Draft saved.")}
+  else{setPost(null);closeForm();render();toast(old&&!old.draft?"Saved. The page updates in a minute or two.":"Published. It's live in a minute or two.")}
+}
+$("bPublish").onclick=()=>savePost(false);$("bDraft").onclick=()=>savePost(true);
+async function setDraft(x,draft){
+  if(editingPost?.name===x.name&&bChanged())return alert("You're editing this post. Save or discard that first.");
+  if(!draft&&(!x.words||(x.top.date||"")>today()))return alert(x.words?"Its date is in the future. Change that first.":"There's nothing in it yet.");
+  if(!confirm(draft?`Take "${x.title}" off the site? It stays here as a draft.`:`Publish "${x.title}"?`))return;
+  if(await blogAct(draft?"Saving":"Publishing",async()=>{const saved=await putPost(x.name,x.sha,{...x.top,draft:draft?"yes":""},x.words,`${draft?"Back to draft":"Blog"}: ${x.title}`);if(editingPost?.name===x.name)setPost(saved)}))toast(draft?"A draft again. It's off the site in a minute or two.":"Published. It's live in a minute or two.");
+}
+async function removePost(x){
+  if(!confirm(`Remove "${x.title}"? Its page goes too. To keep the text, pick Back to draft instead.`))return;
+  if(await blogAct("Removing",async()=>{await ghAt(`${POSTS}/${encodeURIComponent(x.name)}`,"DELETE",{message:`Remove blog post: ${x.title}`,sha:x.sha});posts=posts.filter(y=>y.name!==x.name)})&&editingPost?.name===x.name){setPost(null);closeForm()}
+}
+// What was being written when the page closed. Once, and only if its post is still there.
+// Read before the empty form is drawn, which forgets it.
+let bKept=null;try{bKept=JSON.parse(localStorage.getItem("blogText"))}catch(e){}
+function writingAgain(){
+  if(!bKept||!posts)return;
+  const x=bKept;bKept=null;
+  const post=x.name?posts.find(y=>y.name===x.name):null;
+  if(x.name&&!post)x.name=null;
+  setPost(post||null);
+  // Changed elsewhere since: saving is refused, not written over.
+  fillPost(x,post?{...post,sha:x.sha}:null);blogUpdate();
+  toast("What you were writing is still here, under Blog.");
+}
+setPost(null);
+
 /* Sign-in */
 $("connect").onclick=async()=>{
   token=$("token").value.trim();if(!token)return;
   $("connect").disabled=true;$("signinNote").textContent="";
   try{await load();try{localStorage.setItem("ghToken",token)}catch(e){}$("token").value="";show(true)}catch(e){token=null;$("signinNote").textContent=e.message}finally{$("connect").disabled=false}
 };
-$("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token=current=null;clearInterval(watching);watching=null;show(false)};
+$("signout").onclick=()=>{try{localStorage.removeItem("ghToken")}catch(e){}token=current=posts=null;clearInterval(watching);watching=null;show(false)};
 function show(on){$("state").hidden=!on;$("signin").hidden=on;$("app").hidden=!on;if(on)render()}
 small.onchange=()=>render();
 // Keeps the week line and "Ended" right on a page left open.

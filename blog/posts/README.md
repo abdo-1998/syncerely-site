@@ -1,5 +1,7 @@
 # Writing a post
 
+The easy way: the **Blog** tab on https://syncerely.app/admin.html. By hand:
+
 1. On github.com, open this folder and pick **Add file › Create new file**.
 2. Name it after the post, like `say-hi-to-syncerely.md`. That becomes its address:
    syncerely.app/blog/say-hi-to-syncerely.html

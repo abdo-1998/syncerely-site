@@ -19,7 +19,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add blog/*.html blog/feed.xml 2>/dev/null || true
+          for f in blog/*.html blog/feed.xml blog/posts.json; do [ -f "$f" ] && git add "$f"; done
           git add -u blog
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"

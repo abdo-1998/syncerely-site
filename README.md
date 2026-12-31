@@ -17,7 +17,7 @@ notification can take a day or more to arrive. Nothing about the user is sent.
 
 Open https://syncerely.app/admin.html
 
-It has two tabs, **Messages** and **Releases**. On a phone, writing one opens its own page.
+It has four tabs: **Messages**, **Releases**, **Pauses** and **Blog**. On a phone, writing one opens its own page.
 
 - The list shows each message with a **•••** menu to edit or remove it. **Select** removes several at once.
 - **New message**: Normal or Critical, a title and text, and how long it shows. **More options** has the
