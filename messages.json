@@ -3,6 +3,19 @@
   "messages": [],
   "releases": [
     {
+      "code": 178,
+      "name": "1.0.178",
+      "title": "Big folders, opened beautifully",
+      "summary": "Folders full of subfolders now open and close in one smooth move.",
+      "guide": "Getting started",
+      "notes": [
+        "Folders packed with subfolders now unroll in one smooth move",
+        "Closing them is just as neat, with no gaps or jumps",
+        "Picking folders for a new pair feels calmer and clearer",
+        "The same polish when you browse the folders in your cloud"
+      ]
+    },
+    {
       "code": 177,
       "name": "1.0.177",
       "title": "Smoother from start to finish",
