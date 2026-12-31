@@ -87,11 +87,6 @@ p{margin:0}
 .tag-pro.big svg{width:14px;height:14px}
 
 .safety{background:var(--bg2);border-block:1px solid var(--line)}
-.safety-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.checks li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 58px;position:relative;color:var(--sub)}
-.checks li b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
-.checks li::before{content:"\2713";position:absolute;left:18px;top:18px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--green);font-weight:700}
 
 .steps{list-style:none;padding:0;margin:0 0 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .steps li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
@@ -129,7 +124,7 @@ details p{color:var(--sub);margin-top:10px}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.float{animation:none}html{scroll-behavior:auto}}
 
 @media (max-width:900px){
-  .hero-in,.safety-in{grid-template-columns:1fr}
+  .hero-in{grid-template-columns:1fr}
   .hero-art{margin-top:10px}
   .bento{grid-template-columns:1fr 1fr}
   .tile.wide{grid-column:span 2}
@@ -190,7 +185,7 @@ details{max-width:900px}
 /* Life across every section (2026-11-30) */
 .tile .ico{width:42px;height:42px;padding:9px;border-radius:13px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--blue) 14%,transparent);margin-bottom:16px}
 .tile:nth-child(odd) .ico{stroke:var(--orange);background:color-mix(in srgb,var(--orange) 14%,transparent)}
-.tile,.plan,.steps li,.checks li,.stats div{position:relative}
+.tile,.plan,.steps li,.stats div{position:relative}
 .tile::before,.plan:not(.featured)::before,.steps li::before,.stats div::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--blue),transparent 45%,transparent 55%,var(--orange));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.35;transition:opacity .3s;pointer-events:none}
 .tile:hover::before,.plan:hover::before,.steps li:hover::before,.stats div:hover::before{opacity:1}
 .tile:hover,.steps li:hover,.plan:hover{box-shadow:0 20px 50px rgba(143,182,255,.13)}
@@ -202,8 +197,6 @@ details{max-width:900px}
 .steps:has(li:last-child.in)::before{opacity:.35}
 @media (prefers-reduced-motion:reduce){.steps::before{transition:none}}
 .steps li{z-index:1}
-.checks li{transition:transform .25s,border-color .25s}
-.checks li:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
 .safety{background:radial-gradient(50% 60% at 0% 50%,color-mix(in srgb,var(--green) 12%,transparent),transparent 70%),var(--bg2)}
 .kicker{display:inline-flex;align-items:center;gap:8px}
 .kicker::before{content:"";width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--orange))}
@@ -298,7 +291,7 @@ img{-webkit-user-drag:none;user-select:none}
 .shots{scrollbar-width:none;cursor:grab}
 .shots::-webkit-scrollbar{display:none}
 .shots.dragging{cursor:grabbing}
-@media (hover:none){.pf:hover,.tile:hover,.plan:hover,.steps li:hover,.checks li:hover{transform:none;box-shadow:none}.pf:hover::before,.tile:hover::before,.plan:hover::before,.steps li:hover::before,.stats div:hover::before{opacity:.35}.pf::before{opacity:.35}}
+@media (hover:none){.pf:hover,.tile:hover,.plan:hover,.steps li:hover{transform:none;box-shadow:none}.pf:hover::before,.tile:hover::before,.plan:hover::before,.steps li:hover::before,.stats div:hover::before{opacity:.35}.pf::before{opacity:.35}}
 
 /* Interactive hero (2026-11-30) */
 *{-webkit-tap-highlight-color:transparent}
@@ -527,10 +520,8 @@ details p{padding:0 22px 18px;margin-top:0}
 /* Fixes (2026-12-06) */
 /* The fade-in's stagger delays only the fade-in, so every hover starts at once. */
 .reveal{transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms)}
-.tile.reveal,.pf.reveal,.plan.reveal,.steps>li.reveal,.checks>li.reveal,.stats>.reveal{transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms),translate .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
-.checks li:hover{transform:none;translate:4px 0}
-@media (hover:none){.checks li:hover{translate:none}}
-@media (prefers-reduced-motion:reduce){.reveal,.tile.reveal,.pf.reveal,.plan.reveal,.steps>li.reveal,.checks>li.reveal,.stats>.reveal{transition:none}}
+.tile.reveal,.pf.reveal,.plan.reveal,.steps>li.reveal,.stats>.reveal{transition:opacity .7s ease var(--d,0ms),transform .7s ease var(--d,0ms),translate .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,border-color .3s ease}
+@media (prefers-reduced-motion:reduce){.reveal,.tile.reveal,.pf.reveal,.plan.reveal,.steps>li.reveal,.stats>.reveal{transition:none}}
 /* Room round the closed Pro grid for a box's hover lift and shadow. */
 @media (min-width:601px){.pf-grid{padding:44px 56px 40px;margin:-8px -56px 0}.pf-grid:not(.open){max-height:calc(var(--rowh,250px)*2 + 32px + 130px)}}
 /* FAQ toggle: a drawn plus in a circle, level with the question's first line, turning into a cross. */
@@ -642,3 +633,144 @@ html.nav-over,html.nav-over *{cursor:default!important}
 .calm-txt b{display:block;font:600 19px/1.3 "Bricolage",sans-serif;margin-bottom:4px}.calm-txt span{color:var(--sub);display:block;max-width:76ch}
 .calm i{margin-left:auto;color:var(--sub);font-style:normal;font-size:24px}
 @media(max-width:600px){.calm{gap:14px;padding:18px;align-items:flex-start}.calm-ic{width:44px;height:44px;border-radius:13px}.calm i{align-self:center}}
+/* Safety (2026-12-31): the app's screen beside the points, one after another. On a phone the screen sits above them, in one panel, with every text open. */
+.sf-head h2{margin-bottom:16px}
+.sf-panel{margin-top:28px;padding:28px 20px 10px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(90% 40% at 50% 12%,color-mix(in srgb,var(--green) 20%,transparent),transparent 75%),var(--card)}
+.sf-art{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:12px}
+.sf-stack{position:relative;width:min(80%,250px);aspect-ratio:720/1500}
+.sf-stack img{position:absolute;inset:0;width:100%;height:100%;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transition:opacity 0s .45s}
+.sf-stack img.on{opacity:1;z-index:1;transition:opacity .45s}
+.sf-now{position:relative;overflow:hidden;margin:0;padding:9px 18px;border-radius:99px;font-weight:600;font-size:15px;background:var(--card2);border:1px solid var(--line)}
+.sf-now::after,.sf-list li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(100deg,var(--btn1),var(--btn2));transform:scaleX(0);transform-origin:left}
+.sf-list{list-style:none;margin:0;padding:0}
+.sf-list li{position:relative;overflow:hidden;margin:0 -10px;padding:4px 10px 14px;border-radius:18px;transition:background .35s,box-shadow .35s}
+.sf-list li+li::before{content:"";position:absolute;top:0;left:10px;right:10px;height:1px;background:var(--line);transition:opacity .35s}
+.sf-list li.on::before,.sf-list li.on+li::before{opacity:0}
+.sf-list li.on{background:var(--card2)}
+.sf-list button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;padding-top:10px;cursor:pointer}
+.sf-list button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:14px}
+.sf-list b{font:600 18px/1.3 "Bricolage",sans-serif;transition:color .25s}
+.sf-list p{color:var(--sub);font-size:16px;line-height:1.5;padding-left:58px}
+.sf-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--green) 18%,transparent);transition:background .25s}
+.sf-ic svg{width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@keyframes sf{to{transform:scaleX(1)}}
+/* The clock's own line shows on phones; on a wide screen it's the lit point's, in step with it. */
+.sf-now.go::after,.sf-list li.on::after{animation:sf 4.500s linear forwards paused}
+.sf.run .sf-now.go::after,.sf.run .sf-list li.on::after{animation-play-state:running}
+.safety .calm{margin-top:40px}
+@media(min-width:1000px){
+  .sf{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto 1fr;column-gap:64px}
+  .sf-panel{display:contents}
+  .sf-head{padding-top:16px}
+  .sf-art{grid-column:2;grid-row:1/3;margin:0;align-self:start;position:relative}
+  .sf-art::before{content:"";position:absolute;inset:8% -8%;background:radial-gradient(closest-side,color-mix(in srgb,var(--green) 26%,transparent),transparent)}
+  .sf-stack{width:min(324px,100%)}.sf-stack img{border-radius:30px}
+  .sf-now{position:absolute;opacity:0;pointer-events:none}
+  .sf-list{margin-top:24px;display:grid;gap:4px;align-content:start}
+  .sf-list li+li::before{display:none}
+  .sf-list li{margin:0;padding:0;border:1px solid transparent;border-radius:20px}
+  .sf-list li.on{background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(100deg,var(--btn1),var(--btn2)) border-box;box-shadow:0 10px 34px -14px var(--btn1),0 10px 34px -14px var(--btn2)}
+  .sf-list button{gap:16px;padding:9px 14px}.sf-list button:focus-visible{outline-offset:-3px;border-radius:20px}
+  .sf-list b{font-size:19px}.sf.live li:not(.on) b{color:var(--sub)}.sf.live li:not(.on) button:hover b{color:var(--text)}
+  .sf.live li:not(.on) .sf-ic{background:transparent}
+  .sf-list p{padding:0 18px 16px 74px;font-size:17px}
+  .sf-fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),opacity .3s}.sf-fold p{overflow:hidden;min-height:0}
+  .sf.live li:not(.on) .sf-fold{grid-template-rows:0fr;opacity:0;visibility:hidden}.sf.live li:not(.on) .sf-fold p{padding-bottom:0}
+}
+@media(hover:hover){.sf.run:has(.sf-list:hover) .sf-now::after,.sf.run:has(.sf-list:hover) .sf-list li.on::after{animation-play-state:paused}}
+.sf.run:has(.sf-list :focus-visible) .sf-now::after,.sf.run:has(.sf-list :focus-visible) .sf-list li.on::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sf-now.go::after,.sf-list li.on::after{animation:none;transform:none}.sf-fold,.sf-stack img,.sf-stack img.on{transition:none}}
+/* Safety (2026-12-31): the app's screen beside the points, one after another. On a phone the screen sits above them, in one panel, with every text open. */
+.sf-head h2{margin-bottom:16px}
+.sf-panel{margin-top:28px;padding:28px 20px 10px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(90% 40% at 50% 12%,color-mix(in srgb,var(--green) 20%,transparent),transparent 75%),var(--card)}
+.sf-art{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:12px}
+.sf-stack{position:relative;width:min(80%,250px);aspect-ratio:720/1500}
+.sf-stack img{position:absolute;inset:0;width:100%;height:100%;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transition:opacity 0s .45s}
+.sf-stack img.on{opacity:1;z-index:1;transition:opacity .45s}
+.sf-now{position:relative;overflow:hidden;margin:0;padding:9px 18px;border-radius:99px;font-weight:600;font-size:15px;background:var(--card2);border:1px solid var(--line)}
+.sf-now::after,.sf-list li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(100deg,var(--btn1),var(--btn2));transform:scaleX(0);transform-origin:left}
+.sf-list{list-style:none;margin:0;padding:0}
+.sf-list li{position:relative;overflow:hidden;margin:0 -10px;padding:4px 10px 14px;border-radius:18px;transition:background .35s,box-shadow .35s}
+.sf-list li+li::before{content:"";position:absolute;top:0;left:10px;right:10px;height:1px;background:var(--line);transition:opacity .35s}
+.sf-list li.on::before,.sf-list li.on+li::before{opacity:0}
+.sf-list li.on{background:var(--card2)}
+.sf-list button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;padding-top:10px;cursor:pointer}
+.sf-list button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:14px}
+.sf-list b{font:600 18px/1.3 "Bricolage",sans-serif;transition:color .25s}
+.sf-list p{color:var(--sub);font-size:16px;line-height:1.5;padding-left:58px}
+.sf-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--green) 18%,transparent);transition:background .25s}
+.sf-ic svg{width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@keyframes sf{to{transform:scaleX(1)}}
+/* The clock's own line shows on phones; on a wide screen it's the lit point's, in step with it. */
+.sf-now.go::after,.sf-list li.on::after{animation:sf 4.500s linear forwards paused}
+.sf.run .sf-now.go::after,.sf.run .sf-list li.on::after{animation-play-state:running}
+.safety .calm{margin-top:40px}
+@media(min-width:1080px){
+  .sf{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto 1fr;column-gap:64px}
+  .sf-panel{display:contents}
+  .sf-head{padding-top:16px}
+  .sf-art{grid-column:2;grid-row:1/3;margin:0;align-self:start;position:relative}
+  .sf-art::before{content:"";position:absolute;inset:8% -8%;background:radial-gradient(closest-side,color-mix(in srgb,var(--green) 26%,transparent),transparent)}
+  .sf-stack{width:min(324px,100%)}.sf-stack img{border-radius:30px}
+  .sf-now{position:absolute;opacity:0;pointer-events:none}
+  .sf-list{margin-top:24px;display:grid;gap:4px;align-content:start}
+  .sf-list li+li::before{display:none}
+  .sf-list li{margin:0;padding:0;border:1px solid transparent;border-radius:20px}
+  .sf-list li.on{background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(100deg,var(--btn1),var(--btn2)) border-box;box-shadow:0 10px 34px -14px var(--btn1),0 10px 34px -14px var(--btn2)}
+  .sf-list button{gap:16px;padding:9px 14px}.sf-list button:focus-visible{outline-offset:-3px;border-radius:20px}
+  .sf-list b{font-size:19px}.sf.live li:not(.on) b{color:var(--sub)}.sf.live li:not(.on) button:hover b{color:var(--text)}
+  .sf.live li:not(.on) .sf-ic{background:transparent}
+  .sf-list p{padding:0 18px 16px 74px;font-size:17px}
+  .sf-fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),opacity .3s}.sf-fold p{overflow:hidden;min-height:0}
+  .sf.live li:not(.on) .sf-fold{grid-template-rows:0fr;opacity:0;visibility:hidden}.sf.live li:not(.on) .sf-fold p{padding-bottom:0}
+}
+@media(hover:hover){.sf.run:has(.sf-list:hover) .sf-now::after,.sf.run:has(.sf-list:hover) .sf-list li.on::after{animation-play-state:paused}}
+.sf.run:has(.sf-list :focus-visible) .sf-now::after,.sf.run:has(.sf-list :focus-visible) .sf-list li.on::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sf-now.go::after,.sf-list li.on::after{animation:none;transform:none}.sf-fold,.sf-stack img,.sf-stack img.on{transition:none}}
+/* Safety (2026-12-31): the app's screen beside the points, one after another. On a phone the screen sits above them, in one panel, with every text open. */
+.sf-head h2{margin-bottom:16px}
+.sf-panel{margin-top:28px;padding:18px 18px 10px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(90% 40% at 50% 12%,color-mix(in srgb,var(--green) 20%,transparent),transparent 75%),var(--card)}
+.sf-art{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:12px}
+.sf-stack{position:relative;width:min(100%,330px);aspect-ratio:720/1150}
+.sf-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;transition:opacity 0s .45s}
+.sf-stack img.on{opacity:1;z-index:1;transition:opacity .45s}
+.sf-now{position:relative;overflow:hidden;margin:0;padding:9px 18px;border-radius:99px;font-weight:600;font-size:15px;background:var(--card2);border:1px solid var(--line)}
+.sf-now::after,.sf-list li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(100deg,var(--btn1),var(--btn2));transform:scaleX(0);transform-origin:left}
+.sf-list{list-style:none;margin:0;padding:0}
+.sf-list li{position:relative;overflow:hidden;margin:0 -10px;padding:4px 10px 14px;border-radius:18px;transition:background .35s,box-shadow .35s}
+.sf-list li+li::before{content:"";position:absolute;top:0;left:10px;right:10px;height:1px;background:var(--line);transition:opacity .35s}
+.sf-list li.on::before,.sf-list li.on+li::before{opacity:0}
+.sf-list li.on{background:var(--card2)}
+.sf-list button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;padding-top:10px;cursor:pointer}
+.sf-list button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:14px}
+.sf-list b{font:600 18px/1.3 "Bricolage",sans-serif;transition:color .25s}
+.sf-list p{color:var(--sub);font-size:16px;line-height:1.5;padding-left:58px}
+.sf-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--green) 18%,transparent);transition:background .25s}
+.sf-ic svg{width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@keyframes sf{to{transform:scaleX(1)}}
+/* The clock's own line shows on phones; on a wide screen it's the lit point's, in step with it. */
+.sf-now.go::after,.sf-list li.on::after{animation:sf 4.500s linear forwards paused}
+.sf.run .sf-now.go::after,.sf.run .sf-list li.on::after{animation-play-state:running}
+.safety .calm{margin-top:40px}
+@media(min-width:1080px){
+  .sf{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto 1fr;column-gap:64px}
+  .sf-panel{display:contents}
+  .sf-head{padding-top:16px}
+  .sf-art{grid-column:2;grid-row:1/3;margin:0;align-self:start;position:relative}
+  .sf-art::before{content:"";position:absolute;inset:8% -8%;background:radial-gradient(closest-side,color-mix(in srgb,var(--green) 26%,transparent),transparent)}
+  .sf-stack{width:min(324px,100%);aspect-ratio:720/1500}.sf-stack img{border-radius:30px}
+  .sf-now{position:absolute;opacity:0;pointer-events:none}
+  .sf-list{margin-top:24px;display:grid;gap:4px;align-content:start}
+  .sf-list li+li::before{display:none}
+  .sf-list li{margin:0;padding:0;border:1px solid transparent;border-radius:20px}
+  .sf-list li.on{background:linear-gradient(var(--card2),var(--card2)) padding-box,linear-gradient(100deg,var(--btn1),var(--btn2)) border-box;box-shadow:0 10px 34px -14px var(--btn1),0 10px 34px -14px var(--btn2)}
+  .sf-list button{gap:16px;padding:9px 14px}.sf-list button:focus-visible{outline-offset:-3px;border-radius:20px}
+  .sf-list b{font-size:19px}.sf.live li:not(.on) b{color:var(--sub)}.sf.live li:not(.on) button:hover b{color:var(--text)}
+  .sf.live li:not(.on) .sf-ic{background:transparent}
+  .sf-list p{padding:0 18px 16px 74px;font-size:17px}
+  .sf-fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),opacity .3s}.sf-fold p{overflow:hidden;min-height:0}
+  .sf.live li:not(.on) .sf-fold{grid-template-rows:0fr;opacity:0;visibility:hidden}.sf.live li:not(.on) .sf-fold p{padding-bottom:0}
+}
+@media(hover:hover){.sf.run:has(.sf-list:hover) .sf-now::after,.sf.run:has(.sf-list:hover) .sf-list li.on::after{animation-play-state:paused}}
+.sf.run:has(.sf-list :focus-visible) .sf-now::after,.sf.run:has(.sf-list :focus-visible) .sf-list li.on::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sf-now.go::after,.sf-list li.on::after{animation:none;transform:none}.sf-fold,.sf-stack img,.sf-stack img.on{transition:none}}

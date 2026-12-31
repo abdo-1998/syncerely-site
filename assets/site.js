@@ -5,6 +5,8 @@
   if (!nav) return;
   function under(e) {
     if (nav.contains(e.target)) return false;
+    // Enter on a button is a click at 0,0, which is the bar's corner: not the mouse, so not the bar's.
+    if (e.type === "click" && !e.detail) return false;
     var r = nav.getBoundingClientRect();
     return e.clientY >= r.top && e.clientY < r.bottom && e.clientX >= r.left && e.clientX < r.right;
   }

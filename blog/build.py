@@ -173,7 +173,7 @@ def page(parts, title, description, path, content, image, alt, article=None):
 <meta property="og:image:alt" content="{e(alt)}">{when}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="/assets/img/icon-180.png">
-<link rel="stylesheet" href="/assets/site.css?v={parts['v']}"><script src="/assets/site.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v={parts['v']}"><script src="/assets/site.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/blog.css?v={parts['v']}">
 </head>
 <body>

@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="One beautiful app that keeps your phone's photos and folders in sync with your own Dropbox, OneDrive and Google Drive, both ways. Every copy checked.">
 <meta name="twitter:image" content="https://syncerely.app/assets/img/og.jpg?v=3">
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=67"><script src="assets/site.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=68"><script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
 <header class="nav top">
@@ -131,22 +131,34 @@
 </section>
 
 <section id="safety" class="sec safety">
-  <div class="wrap safety-in">
-    <div class="reveal">
-      <p class="kicker">Safety</p>
-      <h2>Built never to lose a photo.</h2>
-      <p class="lede">Sync apps are trusted with things people can't replace. So the safety features are on every plan, including Free, and on from the start.</p>
+  <div class="wrap">
+    <div class="sf">
+      <div class="sf-head reveal">
+        <p class="kicker">Safety</p>
+        <h2>Built never to lose a photo.</h2>
+        <p class="lede">Sync apps are trusted with things people can't replace. So the safety features are on every plan, including Free, and on from the start.</p>
+      </div>
+      <div class="sf-panel">
+      <div class="sf-art"><div class="sf-stack">
+        <img class="on" src="assets/img/18-safety.jpg?v=4" alt="Safety in Settings: what the app asks about before a sync deletes" loading="lazy" width="720" height="1500">
+        <img src="assets/img/24-trash.jpg?v=1" alt="Trash, with each deleted file and the days it has left" loading="lazy" width="720" height="1500">
+        <img src="assets/img/10-review-deletions.jpg?v=4" alt="Review deletions: nine files wait, and nothing is deleted yet" loading="lazy" width="720" height="1500">
+        <img src="assets/img/9-conflict.jpg?v=4" alt="Resolve conflict: this phone, the cloud, or both" loading="lazy" width="720" height="1500">
+        <img src="assets/img/17-rename.jpg?v=6" alt="Was Pets renamed? The old name, the new one, and Follow and sync" loading="lazy" width="720" height="1500">
+        <img src="assets/img/1-home.jpg?v=4" alt="Home, with every folder up to date" loading="lazy" width="720" height="1500">
+      </div><p class="sf-now" aria-hidden="true"><span>Safety</span></p></div>
+      <ul class="sf-list">
+        <li><button type="button"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><b>Nothing is deleted outright.</b></button><div class="sf-fold"><p>Files a sync removes go to a trash first: the app's own, or your cloud's.</p></div></li>
+        <li><button type="button"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6zM12 8v5M12 16v.1"/></svg></span><b>Big deletions wait for you.</b></button><div class="sf-fold"><p>If a sync would empty a whole folder, or your cloud folder has gone, it stops and asks.</p></div></li>
+        <li><button type="button"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v12H8zM4 16V4h12"/></svg></span><b>Conflicts keep both.</b></button><div class="sf-fold"><p>Changed on the phone and in the cloud? Both versions stay, and you choose.</p></div></li>
+        <li><button type="button"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3zM10 14h6M13 11l3 3-3 3"/></svg></span><b>Renamed folders stay synced.</b></button><div class="sf-fold"><p>Rename or move a folder on your phone or in your cloud, and Syncerely follows it, or asks you first. Nothing is uploaded twice.</p></div></li>
+        <li><button type="button"><span class="sf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6"/></svg></span><b>Every copy is checked.</b></button><div class="sf-fold"><p>A file only counts as synced once its size and checksum match on the other side.</p></div></li>
+      </ul>
+      </div>
     </div>
-    <ul class="checks">
-      <li class="reveal"><b>Nothing is deleted outright.</b> Files a sync removes go to a trash first: the app's own, or your cloud's.</li>
-      <li class="reveal"><b>Big deletions wait for you.</b> If a sync would empty a whole folder, or your cloud folder has gone, it stops and asks.</li>
-      <li class="reveal"><b>Conflicts keep both.</b> Changed on the phone and in the cloud? Both versions stay, and you choose.</li>
-      <li class="reveal"><b>Renamed folders stay synced.</b> Rename or move a folder on your phone or in your cloud, and Syncerely finds it and carries on. Nothing is deleted or uploaded twice.</li>
-      <li class="reveal"><b>Every copy is checked.</b> A file only counts as synced once its size and checksum match on the other side.</li>
-    </ul>
     <a class="calm reveal" href="guides/fewer-questions.html">
       <span class="calm-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.500-3.400 8-8 9-4.600-1-8-4.500-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg></span>
-      <span class="calm-txt"><b>Prefer no questions and a seamless sync?</b><span>Turn the checks off in Settings, Safety, and syncs won’t stop to ask. Removed files still go to a trash first, unless you set a folder to Delete permanently.</span></span>
+      <span class="calm-txt"><b>Prefer no questions and a seamless sync?</b><span>Turn the checks off in Settings, Safety, and syncs won’t stop to ask.</span></span>
       <i aria-hidden="true">&#8250;</i>
     </a>
   </div>
@@ -292,7 +304,7 @@
 </footer>
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});document.querySelectorAll('.bento,.tw-grid,.pf-grid,.checks,.steps,.plans,.stats').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*70)+'ms')})})})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});document.querySelectorAll('.bento,.tw-grid,.pf-grid,.steps,.plans,.stats').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.setProperty('--d',(i*70)+'ms')})})})();
 </script>
 <script>
 (function(){var t=document.getElementById('tick');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -412,6 +424,65 @@ else{w.style.height=from+'px';requestAnimationFrame(function(){if(want)return;w.
   });
   show(0);
   if(!still)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){clips.forEach(function(v){if(!v.poster)v.poster=v.getAttribute('data-poster')});go()}else clips[at].pause()},{threshold:.35}).observe(document.querySelector('.tour-stack'));
+})();
+</script>
+<script>
+/* Safety: its screen first, then each point with its own, and round again. The line under the lit point is the clock: it stands still under the pointer and off screen. */
+(function(){
+  var box=document.querySelector('.sf');if(!box)return;
+  var pics=[].slice.call(box.querySelectorAll('.sf-stack img')),rows=[].slice.call(box.querySelectorAll('.sf-list li')),now=box.querySelector('.sf-now'),name=now.firstChild,first=name.textContent;
+  function show(n){
+    pics.forEach(function(p,i){p.classList.toggle('on',i===n)});
+    rows.forEach(function(r,i){var on=i===n-1;r.classList.toggle('on',on);if(on)r.firstChild.setAttribute('aria-current','true');else r.firstChild.removeAttribute('aria-current')});
+    name.textContent=n?rows[n-1].querySelector('b').textContent.replace(/\.$/,''):first;
+    /* Starts its line again. */
+    now.classList.remove('go');void now.offsetWidth;now.classList.add('go');at=n;
+  }
+  var at=0;
+  box.classList.add('live');show(0);
+  rows.forEach(function(r,i){r.firstChild.addEventListener('click',function(){show(i+1)})});
+  now.addEventListener('animationend',function(){show((at+1)%pics.length)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){box.classList.toggle('run',e[e.length-1].isIntersecting)},{threshold:.35}).observe(box.querySelector('.sf-stack'));
+})();
+</script>
+<script>
+/* Safety: its screen first, then each point with its own, and round again. The line under the lit point is the clock: it stands still under the pointer and off screen. */
+(function(){
+  var box=document.querySelector('.sf');if(!box)return;
+  var pics=[].slice.call(box.querySelectorAll('.sf-stack img')),rows=[].slice.call(box.querySelectorAll('.sf-list li')),now=box.querySelector('.sf-now'),name=now.firstChild,first=name.textContent;
+  function show(n){
+    pics.forEach(function(p,i){p.classList.toggle('on',i===n)});
+    rows.forEach(function(r,i){var on=i===n-1;r.classList.toggle('on',on);if(on)r.firstChild.setAttribute('aria-current','true');else r.firstChild.removeAttribute('aria-current')});
+    name.textContent=n?rows[n-1].querySelector('b').textContent.replace(/\.$/,''):first;
+    /* Starts its line again. */
+    now.classList.remove('go');void now.offsetWidth;now.classList.add('go');at=n;
+  }
+  var at=0;
+  box.classList.add('live');show(0);
+  rows.forEach(function(r,i){r.firstChild.addEventListener('click',function(){show(i+1)})});
+  now.addEventListener('animationend',function(){show((at+1)%pics.length)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){box.classList.toggle('run',e[e.length-1].isIntersecting)},{threshold:.35}).observe(box.querySelector('.sf-stack'));
+})();
+</script>
+<script>
+/* Safety: its screen first, then each point with its own, and round again. The line under the lit point is the clock: it stands still under the pointer and off screen. */
+(function(){
+  var box=document.querySelector('.sf');if(!box)return;
+  var pics=[].slice.call(box.querySelectorAll('.sf-stack img')),rows=[].slice.call(box.querySelectorAll('.sf-list li')),now=box.querySelector('.sf-now'),name=now.firstChild,first=name.textContent;
+  function show(n){
+    pics.forEach(function(p,i){p.classList.toggle('on',i===n)});
+    rows.forEach(function(r,i){var on=i===n-1;r.classList.toggle('on',on);if(on)r.firstChild.setAttribute('aria-current','true');else r.firstChild.removeAttribute('aria-current')});
+    name.textContent=n?rows[n-1].querySelector('b').textContent.replace(/\.$/,''):first;
+    /* Starts its line again. */
+    now.classList.remove('go');void now.offsetWidth;now.classList.add('go');at=n;
+  }
+  var at=0;
+  box.classList.add('live');show(0);
+  rows.forEach(function(r,i){r.firstChild.addEventListener('click',function(){show(i+1)})});
+  now.addEventListener('animationend',function(){
+    /* One that didn't load is passed over. */
+    var n=at;do n=(n+1)%pics.length;while(n!==at&&pics[n].complete&&!pics[n].naturalWidth);show(n)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){box.classList.toggle('run',e[e.length-1].isIntersecting)},{threshold:.35}).observe(box.querySelector('.sf-stack'));
 })();
 </script>
 </body>
