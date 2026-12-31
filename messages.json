@@ -2,6 +2,17 @@
   "messages": [],
   "releases": [
     {
+      "code": 180,
+      "name": "1.0.180",
+      "title": "Your plan, clearer than ever",
+      "summary": "See when a cancelled plan ends, and keep Pro if you change your mind.",
+      "notes": [
+        "Cancelled your plan? See at a glance when Pro ends",
+        "Changed your mind? Keep Pro is right there in Manage plan",
+        "Manage plan shows what you've synced, even offline"
+      ]
+    },
+    {
       "code": 179,
       "name": "1.0.179",
       "title": "Tidier folders, livelier Home",
