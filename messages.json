@@ -3,6 +3,19 @@
   "messages": [],
   "releases": [
     {
+      "code": 176,
+      "name": "1.0.176",
+      "title": "Smoother from start to finish",
+      "summary": "A Preview guide that stays with you, and progress that doesn't flicker.",
+      "guide": "Preview sync",
+      "notes": [
+        "The Preview guide now stays with you to the very last tap",
+        "Sync progress counts up smoothly, without a flicker",
+        "Calmer updates: the bar fills up first, then you restart",
+        "Your Pro card opens in one clean move, with Pro"
+      ]
+    },
+    {
       "code": 175,
       "name": "1.0.175",
       "title": "See your folders your way",
