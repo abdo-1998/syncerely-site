@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="One beautiful app that keeps your phone's photos and folders in sync with your own Dropbox, OneDrive and Google Drive, both ways. Every copy checked.">
 <meta name="twitter:image" content="https://syncerely.app/assets/img/og.jpg?v=3">
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=68"><script src="assets/site.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=69"><script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
 <header class="nav top">
@@ -424,44 +424,6 @@ else{w.style.height=from+'px';requestAnimationFrame(function(){if(want)return;w.
   });
   show(0);
   if(!still)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen){clips.forEach(function(v){if(!v.poster)v.poster=v.getAttribute('data-poster')});go()}else clips[at].pause()},{threshold:.35}).observe(document.querySelector('.tour-stack'));
-})();
-</script>
-<script>
-/* Safety: its screen first, then each point with its own, and round again. The line under the lit point is the clock: it stands still under the pointer and off screen. */
-(function(){
-  var box=document.querySelector('.sf');if(!box)return;
-  var pics=[].slice.call(box.querySelectorAll('.sf-stack img')),rows=[].slice.call(box.querySelectorAll('.sf-list li')),now=box.querySelector('.sf-now'),name=now.firstChild,first=name.textContent;
-  function show(n){
-    pics.forEach(function(p,i){p.classList.toggle('on',i===n)});
-    rows.forEach(function(r,i){var on=i===n-1;r.classList.toggle('on',on);if(on)r.firstChild.setAttribute('aria-current','true');else r.firstChild.removeAttribute('aria-current')});
-    name.textContent=n?rows[n-1].querySelector('b').textContent.replace(/\.$/,''):first;
-    /* Starts its line again. */
-    now.classList.remove('go');void now.offsetWidth;now.classList.add('go');at=n;
-  }
-  var at=0;
-  box.classList.add('live');show(0);
-  rows.forEach(function(r,i){r.firstChild.addEventListener('click',function(){show(i+1)})});
-  now.addEventListener('animationend',function(){show((at+1)%pics.length)});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){box.classList.toggle('run',e[e.length-1].isIntersecting)},{threshold:.35}).observe(box.querySelector('.sf-stack'));
-})();
-</script>
-<script>
-/* Safety: its screen first, then each point with its own, and round again. The line under the lit point is the clock: it stands still under the pointer and off screen. */
-(function(){
-  var box=document.querySelector('.sf');if(!box)return;
-  var pics=[].slice.call(box.querySelectorAll('.sf-stack img')),rows=[].slice.call(box.querySelectorAll('.sf-list li')),now=box.querySelector('.sf-now'),name=now.firstChild,first=name.textContent;
-  function show(n){
-    pics.forEach(function(p,i){p.classList.toggle('on',i===n)});
-    rows.forEach(function(r,i){var on=i===n-1;r.classList.toggle('on',on);if(on)r.firstChild.setAttribute('aria-current','true');else r.firstChild.removeAttribute('aria-current')});
-    name.textContent=n?rows[n-1].querySelector('b').textContent.replace(/\.$/,''):first;
-    /* Starts its line again. */
-    now.classList.remove('go');void now.offsetWidth;now.classList.add('go');at=n;
-  }
-  var at=0;
-  box.classList.add('live');show(0);
-  rows.forEach(function(r,i){r.firstChild.addEventListener('click',function(){show(i+1)})});
-  now.addEventListener('animationend',function(){show((at+1)%pics.length)});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(e){box.classList.toggle('run',e[e.length-1].isIntersecting)},{threshold:.35}).observe(box.querySelector('.sf-stack'));
 })();
 </script>
 <script>
