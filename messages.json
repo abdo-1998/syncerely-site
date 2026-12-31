@@ -4,12 +4,10 @@
     {
       "code": 181,
       "name": "1.0.181",
-      "title": "Smooth, even in the middle of a sync",
-      "summary": "Settings, Cloud accounts and New pair open right away while your files sync.",
+      "title": "Faster while syncing",
+      "summary": "The app stays fast and smooth while your files sync.",
       "notes": [
-        "Settings opens right away while your files are syncing",
-        "Cloud accounts and New pair no longer keep you waiting",
-        "Activity stays quick, however long your history gets"
+        "Performance improvements while your files sync"
       ]
     },
     {
