@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Syncerely blog</title><link>https://syncerely.app/blog/</link><atom:link href="https://syncerely.app/blog/feed.xml" rel="self" type="application/rss+xml"/><description>News and stories from Syncerely, the photo and file sync app for Android.</description><language>en</language>
+<item><title>Say hi to Syncerely</title><link>https://syncerely.app/blog/say-hi-to-syncerely.html</link><guid>https://syncerely.app/blog/say-hi-to-syncerely.html</guid><pubDate>Thu, 31 Dec 2026 09:00:00 +0000</pubDate><description>Samsung Gallery stopped syncing my photos to OneDrive, so I built my own app. Here&#x27;s what it does, and who&#x27;s behind it.</description></item>
+</channel></rss>
