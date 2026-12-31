@@ -3,6 +3,19 @@
   "messages": [],
   "releases": [
     {
+      "code": 179,
+      "name": "1.0.179",
+      "title": "Tidier folders, livelier Home",
+      "summary": "Split up a whole folder and its empty card tidies itself away.",
+      "guide": "Split or combine folders",
+      "notes": [
+        "Split up a whole folder and its empty card tidies itself away, with Pro",
+        "Anything new in that folder still syncs, and brings the card back",
+        "Press and hold a folder to split it right from the menu, with Pro",
+        "Home greets you with a fresh line each time the app starts"
+      ]
+    },
+    {
       "code": 178,
       "name": "1.0.178",
       "title": "Big folders, opened beautifully",
