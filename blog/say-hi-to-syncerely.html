@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Say hi to Syncerely · Syncerely</title>
-<meta name="description" content="Samsung Gallery stopped syncing my photos to OneDrive, so I built my own app. Here&#x27;s what it does, and who&#x27;s behind it.">
+<meta name="description" content="Samsung Gallery stopped syncing my photos to OneDrive, so I built my own app. Here&#x27;s what it does and who&#x27;s behind it.">
 <meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="https://syncerely.app/blog/say-hi-to-syncerely.html">
 <link rel="alternate" type="application/rss+xml" title="Syncerely blog" href="https://syncerely.app/blog/feed.xml">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Syncerely">
 <meta property="og:url" content="https://syncerely.app/blog/say-hi-to-syncerely.html">
 <meta property="og:title" content="Say hi to Syncerely · Syncerely">
-<meta property="og:description" content="Samsung Gallery stopped syncing my photos to OneDrive, so I built my own app. Here&#x27;s what it does, and who&#x27;s behind it.">
+<meta property="og:description" content="Samsung Gallery stopped syncing my photos to OneDrive, so I built my own app. Here&#x27;s what it does and who&#x27;s behind it.">
 <meta property="og:image" content="https://syncerely.app/assets/img/og.jpg">
 <meta property="og:image:alt" content="Say hi to Syncerely">
 <meta property="article:published_time" content="2026-12-31">
@@ -40,23 +40,28 @@
 <p class="doc-meta"><time datetime="2026-12-31">31 December 2026</time></p>
 </div></section>
 <section class="wrap b-narrow b-post"><article>
-<p>Hi 👋 I'm Abdo, and I built Syncerely on my own.</p>
-<p>I used Samsung Gallery's OneDrive sync every single day. On 30 September it switched off: on One UI 9, Gallery syncs with Google instead.</p>
-<p>I wanted my photos to stay in OneDrive, in my own folders. So I did the sensible thing and built my own app 😅</p>
+<p>Last September, the app I trusted with all my photos stopped doing its job.</p>
+<p>Hello there! I'm Abdo, and I built Syncerely on my own.</p>
+<p>I used Samsung Gallery's OneDrive sync every single day, and that even led me to upgrade my OneDrive storage plan. However, on 30 September it switched off: on One UI 9, Gallery syncs with Google instead. This was a huge slap in the face, since it meant losing a mechanism I had relied on for years. It also made my upgraded OneDrive subscription feel like a huge waste of money, since now I had to think about how to move all of that into Google Photos.</p>
+<p>But I didn't want to. I wanted my photos to stay in OneDrive, in my own folders, in their original folder structures, and I wanted the two-way sync mechanism. So I did the sensible thing and built my own app.</p>
+<p>It's called Syncerely, and it's <a href="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syncerely">free to try on Google Play</a>. Here's why I think you'll like it.</p>
 <h2>What it does</h2>
-<p>Pick a folder on your phone and a folder in your cloud. Syncerely keeps them matching, subfolders and all. Take a photo and it's in your cloud. Rename a folder on one side and the other follows.</p>
+<p>I want to be clear: Syncerely is not a revolutionary idea; it is simply a modern take on an old problem, with a little sprinkle of features here and there that I couldn't find in other sync apps. In short, you pick a folder on your phone and a destination folder in your cloud, and Syncerely keeps them matching, subfolders, folder structure and all. Turn on background sync, take a photo, and it's in your cloud almost instantly. Rename a folder on one side and the other follows.</p>
+<p>Picture a weekend away. You take 200 photos, and by the time you're home they're in your cloud, in the same folders. You delete the blurry ones on your phone, and they go from your cloud too. Then your phone runs out of space, so you free up the ones that are already safe. That's the whole idea: you look after your photos in one place, and the other side keeps up.</p>
 <p>It works with OneDrive, Dropbox and Google Drive, on any phone with Android 10 or newer, Samsung or not.</p>
 <figure><img src="/assets/img/1-home.jpg" alt="Syncerely&#x27;s Home, with everything up to date" loading="lazy"><figcaption>One look at Home and you know where you stand.</figcaption></figure>
 <h2>The bit I couldn't stop polishing</h2>
-<p>Why do sync apps look like a settings page from 2012? I wanted one I'd enjoy opening.</p>
-<p>So there's frosted glass, light, dark and pure black, four colour themes, and progress you can actually read. The tab bar has a little glass lens that follows your finger. I'm a bit too proud of that one.</p>
+<p>Before I started building Syncerely, I looked at the alternatives, and there's one thing I kept noticing with all of them: why do sync apps look like a settings page from 2012? I wanted a modern app, one I'd enjoy opening, and one with the modern features you'd wish sync apps had but no one bothered to build.</p>
+<p>So there's frosted glass, light, dark and pure black, four colour themes, and progress you can actually read. The tab bar also has a little glass lens that follows your finger, inspired by Apple's design language.</p>
 <figure><img src="/assets/img/11-themes.jpg" alt="The colour themes" loading="lazy"><figcaption>Same app, your colours.</figcaption></figure>
 <h2>The bit I was most careful about</h2>
 <p>The scariest thing about a sync app is one bad sync, and your photos are gone. That's the part I worked on hardest.</p>
-<ul><li>Files a sync removes go to a trash first, so you can still change your mind.</li><li>If a sync is about to empty a whole folder, it stops and asks you.</li><li>If a photo changed on both sides, you keep both.</li><li>Every copy is checked before it counts as synced.</li></ul>
-<p>Your files go straight from your phone to your own cloud, never through my servers. And there are no ads.</p>
-<h2>A few favourites</h2>
-<ul><li><strong>Free up space</strong> clears the phone copies of photos that are already safe in your cloud, and brings them back any time.</li><li><strong>Preview sync</strong> shows every upload, download and deletion before anything happens.</li><li><strong>New phone?</strong> Sign in, and your folders come back without uploading everything again.</li><li><strong>Not sure where to start?</strong> Pick a guide, tap Try it, and it walks you through on your own folders.</li></ul>
+<ul><li>Files on your phone that a sync removes go to a trash first, so you can still change your mind and restore them.</li><li>If a sync is about to empty a whole folder, it stops and asks you.</li><li>If a photo changed on both sides, you keep both.</li><li>Every copy is checked before it counts as synced.</li></ul>
+<figure><img src="/assets/img/24-trash.jpg" alt="Trash, with deleted photos in a grid and how many days each is kept" loading="lazy"><figcaption>Deleted by mistake? It's all still here.</figcaption></figure>
+<p>Your files go straight from your phone to your own cloud, never through my servers. And there are no ads in the app, ever.</p>
+<h2>A glimpse of what the app offers</h2>
+<ul><li><strong>Free up space</strong> clears the phone copies of photos that are already safe in your cloud, and brings them back any time.</li><li><strong>Preview sync</strong> shows every upload, download and deletion before anything happens, sort of like a mock sync (or Terraform plan, for the nerds out there).</li><li><strong>New phone?</strong> No problem. Sign in, and your folders come back without uploading everything again.</li><li><strong>Not sure where to start?</strong> Sync apps can be complicated, so I built interactive guided tours into the app. Pick a guide, tap Try it, and it walks you through on your own folders.</li><li><strong>And plenty more:</strong> pick between two versions of a photo side by side, review big deletions before they happen, use it on several phones, look back at everything it did, and so much more.</li></ul>
+<figure><img src="/assets/img/guides/preview.jpg" alt="Preview sync, with what would be uploaded, downloaded and deleted" loading="lazy"><figcaption>See it all before it happens.</figcaption></figure>
 <p>Syncing one folder with one cloud is free. Pro takes the limits off, and you can try it free for 7 days.</p>
 <h2>Come say hi</h2>
 <p>Syncerely is <a href="https://play.google.com/store/apps/details?id=com.abdosdevstudio.syncerely">on Google Play</a>.</p>
