@@ -45,7 +45,7 @@ The scariest thing about a sync app is one bad sync, and your photos are gone. T
 - If a photo changed on both sides, you keep both.
 - Every copy is checked before it counts as synced.
 
-![Trash, with deleted photos in a grid and how many days each is kept](/assets/img/24-trash.jpg "Deleted by mistake? It's all still here.")
+![Picking a few deleted photos in the trash and restoring them](/assets/video/blog-trash.mp4 "Deleted by mistake? It's all still here.")
 
 Your files go straight from your phone to your own cloud, never through my servers. And there are no ads in the app, ever.
 
