@@ -2,6 +2,18 @@
   "messages": [],
   "releases": [
     {
+      "code": 185,
+      "name": "1.0.185",
+      "title": "Your photos, right there in Activity and Trash",
+      "summary": "A card for every sync, and a Trash you can look through.",
+      "notes": [
+        "Activity puts each sync on its own card, with its photos",
+        "Trash shows your photos as a grid or a list",
+        "Hold and drag to pick lots of photos at once",
+        "Two versions of a photo? Compare them side by side"
+      ]
+    },
+    {
       "code": 184,
       "name": "1.0.184",
       "title": "A fresh look for Home",
