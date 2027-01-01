@@ -32,6 +32,7 @@ So there are beautiful animations everywhere, frosted glass, predictive back-swi
 
 ![The colour themes](/assets/img/11-themes.jpg "Same app, your colours.")
 ![The glass lens sliding along the tab bar](/assets/video/blog-lens.mp4 "A lens that follows your finger")
+
 ![Swiping back from a guide, with the page behind peeking out](/assets/video/blog-swipe-back.mp4 "Swipe back, and peek behind")
 ![A sync in progress, in the pink theme](/assets/video/blog-progress.mp4 "Progress you can actually read")
 
