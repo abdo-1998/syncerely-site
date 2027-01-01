@@ -28,9 +28,12 @@ It works with OneDrive, Dropbox and Google Drive, on any phone with Android 10 o
 
 Before I started building Syncerely, I looked at the alternatives, and there's one thing I kept noticing with all of them: why do sync apps look like a settings page from 2012? I wanted a modern app, one I'd enjoy opening, and one with the modern features you'd wish sync apps had but no one bothered to build.
 
-So there's frosted glass, light, dark and pure black, four colour themes, and progress you can actually read. The tab bar also has a little glass lens that follows your finger, inspired by Apple's design language.
+So there are beautiful animations everywhere, frosted glass, predictive back-swipe, light, dark, pure OLED black with four colour themes, and progress you can actually read. The navigation bar also has a neat glass lens that follows your finger, inspired by Apple's design language.
 
 ![The colour themes](/assets/img/11-themes.jpg "Same app, your colours.")
+![The glass lens sliding along the tab bar](/assets/video/blog-lens.mp4 "A lens that follows your finger")
+![Swiping back from a guide, with the page behind peeking out](/assets/video/blog-swipe-back.mp4 "Swipe back, and peek behind")
+![A sync in progress, in the pink theme](/assets/video/blog-progress.mp4 "Progress you can actually read")
 
 ## The bit I was most careful about
 
@@ -51,8 +54,8 @@ If you prefer a sync that just gets on with it (my personal preference also), yo
 
 - **Free up space** clears the phone copies of photos that are already safe in your cloud, and brings them back any time.
 - **Preview sync** shows every upload, download and deletion before anything happens, sort of like a mock sync (or Terraform plan, for the nerds out there).
-- **New phone?** No problem. Sign in, and your folders come back without uploading everything again.
-- **Not sure where to start?** Sync apps can be complicated, so I built interactive guided tours into the app. Pick a guide, tap Try it, and it walks you through on your own folders.
+- **Moving to a new phone** is made easy. Sign in, and your folders come back without uploading everything again.
+- **Guided tours** are built into the app, since sync apps can be understandably complicated and frustrating to use. Pick a guide, tap Try it, and it walks you through on your own folders.
 - Also pick between two versions of a photo side by side, review big deletions before they happen, use it on several phones, look back at everything it did, and so much more.
 
 ![Preview sync, with what would be uploaded, downloaded and deleted](/assets/img/guides/preview.jpg "See it all before it happens.")
