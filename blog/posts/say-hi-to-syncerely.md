@@ -28,7 +28,7 @@ It works with OneDrive, Dropbox and Google Drive, on any phone with Android 10 o
 
 Before I started building Syncerely, I looked at the alternatives, and there's one thing I kept noticing with all of them: why do sync apps look like a settings page from 2012? I wanted a modern app, one I'd enjoy opening, and one with the modern features you'd wish sync apps had but no one bothered to build.
 
-So there are beautiful animations everywhere, frosted glass, predictive back-swipe, light, dark, pure OLED black with four colour themes, and progress you can actually read. The navigation bar also has a neat glass lens that follows your finger, inspired by Apple's design language.
+So there are beautiful animations everywhere, frosted glass, predictive back-swipe, light, dark, pure OLED black with four colour themes, and progress you can actually read. Everything you'd expect a modern app to have. The navigation bar also has a neat glass lens that follows your finger, inspired by Apple's design language.
 
 ![The colour themes](/assets/img/11-themes.jpg "Same app, your colours.")
 ![The glass lens sliding along the tab bar](/assets/video/blog-lens.mp4 "A lens that follows your finger")
