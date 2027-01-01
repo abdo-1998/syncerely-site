@@ -2,6 +2,18 @@
   "messages": [],
   "releases": [
     {
+      "code": 184,
+      "name": "1.0.184",
+      "title": "A fresh look for Home",
+      "summary": "Cloud storage on one card, and list or grid for every section.",
+      "notes": [
+        "All your cloud storage on one card, with your total free space",
+        "Tap a cloud to see what fills it",
+        "List or grid now changes every section on Home",
+        "Resume a paused folder straight from Home"
+      ]
+    },
+    {
       "code": 183,
       "name": "1.0.183",
       "title": "A round of fixes",
