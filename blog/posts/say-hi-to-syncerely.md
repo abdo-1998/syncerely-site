@@ -45,17 +45,25 @@ The scariest thing about a sync app is one bad sync, and your photos are gone. T
 
 Your files go straight from your phone to your own cloud, never through my servers. And there are no ads in the app, ever.
 
+If you prefer a sync that just gets on with it (my personal preference also), you can switch off the checks that stop and ask, one by one. The trash, keeping both versions, and checking every copy always stay on.
+
 ## A glimpse of what the app offers
 
 - **Free up space** clears the phone copies of photos that are already safe in your cloud, and brings them back any time.
 - **Preview sync** shows every upload, download and deletion before anything happens, sort of like a mock sync (or Terraform plan, for the nerds out there).
 - **New phone?** No problem. Sign in, and your folders come back without uploading everything again.
 - **Not sure where to start?** Sync apps can be complicated, so I built interactive guided tours into the app. Pick a guide, tap Try it, and it walks you through on your own folders.
-- **And plenty more:** pick between two versions of a photo side by side, review big deletions before they happen, use it on several phones, look back at everything it did, and so much more.
+- Also pick between two versions of a photo side by side, review big deletions before they happen, use it on several phones, look back at everything it did, and so much more.
 
 ![Preview sync, with what would be uploaded, downloaded and deleted](/assets/img/guides/preview.jpg "See it all before it happens.")
 
 Syncing one folder with one cloud is free. Pro takes the limits off, and you can try it free for 7 days.
+
+## This is only the start
+
+This is my first blog post, and the first of many. The app is already out, but I'm still working on the marketing bit, so you probably haven't seen it around yet. That makes you one of the early ones.
+
+I'll be sharing more here: a closer look at some of the features, the challenges I ran into, the decisions I made and why, and what's coming next.
 
 ## Come say hi
 
