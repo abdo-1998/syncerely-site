@@ -45,7 +45,7 @@ The scariest thing about a sync app is one bad sync, and your photos are gone. T
 
 Your files go straight from your phone to your own cloud, never through my servers. And there are no ads in the app, ever.
 
-If you prefer a sync that just gets on with it (my personal preference also), you can switch off the checks that stop and ask, one by one. The trash, keeping both versions, and checking every copy always stay on.
+If you prefer a sync that just gets on with it (my personal preference also), you can switch off the checks that stop and ask, one by one. Deleted files still go to the trash unless you choose otherwise, and keeping both versions and checking every copy always stay on.
 
 ## A glimpse of what the app offers
 
