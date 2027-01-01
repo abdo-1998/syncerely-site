@@ -630,14 +630,20 @@ function mdInline(text){
   text=mdEsc(text).replace(/\*\*(\S(?:.*?\S)?)\*\*/g,"<strong>$1</strong>").replace(/(?<![\p{L}\p{N}_*])\*(\S(?:.*?\S)?)\*(?![\p{L}\p{N}_*])/gu,"<em>$1</em>");
   return text.replace(/\0(\d+)\0/g,(_,i)=>kept[+i]);
 }
+const mdPicture=t=>{const m=/^!\[([^\]]*)\]\(([^)\s]+)(?: "([^"]*)")?\)$/.exec(t.trim());return m&&mdLink(m[2])?m:null};
+function mdFigure([,alt,src,words]){
+  const shown=src.endsWith(".mp4")?`<video src="${mdLink(src)}" poster="${mdLink(src.slice(0,-4)+".jpg")}" aria-label="${mdAttr(alt)}" muted loop playsinline preload="none"></video>`:`<img src="${mdLink(src)}" alt="${mdAttr(alt)}" loading="lazy">`;
+  return `<figure>${shown}${words?`<figcaption>${mdInline(words)}</figcaption>`:""}</figure>`;
+}
 function mdBody(markdown){
   const out=[];
   for(const block of markdown.trim().split(/\n\s*\n/)){
     let lines=block.replace(/^\n+|\n+$/g,"").split("\n").map(l=>l.trimEnd());
     const h=/^(#{2,3}) +(.+)$/.exec(lines[0]);
     if(h){const n=h[1].length;out.push(`<h${n}>${mdInline(h[2])}</h${n}>`);lines=lines.slice(1);if(!lines.length)continue}
-    const pic=/^!\[([^\]]*)\]\(([^)\s]+)(?: "([^"]*)")?\)$/.exec(lines.join(" ").trim());
-    if(pic&&mdLink(pic[2]))out.push(`<figure><img src="${mdLink(pic[2])}" alt="${mdAttr(pic[1])}" loading="lazy">${pic[3]?`<figcaption>${mdInline(pic[3])}</figcaption>`:""}</figure>`);
+    const pic=mdPicture(lines.join(" ")),row=lines.map(mdPicture);
+    if(pic)out.push(mdFigure(pic));
+    else if(row.length>1&&row.every(Boolean))out.push(`<div class="b-row">${row.map(mdFigure).join("")}</div>`);
     else if(lines.length===1&&lines[0]==="---")out.push("<hr>");
     else if(lines.every(l=>l.startsWith(">")))out.push(`<blockquote><p>${mdInline(lines.map(l=>l.replace(/^> ?/,"")).join(" "))}</p></blockquote>`);
     else if(/^([-*]|\d+\.) /.test(lines[0])){
@@ -684,6 +690,7 @@ function look(){
   const x=bNow(),d=new Date(x.date+"T12:00"),v=Date.now();
   let words=mdBody(x.words);
   Object.entries(pics).forEach(([at,data])=>words=words.replaceAll(`src="${at}"`,`src="${data}"`));
+  $("bShow").onload=()=>$("bShow").contentDocument.querySelectorAll("video").forEach(v=>v.play().catch(()=>{}));
   $("bShow").srcdoc=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><base target="_blank"><link rel="stylesheet" href="/assets/site.css?v=${v}"><link rel="stylesheet" href="/assets/blog.css?v=${v}"><style>.doc-hero{padding-top:28px}</style><main><section class="doc-hero"><div class="wrap b-narrow"><p class="kicker">Blog</p><h1 class="doc-title">${esc(x.title||"Your title")}</h1><p class="doc-meta">${isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}</p></div></section><section class="wrap b-narrow b-post"><article>${words||"<p>Your text</p>"}</article></section></main>`;
 }
 all("#bView button",b=>b.onclick=()=>{bLooking=b.dataset.b==="look";if(bLooking)look();blogUpdate()});

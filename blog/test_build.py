@@ -25,5 +25,11 @@ class Build(unittest.TestCase):
             '<figure><img src="/a.jpg" alt="Home" loading="lazy"><figcaption>The home page</figcaption></figure>',
         )
 
+    def test_rows_and_clips(self):
+        clip = '<figure><video src="/a.mp4" poster="/a.jpg" aria-label="Lens" muted loop playsinline preload="none"></video></figure>'
+        self.assertEqual(body("![Lens](/a.mp4)"), clip)
+        self.assertEqual(body("![Lens](/a.mp4)\n![Lens](/a.mp4)"), f'<div class="b-row">{clip}{clip}</div>')
+        self.assertTrue(body("![Lens](/a.mp4)\nand words").startswith("<p>"))
+
 
 unittest.main()

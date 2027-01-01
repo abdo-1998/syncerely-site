@@ -32,6 +32,11 @@
 .b-post hr{height:1px;margin:40px 0;border:0;background:var(--line)}
 .b-post figure{margin:34px 0;text-align:center}
 .b-post figure img{width:auto;max-width:min(100%,300px);max-height:680px;margin:0 auto;border-radius:30px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.b-post figure video{display:block;width:100%;max-width:300px;aspect-ratio:12/25;margin:0 auto;border-radius:30px;border:1px solid var(--line);box-shadow:var(--shadow);object-fit:cover;cursor:pointer}
+/* Pictures or clips side by side. On a phone they'd be too small, so the row swipes instead. */
+.b-row{display:flex;gap:18px;justify-content:center;margin:34px 0}
+.b-row figure{flex:1 1 0;min-width:0;max-width:300px;margin:0}
+.b-row figure img,.b-row figure video{width:100%;max-width:100%;border-radius:24px}
 .b-post figcaption{margin-top:14px;color:var(--sub);font-size:15px}
 .b-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:46px}
 .b-pager a{display:flex;flex-direction:column;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;font-weight:600}
@@ -43,6 +48,9 @@
   .b-grid{grid-template-columns:1fr}
   .b-post article{font-size:17px}
   .b-post h2{font-size:25px;margin-top:38px}
+  .b-row{justify-content:flex-start;gap:14px;margin-inline:-16px;padding:4px 16px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none}
+  .b-row::-webkit-scrollbar{display:none}
+  .b-row figure{flex:0 0 62%;scroll-snap-align:center}
   .b-pager{grid-template-columns:1fr}
   .b-pager .next{text-align:left}
 }

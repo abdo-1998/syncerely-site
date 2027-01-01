@@ -18,6 +18,7 @@ const samples = [
   "- one\n  more\n- two\n\n1. one\n2. two\n\n* star\n* list",
   "> said\n> so\n\n---\n\nend",
   '![Home "x"](/a.jpg "The *home* page")\n\n![](/b.jpg)\n\n![bad](javascript:x)',
+  '![Lens](/a.mp4 "A *lens*")\n![Home](/a.jpg "Home")\n\n![One](/b.mp4)\n\n![a](/a.jpg)\nand words\n\n![a](/a.jpg)\n![b](javascript:x)',
   "café*s* and *é*, snake_case, ** not bold **, ***both***",
   "`<script>` \"it's\" [a&b](/x?a=1&b=2)",
 ];

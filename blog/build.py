@@ -50,8 +50,21 @@ def inline(text):
     return re.sub("\0(\\d+)\0", lambda m: kept[int(m.group(1))], text)
 
 
+PICTURE = r'!\[([^\]]*)\]\(([^)\s]+)(?: "([^"]*)")?\)'
+
+
+def figure(alt, src, words):
+    """A picture, or a short silent clip (.mp4) that plays while it's on screen; its first frame is the .jpg beside it."""
+    caption = f"<figcaption>{inline(words)}</figcaption>" if words else ""
+    if src.endswith(".mp4"):
+        shown = f'<video src="{link(src)}" poster="{link(src[:-4] + ".jpg")}" aria-label="{html.escape(alt)}" muted loop playsinline preload="none"></video>'
+    else:
+        shown = f'<img src="{link(src)}" alt="{html.escape(alt)}" loading="lazy">'
+    return f"<figure>{shown}{caption}</figure>"
+
+
 def body(markdown):
-    """The post's text: headings, lists, quotes, pictures, lines and paragraphs."""
+    """The post's text: headings, lists, quotes, pictures (one under another: a row), lines and paragraphs."""
     out = []
     for block in re.split(r"\n\s*\n", markdown.strip()):
         lines = [l.rstrip() for l in block.strip("\n").splitlines()]
@@ -62,11 +75,12 @@ def body(markdown):
             lines = lines[1:]
             if not lines:
                 continue
-        picture = re.fullmatch(r'!\[([^\]]*)\]\(([^)\s]+)(?: "([^"]*)")?\)', " ".join(lines).strip())
+        picture = re.fullmatch(PICTURE, " ".join(lines).strip())
+        row = [re.fullmatch(PICTURE, l.strip()) for l in lines]
         if picture and link(picture.group(2)):
-            alt, src, words = picture.groups()
-            caption = f"<figcaption>{inline(words)}</figcaption>" if words else ""
-            out.append(f'<figure><img src="{link(src)}" alt="{html.escape(alt)}" loading="lazy">{caption}</figure>')
+            out.append(figure(*picture.groups()))
+        elif len(row) > 1 and all(m and link(m.group(2)) for m in row):
+            out.append(f'<div class="b-row">{"".join(figure(*m.groups()) for m in row)}</div>')
         elif lines == ["---"]:
             out.append("<hr>")
         elif all(re.match(r"> ?", l) for l in lines):
@@ -106,6 +120,8 @@ def read(path):
     for shown in re.findall(r"!\[[^\]]*\]\((/[^)\s]+)", m.group(2)):
         if not (SITE / shown.split("?")[0].lstrip("/")).is_file():
             sys.exit(f"{path.name}: there's no picture at {shown}.")
+        if shown.endswith(".mp4") and not (SITE / (shown[:-4] + ".jpg").lstrip("/")).is_file():
+            sys.exit(f"{path.name}: {shown} needs its first frame beside it, as a .jpg with the same name.")
     return {
         "slug": re.sub(r"[^a-z0-9]+", "-", path.stem.lower()).strip("-"),
         "title": top["title"],
@@ -118,6 +134,11 @@ def read(path):
         # As git names it, and so GitHub's own "sha" of the file.
         "sha": hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest(),
     }
+
+
+# Clips play only while they're on screen, and a tap pauses one. With reduced motion they wait for that tap.
+CLIPS = """
+<script>(function(){var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,held=new Set(),see=new IntersectionObserver(function(l){l.forEach(function(e){var v=e.target;if(!e.isIntersecting)v.pause();else if(!calm&&!held.has(v))v.play().catch(function(){})})},{threshold:.35});document.querySelectorAll(".b-post video").forEach(function(v){see.observe(v);v.addEventListener("click",function(){if(v.paused){held.delete(v);v.play()}else{held.add(v);v.pause()}})})})()</script>"""
 
 
 def spoken(day):
@@ -186,7 +207,7 @@ def page(parts, title, description, path, content, image, alt, article=None):
 <main>
 {content}
 </main>
-{parts['foot']}
+{parts['foot']}{CLIPS if "<video" in content else ""}
 <script>(function(){{var n=document.querySelector(".nav"),b=document.querySelector(".menu-btn");function u(){{n.classList.toggle("top",scrollY<8)}}addEventListener("scroll",u,{{passive:true}});u();function set(o){{n.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",o)}}b.addEventListener("click",function(){{set(!n.classList.contains("menu-open"))}});n.querySelectorAll(".links a").forEach(function(a){{a.addEventListener("click",function(){{set(false)}})}})}})();</script>
 </body>
 </html>

@@ -34,6 +34,8 @@ Your first paragraph.
 | `- one` on each line | A list (`1. one` for numbers) |
 | `> words` | A quote |
 | `![What it shows](/assets/img/5-pairs.jpg "Words under it")` | A picture, in a paragraph of its own |
+| Two or three pictures, one under another with no empty line between | They sit side by side (on a phone you swipe) |
+| `![What it shows](/assets/video/blog-lens.mp4 "Words under it")` | A short silent clip, playing by itself (needs a .jpg of its first frame with the same name) |
 | `---` | A line across |
 
 Leave an empty line between paragraphs. If something's missing at the top, the post isn't built and the
