@@ -2,6 +2,17 @@
   "messages": [],
   "releases": [
     {
+      "code": 183,
+      "name": "1.0.183",
+      "title": "A round of fixes",
+      "summary": "Fixes for deleted photos coming back, signing in and switching pairs.",
+      "notes": [
+        "Fixed: photos you deleted or freed up could download again",
+        "Fixed: a cloud could still ask you to sign in after you did",
+        "On Free, switch back to your last pair without the wait"
+      ]
+    },
+    {
       "code": 182,
       "name": "1.0.182",
       "title": "Extra care for shared folders",
