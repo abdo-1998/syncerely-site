@@ -1,18 +1,24 @@
 ---
 title: Say hi to Syncerely
 date: 2026-12-31
-summary: Samsung Gallery stopped syncing my photos to OneDrive, so I built my own app. Here's what it does, and who's behind it.
+summary: Samsung Gallery stopped syncing my photos to OneDrive, so I built my own app. Here's what it does and who's behind it.
 ---
 
-Hi 👋 I'm Abdo, and I built Syncerely on my own.
+Last September, the app I trusted with all my photos stopped doing its job.
 
-I used Samsung Gallery's OneDrive sync every single day. On 30 September it switched off: on One UI 9, Gallery syncs with Google instead.
+Hello there! I'm Abdo, and I built Syncerely on my own.
 
-I wanted my photos to stay in OneDrive, in my own folders. So I did the sensible thing and built my own app 😅
+I used Samsung Gallery's OneDrive sync every single day, and that even led me to upgrade my OneDrive storage plan. However, on 30 September it switched off: on One UI 9, Gallery syncs with Google instead. This was a huge slap in the face, since it meant losing a mechanism I had relied on for years. It also made my upgraded OneDrive subscription feel like a huge waste of money, since now I had to think about how to move all of that into Google Photos.
+
+But I didn't want to. I wanted my photos to stay in OneDrive, in my own folders, in their original folder structures, and I wanted the two-way sync mechanism. So I did the sensible thing and built my own app.
+
+It's called Syncerely, and it's [free to try on Google Play](https://play.google.com/store/apps/details?id=com.abdosdevstudio.syncerely). Here's why I think you'll like it.
 
 ## What it does
 
-Pick a folder on your phone and a folder in your cloud. Syncerely keeps them matching, subfolders and all. Take a photo and it's in your cloud. Rename a folder on one side and the other follows.
+I want to be clear: Syncerely is not a revolutionary idea; it is simply a modern take on an old problem, with a little sprinkle of features here and there that I couldn't find in other sync apps. In short, you pick a folder on your phone and a destination folder in your cloud, and Syncerely keeps them matching, subfolders, folder structure and all. Turn on background sync, take a photo, and it's in your cloud almost instantly. Rename a folder on one side and the other follows.
+
+Picture a weekend away. You take 200 photos, and by the time you're home they're in your cloud, in the same folders. You delete the blurry ones on your phone, and they go from your cloud too. Then your phone runs out of space, so you free up the ones that are already safe. That's the whole idea: you look after your photos in one place, and the other side keeps up.
 
 It works with OneDrive, Dropbox and Google Drive, on any phone with Android 10 or newer, Samsung or not.
 
@@ -20,9 +26,9 @@ It works with OneDrive, Dropbox and Google Drive, on any phone with Android 10 o
 
 ## The bit I couldn't stop polishing
 
-Why do sync apps look like a settings page from 2012? I wanted one I'd enjoy opening.
+Before I started building Syncerely, I looked at the alternatives, and there's one thing I kept noticing with all of them: why do sync apps look like a settings page from 2012? I wanted a modern app, one I'd enjoy opening, and one with the modern features you'd wish sync apps had but no one bothered to build.
 
-So there's frosted glass, light, dark and pure black, four colour themes, and progress you can actually read. The tab bar has a little glass lens that follows your finger. I'm a bit too proud of that one.
+So there's frosted glass, light, dark and pure black, four colour themes, and progress you can actually read. The tab bar also has a little glass lens that follows your finger, inspired by Apple's design language.
 
 ![The colour themes](/assets/img/11-themes.jpg "Same app, your colours.")
 
@@ -30,19 +36,24 @@ So there's frosted glass, light, dark and pure black, four colour themes, and pr
 
 The scariest thing about a sync app is one bad sync, and your photos are gone. That's the part I worked on hardest.
 
-- Files a sync removes go to a trash first, so you can still change your mind.
+- Files on your phone that a sync removes go to a trash first, so you can still change your mind and restore them.
 - If a sync is about to empty a whole folder, it stops and asks you.
 - If a photo changed on both sides, you keep both.
 - Every copy is checked before it counts as synced.
 
-Your files go straight from your phone to your own cloud, never through my servers. And there are no ads.
+![Trash, with deleted photos in a grid and how many days each is kept](/assets/img/24-trash.jpg "Deleted by mistake? It's all still here.")
 
-## A few favourites
+Your files go straight from your phone to your own cloud, never through my servers. And there are no ads in the app, ever.
+
+## A glimpse of what the app offers
 
 - **Free up space** clears the phone copies of photos that are already safe in your cloud, and brings them back any time.
-- **Preview sync** shows every upload, download and deletion before anything happens.
-- **New phone?** Sign in, and your folders come back without uploading everything again.
-- **Not sure where to start?** Pick a guide, tap Try it, and it walks you through on your own folders.
+- **Preview sync** shows every upload, download and deletion before anything happens, sort of like a mock sync (or Terraform plan, for the nerds out there).
+- **New phone?** No problem. Sign in, and your folders come back without uploading everything again.
+- **Not sure where to start?** Sync apps can be complicated, so I built interactive guided tours into the app. Pick a guide, tap Try it, and it walks you through on your own folders.
+- **And plenty more:** pick between two versions of a photo side by side, review big deletions before they happen, use it on several phones, look back at everything it did, and so much more.
+
+![Preview sync, with what would be uploaded, downloaded and deleted](/assets/img/guides/preview.jpg "See it all before it happens.")
 
 Syncing one folder with one cloud is free. Pro takes the limits off, and you can try it free for 7 days.
 
