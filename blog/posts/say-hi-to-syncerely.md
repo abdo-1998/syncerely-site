@@ -20,6 +20,8 @@ I want to be clear: Syncerely is not a revolutionary idea; it is simply a modern
 
 Picture a weekend away. You take 200 photos, and by the time you're home they're in your cloud, in the same folders. You delete the blurry ones on your phone, and they go from your cloud too. Then your phone runs out of space, so you free up the ones that are already safe. That's the whole idea: you look after your photos in one place, and the other side keeps up.
 
+And you don't have to start from your phone. If you're anything like me, years of photos are already sitting in your cloud, sorted into folders you care about. So you can start from there instead: open your cloud inside Syncerely, peek at the photos in each folder, tick the ones you want, and they come down to your phone, simple as that. Keep it one-way, so nothing in your cloud is ever touched, or make it two-way and carry on from where you left off. And if some of those photos are already in the matching folder on your phone, they're recognised and not copied again.
+
 It works with OneDrive, Dropbox and Google Drive, on any phone with Android 10 or newer, Samsung or not.
 
 ![Syncerely's Home, with everything up to date](/assets/img/1-home.jpg "One look at Home and you know where you stand.")
@@ -57,6 +59,7 @@ If you prefer a sync that just gets on with it (my personal preference also), yo
 - **Preview sync** shows every upload, download and deletion before anything happens, sort of like a mock sync (or Terraform plan, for the nerds out there).
 - **Moving to a new phone** is made easy. Sign in, and your folders come back without uploading everything again.
 - **Guided tours** are built into the app, since sync apps can be understandably complicated and frustrating to use. Pick a guide, tap Try it, and it walks you through on your own folders.
+- Start from your cloud and bring whole folders down to your phone, several at once, with a look inside before you pick.
 - Also pick between two versions of a photo side by side, review big deletions before they happen, use it on several phones, look back at everything it did, and so much more.
 
 ![Preview sync, with what would be uploaded, downloaded and deleted](/assets/img/guides/preview.jpg "See it all before it happens.")
