@@ -2,6 +2,18 @@
   "messages": [],
   "releases": [
     {
+      "code": 186,
+      "name": "1.0.186",
+      "title": "Small things, put right",
+      "summary": "Pro follows you to a new phone by itself, conflicts flow better, and a guide explains what looks odd but is fine.",
+      "notes": [
+        "Bought Pro on another phone: it now turns on here by itself",
+        "Conflicts move smoothly from one to the next",
+        "A new guide to what looks odd but is perfectly fine",
+        "Calmer warnings on Home, and a steadier Trash"
+      ]
+    },
+    {
       "code": 185,
       "name": "1.0.185",
       "title": "Your photos, right there in Activity and Trash",
