@@ -680,3 +680,9 @@ html.nav-over,html.nav-over *{cursor:default!important}
 @media(hover:hover){.sf.run:has(.sf-list:hover) .sf-now::after,.sf.run:has(.sf-list:hover) .sf-list li.on::after{animation-play-state:paused}}
 .sf.run:has(.sf-list :focus-visible) .sf-now::after,.sf.run:has(.sf-list :focus-visible) .sf-list li.on::after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.sf-now.go::after,.sf-list li.on::after{animation:none;transform:none}.sf-fold,.sf-stack img,.sf-stack img.on{transition:none}}
+
+/* Start from your cloud: a wider picture that runs off the card's edge. */
+.tile.wide.from{grid-template-columns:1fr 400px}
+.tile.wide.from img{width:100%;height:auto;margin-bottom:-120px}
+@media (max-width:900px){.tile.wide.from{grid-template-columns:1fr 300px}}
+@media (max-width:600px){.tile.wide.from{grid-template-columns:1fr}.tile.wide.from img{width:88%;margin:0 auto -60px}}

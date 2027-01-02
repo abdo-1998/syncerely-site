@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="One beautiful app that keeps your phone's photos and folders in sync with your own Dropbox, OneDrive and Google Drive, both ways. Every copy checked.">
 <meta name="twitter:image" content="https://syncerely.app/assets/img/og.jpg?v=3">
 <link rel="icon" href="assets/img/icon.png?v=2"><link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/site.css?v=70"><script src="assets/site.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=71"><script src="assets/site.js?v=2" defer></script>
 </head>
 <body>
 <header class="nav top">
@@ -120,6 +120,13 @@
     <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg><h3>Any folder</h3><p>Camera, screenshots, WhatsApp, documents. The folder structure comes with them.</p></article>
     <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><h3>See before it syncs<span class="tag-pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.27L18.18,21l-1.64,-7.03L22,9.24l-7.19,-0.61L12,2 9.19,8.63 2,9.24l5.46,4.73L5.82,21z"/></svg>Pro</span></h3><p>Preview a sync: what goes up, what comes down, and anything it would remove.</p></article>
     <article class="tile reveal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><h3>Your rules</h3><p>Wi-Fi only, while charging, battery level, how often. Or just tap Sync now.</p></article>
+    <article class="tile wide from reveal">
+      <div>
+        <h3>Start from your cloud<span class="tag-pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.27L18.18,21l-1.64,-7.03L22,9.24l-7.19,-0.61L12,2 9.19,8.63 2,9.24l5.46,4.73L5.82,21z"/></svg>Pro</span></h3>
+        <p>Bring the folders you already have in OneDrive or Dropbox to your phone. Look at the photos inside, tick the ones you want, and your cloud stays just as it is. Or make them two&#8209;way, and carry on from there.</p>
+      </div>
+      <img src="assets/img/25-from-cloud.jpg?v=1" alt="Picking folders in OneDrive, with their photos shown: Coast is ticked" loading="lazy" width="900" height="787">
+    </article>
     <article class="tile wide reveal">
       <div>
         <h3>Parallel transfers<span class="tag-pro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,17.27L18.18,21l-1.64,-7.03L22,9.24l-7.19,-0.61L12,2 9.19,8.63 2,9.24l5.46,4.73L5.82,21z"/></svg>Pro</span></h3>
@@ -169,7 +176,7 @@
   <h2 class="reveal">Three steps, then it runs on its own.</h2>
   <ol class="steps">
     <li class="reveal"><span>1</span><h3>Connect a cloud</h3><p>Sign in on Dropbox's, Microsoft's or Google's own page. Syncerely never sees your password.</p></li>
-    <li class="reveal"><span>2</span><h3>Pick a folder</h3><p>Choose one or more phone folders and how each one syncs.</p></li>
+    <li class="reveal"><span>2</span><h3>Pick a folder</h3><p>On your phone, or one that’s already in your cloud. Then choose how it syncs.</p></li>
     <li class="reveal"><span>3</span><h3>Start syncing</h3><p>It keeps going in the background. Home shows what changed today.</p></li>
   </ol>
   <div class="shots reveal" aria-label="Screens from the app" tabindex="-1">
@@ -280,6 +287,7 @@
   <details class="reveal"><summary>Do my photos go through your servers?</summary><p>No. Files travel directly between your phone and your own cloud account. Syncerely has no server that sees them.</p></details>
   <details class="reveal"><summary>What happens if I delete a photo by mistake?</summary><p>It goes to a trash first, the app's own or your cloud's recycle bin, so you can bring it back. And if a sync would empty a whole folder, it stops and asks you first.</p></details>
   <details class="reveal"><summary>I used Samsung Gallery's OneDrive sync. Does Syncerely replace it?</summary><p>Yes. Samsung ended Gallery's OneDrive sync in 2026. Syncerely syncs your Camera and any other folder with OneDrive, both ways, and works with Dropbox and Google Drive too.</p></details>
+  <details class="reveal"><summary>My photos are already in the cloud. Do I have to start over?</summary><p>No. Pick the folders in your OneDrive or Dropbox and bring them down to your phone, subfolders included. Photos that are already in the matching folder on your phone are recognised, not copied again. On Google Drive, apps like Syncerely only see the folders they created themselves. Starting from the cloud is part of Pro, and the 7-day trial includes it. <a href="guides/adding-a-cloud-folder.html">See the guide</a>.</p></details>
   <details class="reveal"><summary>What happens when I get a new phone?</summary><p>Syncerely saves your setup in your own cloud. Install it on the new phone, sign in, and your folders come back set up as before.</p></details>
   <details class="reveal"><summary>Does it work with Google Photos?</summary><p>No. Google doesn't let apps like Syncerely keep a Google Photos library in sync. For Google, Syncerely uses Google Drive.</p></details>
   <details class="reveal"><summary>Does it drain the battery?</summary><p>Syncs run when Android allows background work, and you can limit them to Wi-Fi, charging, or a minimum battery level.</p></details>
