@@ -2,6 +2,18 @@
   "messages": [],
   "releases": [
     {
+      "code": 187,
+      "name": "1.0.187",
+      "title": "Sync without opening the app",
+      "summary": "Sync without opening the app, from a Quick Settings tile or the app icon.",
+      "notes": [
+        "New Quick Settings tile: tap to sync, tap again to stop",
+        "Hold the app icon for Sync now, Pause all, New pair and Activity",
+        "Cloud storage on Home refreshes more smoothly",
+        "Smoother swiping between pages, and small fixes"
+      ]
+    },
+    {
       "code": 186,
       "name": "1.0.186",
       "title": "Small things, put right",
